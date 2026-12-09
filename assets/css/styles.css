@@ -50,7 +50,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* Tabs */
 .tabs{display:flex;gap:var(--s4);padding:var(--s4);border-radius:var(--r-container);background:var(--black-20);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);width:100%}
-.tab{flex:1 0 0;padding:var(--s16);border-radius:var(--r-button);font-family:var(--mono);font-weight:500;font-size:16px;line-height:1;text-transform:uppercase;white-space:nowrap;color:var(--white-50);text-align:center;transition:background-color .25s,color .25s}
+.tab{flex:1 0 0;padding:var(--s16);border-radius:var(--r-button);font-family:var(--mono);font-weight:500;font-size:16px;line-height:1;text-transform:uppercase;white-space:nowrap;color:var(--white-50);text-align:center;transition:background-color .6s cubic-bezier(.65,0,.35,1),color .6s cubic-bezier(.65,0,.35,1)}
 .tab:hover{color:var(--white)}
 .tabs{position:relative}
 .tab{position:relative;z-index:1}
@@ -436,9 +436,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 svg.dots circle{transform-box:fill-box;transform-origin:center}
 .btn__t{display:inline-flex}
 .btn__c{display:inline-block}
-.btn:hover .btn__c{animation:softblur .9s cubic-bezier(.22,1,.36,1) var(--k,0s) both}
+.is-anim .btn__c{animation:softblur .9s cubic-bezier(.22,1,.36,1) var(--k,0s) both}
 @keyframes softblur{0%{opacity:1;transform:none;filter:blur(0)}33%{opacity:0;transform:translateY(-6px);filter:blur(6px)}34%{opacity:0;transform:translateY(6px);filter:blur(6px)}100%{opacity:1;transform:none;filter:blur(0)}}
-:is(.btn,.icon-btn,.stage__arrow):hover svg.dots circle{animation:dotswap .9s cubic-bezier(.45,0,.2,1) both;animation-delay:var(--i,0s)}
+.is-anim svg.dots circle{animation:dotswap .9s cubic-bezier(.45,0,.2,1) both;animation-delay:var(--i,0s)}
 .btn:hover svg.dots circle{animation-delay:calc(var(--tb,0s) * .5 + var(--i,0s))}
 @keyframes dotswap{0%{opacity:1;transform:scale(1)}40%{opacity:0;transform:scale(0)}55%{opacity:0;transform:scale(0)}100%{opacity:1;transform:scale(1)}}
 /* Ambient motion */

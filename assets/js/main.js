@@ -1,5 +1,5 @@
 // Button labels in a span (for the hover blur-swap)
-document.querySelectorAll('.btn').forEach(b => [...b.childNodes].forEach(n => {
+document.querySelectorAll('.btn, .tab').forEach(b => [...b.childNodes].forEach(n => {
   if (n.nodeType !== 3 || !n.textContent.trim()) return;
   // soft-blur-in (pixel-point/animate-text spec, small-text variant): per character, 15ms stagger
   const t = n.textContent.trim(), sp = document.createElement('span');
@@ -194,3 +194,20 @@ document.querySelectorAll('.tabs[role=tablist]').forEach(list => {
   const fit = () => { d.style.width = innerWidth >= 1200 ? n.offsetWidth + 'px' : ''; };
   fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit);
 })();
+
+// Hover/switch text animation: runs to the end even if the pointer leaves
+(() => {
+  const SEL = '.btn,.icon-btn,.stage__arrow,.tab';
+  const play = b => {
+    if (!b || b.classList.contains('is-anim')) return;
+    b.classList.add('is-anim');
+    const done = () => { if (!b.getAnimations({ subtree: true }).some(a => a.playState === 'running')) { b.classList.remove('is-anim'); b.removeEventListener('animationend', done); } };
+    b.addEventListener('animationend', done);
+    setTimeout(() => { if (!b.getAnimations({ subtree: true }).length) b.classList.remove('is-anim'); }, 100);
+  };
+  document.addEventListener('mouseover', e => { const b = e.target.closest(SEL); if (b && !b.contains(e.relatedTarget)) play(b); });
+  new MutationObserver(ms => ms.forEach(m => m.target.matches('.tab') && m.oldValue !== m.target.getAttribute('aria-selected') && play(m.target)))
+    .observe(document.body, { subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ['aria-selected'] });
+})();
+// keep hero text aligned when the nav changes size
+(() => { const n = document.querySelector('.nav'), d = document.querySelector('.hero__desc'); if (n && d && window.ResizeObserver) new ResizeObserver(() => { d.style.width = innerWidth >= 1200 ? n.offsetWidth + 'px' : ''; }).observe(n); })();
