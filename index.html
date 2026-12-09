@@ -9,6 +9,7 @@
 <title>ISPTech — Preview</title>
 <link rel="preload" href="assets/fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/styles.css">
+<script>(function(){var r=document.documentElement;function z(){var w=r.clientWidth||innerWidth;r.style.setProperty('--z',w>=1200?Math.min(w,1920)/1440:1)}z();addEventListener('resize',z)})()</script>
 </head>
 <body>
 <main class="page">
@@ -16,12 +17,12 @@
 <!-- 01 Hero -->
 <section class="hero" id="top">
   <div class="card">
-    <img class="hero__img" src="assets/img/hero.webp" alt="ISPTech thruster on the test stand" fetchpriority="high">
+    <video class="hero__video" src="assets/video/hero.mp4" poster="assets/img/hero-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="ISPTech thruster hotfire animation"></video>
     <div class="hero__shade-l"></div>
     <div class="hero__shade-b"></div>
     <img class="hero__logo" src="assets/icons/logo.svg" alt="ISP Tech">
     <nav class="nav" aria-label="Main">
-      <div class="nav__group">
+      <div class="nav__group glass-btn">
         <a href="#products">Products</a>
         <a href="#news">news</a>
         <a href="#team">team</a>
@@ -33,7 +34,7 @@
         <h1 class="display">Delivering the agility for the new-space age</h1>
         <div class="hero__ctas">
           <a class="btn btn--light" href="#products">Find your solution <img src="assets/icons/arrow-right-dots.svg" alt=""></a>
-          <a class="btn btn--glass" href="#products">The products</a>
+          <a class="btn btn--glass glass-btn" href="#products">The products</a>
         </div>
       </div>
       <p class="hero__desc">High-performance propulsion systems &amp; services for rapid manoeuvres, precise operations and efficient mobility across spacecraft classes and missions</p>
@@ -56,24 +57,19 @@
 <section class="logos" aria-label="Trusted by">
   <p class="label">Trusted by leading enterprises</p>
   <div class="logos__viewport">
-    <div class="logos__track">
-      <!-- duplicated set for seamless loop -->
-      <img src="assets/logos/dlr.svg" width="44" height="37" alt="DLR">
-      <img src="assets/logos/esa.svg" width="97" height="35" alt="ESA">
-      <img src="assets/logos/faber.svg" width="85" height="38" alt="Faber">
-      <img src="assets/logos/first-momentum.svg" width="169" height="36" alt="First Momentum">
-      <img src="assets/logos/helmholtz.svg" width="200" height="27" alt="Helmholtz">
-      <img src="assets/logos/htgf.svg" width="121" height="38" alt="HTGF">
-      <img class="op32" src="assets/logos/final-frontier.png" width="132" height="41" alt="Final Frontier">
-      <img class="op32" src="assets/logos/join-capital.png" width="93" height="41" alt="Join Capital">
-      <img src="assets/logos/dlr.svg" width="44" height="37" alt="" aria-hidden="true">
-      <img src="assets/logos/esa.svg" width="97" height="35" alt="" aria-hidden="true">
-      <img src="assets/logos/faber.svg" width="85" height="38" alt="" aria-hidden="true">
-      <img src="assets/logos/first-momentum.svg" width="169" height="36" alt="" aria-hidden="true">
-      <img src="assets/logos/helmholtz.svg" width="200" height="27" alt="" aria-hidden="true">
-      <img src="assets/logos/htgf.svg" width="121" height="38" alt="" aria-hidden="true">
-      <img class="op32" src="assets/logos/final-frontier.png" width="132" height="41" alt="" aria-hidden="true">
-      <img class="op32" src="assets/logos/join-capital.png" width="93" height="41" alt="" aria-hidden="true">
+    <div class="logos__row">
+      <div class="logos__group">
+        <img class="dlr" src="assets/logos/dlr.svg" width="44" height="37" alt="DLR">
+        <img src="assets/logos/esa.svg" width="97" height="35" alt="ESA">
+        <img src="assets/logos/faber.svg" width="85" height="38" alt="Faber">
+        <img src="assets/logos/first-momentum.svg" width="169" height="36" alt="First Momentum">
+      </div>
+      <div class="logos__group">
+        <img src="assets/logos/helmholtz.svg" width="200" height="27" alt="Helmholtz">
+        <img src="assets/logos/htgf.svg" width="121" height="38" alt="HTGF">
+        <img class="op32" src="assets/logos/final-frontier.png" width="132" height="41" alt="Final Frontier">
+        <img class="op32" src="assets/logos/join-capital.png" width="93" height="41" alt="Join Capital">
+      </div>
     </div>
     <div class="fade-l"></div><div class="fade-r"></div>
   </div>
@@ -96,9 +92,9 @@
         </div>
         <div class="stage frame">
           <div class="spheres">
-            <div class="sphere sphere--side"><img src="assets/img/sphere-left.png" alt=""></div>
-            <div class="sphere sphere--main"><img src="assets/img/sphere-hynox.png" alt=""><span>HyNOx</span></div>
-            <div class="sphere sphere--side"><img src="assets/img/sphere-right.png" alt=""></div>
+            <div class="sphere sphere--side"><img src="assets/img/sphere-left.webp" alt=""></div>
+            <div class="sphere sphere--main"><img src="assets/img/sphere-hynox.webp" alt=""><span>HyNOx</span></div>
+            <div class="sphere sphere--side"><img src="assets/img/sphere-right.webp" alt=""></div>
           </div>
           <div class="features">
             <div class="feature"><img src="assets/icons/feature-1.svg" alt=""><p>Affordable, quickly available, high-thrust manoeuvres</p></div>
@@ -127,7 +123,7 @@
       <div class="kpi"><p>Performance</p><div class="kpi__val"><p class="number">+10%</p></div></div>
     </div>
     <div class="frame compare" role="table" aria-label="ISPTech Chemical vs Electric">
-      <div class="compare__hl" aria-hidden="true"><div class="glow g1"><img src="assets/img/vga-kinetic.webp" alt=""></div><div class="glow g2"><img src="assets/img/vga-kinetic.webp" alt=""></div></div>
+      <img class="compare__hl" src="assets/img/compare-col.webp" alt="" aria-hidden="true">
       <div class="th" role="columnheader">Manoeuvre</div><div class="th" role="columnheader">ISPTech Chemical</div><div class="th muted" role="columnheader">Electric</div>
       <div class="rh">Reach operational orbit faster</div><div>Days</div><div class="muted">Months</div>
       <div class="rh">Respond to conjunctions and threats</div><div>Minutes</div><div class="muted">Days</div>
@@ -150,10 +146,10 @@
       <img src="assets/img/built-design.webp" alt="Engineer working on a CAD model">
       <div class="built__caption">
         <div><h3 class="h3">Design</h3><p class="text">Cost-driven and responsive CubeSats and SmallSats</p></div>
-        <div class="tags"><span class="tag">DIGITAL TWINS</span><span class="tag">SIMULATION</span></div>
+        <div class="tags"><span class="tag glass-tag">DIGITAL TWINS</span><span class="tag glass-tag">SIMULATION</span></div>
       </div>
     </div>
-    <div class="tabs tabs--glow" role="tablist" data-tabs>
+    <div class="tabs tabs--glow glass-btn" role="tablist" data-tabs>
       <button class="tab" role="tab" aria-selected="true">Design</button>
       <button class="tab" role="tab" aria-selected="false">Manufacture</button>
       <button class="tab" role="tab" aria-selected="false">Assemble</button>
@@ -171,7 +167,6 @@
 <section class="cta">
   <div class="card">
     <img class="cta__bg" src="assets/img/cta-bg.webp" alt="">
-    <div class="cta__blur"></div>
     <div class="cta__content">
       <h2 class="h2">Partner with ISPTech <span class="dim">for cost-effective, quickly available, scalable and robust in-space manoeuvrability.</span></h2>
       <a class="btn btn--light" href="#contact">Become a partner <img src="assets/icons/arrow-right-dots.svg" alt=""></a>
@@ -184,8 +179,8 @@
   <div class="benefits__head">
     <h2 class="h2">Enabling satellite builders to provide their customers</h2>
     <div class="arrows">
-      <button class="icon-btn icon-btn--prev" data-prev aria-label="Previous"><img src="assets/icons/arrow-right-dots-sm.svg" alt=""></button>
-      <button class="icon-btn" data-next aria-label="Next"><img src="assets/icons/arrow-right-dots-sm.svg" alt=""></button>
+      <button class="icon-btn icon-btn--prev glass-btn" data-prev aria-label="Previous"><img src="assets/icons/arrow-right-dots-sm.svg" alt=""></button>
+      <button class="icon-btn glass-btn" data-next aria-label="Next"><img src="assets/icons/arrow-right-dots-sm.svg" alt=""></button>
     </div>
   </div>
   <div class="carousel">
@@ -219,8 +214,8 @@
       </figure>
     </div>
     <div class="arrows">
-      <button class="icon-btn icon-btn--prev" data-prev aria-label="Previous"><img src="assets/icons/arrow-right-dots-sm.svg" alt=""></button>
-      <button class="icon-btn" data-next aria-label="Next"><img src="assets/icons/arrow-right-dots-sm.svg" alt=""></button>
+      <button class="icon-btn icon-btn--prev glass-btn" data-prev aria-label="Previous"><img src="assets/icons/arrow-right-dots-sm.svg" alt=""></button>
+      <button class="icon-btn glass-btn" data-next aria-label="Next"><img src="assets/icons/arrow-right-dots-sm.svg" alt=""></button>
     </div>
   </div>
   <div class="fade-r"></div>
@@ -236,9 +231,9 @@
         <a class="btn btn--light" href="#team" style="align-self:flex-start">Meet the team <img src="assets/icons/arrow-right-dots.svg" alt=""></a>
       </div>
       <div class="team__stats">
-        <div class="team__stat"><p class="number">60+</p><p class="text">Team members</p></div>
-        <div class="team__stat"><p class="number">14</p><p class="text">Nationalities</p></div>
-        <div class="team__stat"><p class="number">10+ yrs</p><p class="text">R&amp;D at DLR</p></div>
+        <div class="team__stat glass-frame"><p class="number">60+</p><p class="text">Team members</p></div>
+        <div class="team__stat glass-frame"><p class="number">14</p><p class="text">Nationalities</p></div>
+        <div class="team__stat glass-frame"><p class="number">10+ yrs</p><p class="text">R&amp;D at DLR</p></div>
       </div>
     </div>
   </div>
@@ -262,21 +257,21 @@
         <button class="tab" role="tab" aria-selected="false">Our answer</button>
         <button class="tab" role="tab" aria-selected="false">What it unlocks</button>
       </div>
-      <div class="whyus__panel" role="tabpanel">
+      <div class="whyus__panel glass-frame" role="tabpanel">
         <div class="whyus__copy">
           <h3 class="thesis">The NewSpace age is unfolding</h3>
           <div class="text"><p>The NewSpace age is fundamentally changing how we operate and create value in space. Industrialization of spacecraft and a growing demand for space-based services are driving an unprecedented increase in orbital assets, while the need for sovereign capabilities and independent supply chains is accelerating the development of new space infrastructure.</p><p>Beyond this, entirely new opportunities are emerging as humankind is learning to utilize resources and the unique conditions of space.</p></div>
         </div>
-        <div class="tags"><span class="tag">Industrialization</span><span class="tag">Space-based services</span><span class="tag">Sovereign capabilities</span><span class="tag">Independent supply chains</span></div>
+        <div class="tags"><span class="tag glass-tag">Industrialization</span><span class="tag glass-tag">Space-based services</span><span class="tag glass-tag">Sovereign capabilities</span><span class="tag glass-tag">Independent supply chains</span></div>
       </div>
       <!-- Panels 2–4: copy from the client-approved wireframe (node 2062:14301); headlines/tags not designed yet -->
-      <div class="whyus__panel" role="tabpanel" hidden>
+      <div class="whyus__panel glass-frame" role="tabpanel" hidden>
         <div class="whyus__copy"><div class="text"><p>These developments fundamentally change what is required from maneuverability in space. Operators need increasing agility to respond to changing conditions, protect their assets, meet evolving regulatory requirements and continuously increase the value generated throughout a mission. Yet traditional constraints in cost, performance, lead time and operations continue to limit what can be achieved.</p></div></div>
       </div>
-      <div class="whyus__panel" role="tabpanel" hidden>
+      <div class="whyus__panel glass-frame" role="tabpanel" hidden>
         <div class="whyus__copy"><div class="text"><p>ISPTech delivers the solutions and services to overcome these limitations and enable the agility the NewSpace age requires. Our solutions match to individual mission requirements, combining performance, cost efficiency and operational simplicity without restrictions. With this, ISPTech builds for a future in which space becomes an increasingly active and interconnected economy. As orbital infrastructure grows, the ability to maintain, reposition, refuel and reuse assets will become just as important as launching them. We aim to support this transition with future-proof maneuverability solutions and services designed to accommodate emerging capabilities such as in-situ resource utilization and in-orbit refuelling, enabling more sustainable, long-term operations.</p></div></div>
       </div>
-      <div class="whyus__panel" role="tabpanel" hidden>
+      <div class="whyus__panel glass-frame" role="tabpanel" hidden>
         <div class="whyus__copy"><div class="text"><p>Ultimately, greater agility means greater value from every asset in orbit. It enables longer and more productive missions, more responsive services and entirely new business models, from orbital logistics and manufacturing to infrastructure maintenance and resource utilization. By removing today's mobility constraints, ISPTech helps unlock the full economic and societal potential of space, supporting the continued growth of existing and the next generation of commercial and institutional activities in orbit.</p></div></div>
       </div>
     </div>

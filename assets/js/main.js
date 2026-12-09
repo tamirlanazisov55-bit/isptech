@@ -14,7 +14,7 @@ document.querySelectorAll('[data-carousel]').forEach(root => {
   const track = root.querySelector('[data-track]');
   const items = [...track.children];
   let i = 0;
-  const step = () => items[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 24);
+  const step = () => items[0].offsetWidth + parseFloat(getComputedStyle(track).columnGap || 24);
   const visible = () => Math.max(1, Math.floor((track.parentElement.clientWidth + 24) / step()));
   const go = n => { i = Math.max(0, Math.min(items.length - visible(), n)); track.style.transform = `translateX(${-i * step()}px)`; };
   root.querySelector('[data-prev]').addEventListener('click', () => go(i - 1));
