@@ -45,20 +45,20 @@ const toRGB = h => [1,3,5].map(i => parseInt(h.substr(i, 2), 16));
 const toHex = a => '#' + a.map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
 const mk = (c, idx) => {
   const d = c.dataset, bg = d.bg !== undefined;
-  return P(Object.assign({}, PRESETS[idx] || PRESETS[0], { radius: .985, edge: bg ? .3 : .02 }, bg ? { grain: 0 } : {}, d.lang ? { lAng: +d.lang } : {}, d.lel ? { lEl: +d.lel } : {}));
+  return P(Object.assign({}, PRESETS[idx] || PRESETS[0], { radius: .985, edge: bg ? .3 : .02 }, bg ? { grain: 0, spin: (PRESETS[idx] || PRESETS[0]).spin * .35 || .01, flow: .015 } : {}, d.lang ? { lAng: +d.lang } : {}, d.lel ? { lEl: +d.lel } : {}));
 };
-const items = targets.map(c => { const p = mk(c, +c.dataset.sphere); return { c, ctx: c.getContext('2d'), bg: c.dataset.bg !== undefined, p, from: null, to: null, t0: 0, vis: false, off: Math.random() * 50, boost: 0 }; });
+const items = targets.map(c => { const p = mk(c, +c.dataset.sphere); return { c, ctx: c.getContext('2d'), bg: c.dataset.bg !== undefined, calm: c.dataset.bg !== undefined, p, from: null, to: null, t0: 0, vis: false, off: Math.random() * 50, boost: 0 }; });
 const zoom = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z')) || 1;
 const DUR = 2200, ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const step = (it, now) => {
   if (!it.to) return;
-  const x = Math.min(1, (now - it.t0) / DUR), e = ease(x), q = {};
+  const x = Math.min(1, (now - it.t0) / (it.calm ? 3600 : DUR)), e = ease(x), q = {};
   NUM.forEach(k => { q[k] = it.from[k] + (it.to[k] - it.from[k]) * e; });
   COL.forEach(k => { const a = toRGB(it.from[k]), b = toRGB(it.to[k]); q[k] = toHex(a.map((v, i) => v + (b[i] - v) * e)); });
   q.detail = Math.round(q.detail);
-  const bump = Math.sin(Math.PI * x);
+  const bump = it.calm ? 0 : Math.sin(Math.PI * x);
   q.warp += .9 * bump; q.contrast += .15 * bump;
-  it.boost = .8 * (x - Math.sin(2 * Math.PI * x) / (2 * Math.PI)); // extra flow time during the morph
+  it.boost = it.calm ? 0 : .8 * (x - Math.sin(2 * Math.PI * x) / (2 * Math.PI)); // extra flow time during the morph
   it.p = q;
   if (x >= 1) { it.p = Object.assign({}, it.to); it.off += it.boost; it.boost = 0; it.to = null; }
 };
