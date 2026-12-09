@@ -6,14 +6,19 @@ document.querySelectorAll('[data-stage]').forEach(st => {
   const bgs = name === 'products' ? [...document.querySelectorAll('.products__bg')] : [];
   const orbs = [...st.querySelectorAll('[data-orb]')];
   let i = 0;
+  let k = 0, dir = 1; // k: unbounded step counter so orbs loop seamlessly
   const go = n => {
-    i = (n + slides.length) % slides.length;
+    const S = slides.length;
+    let delta = (((n - i) % S) + S) % S;
+    if (delta > S / 2) delta -= S;
+    if (!delta) return;
+    dir = delta > 0 ? 1 : -1;
+    k += delta;
+    i = ((k % S) + S) % S;
+    const L = orbs.length, map = { 0: 0, 1: 1, 2: 2, [L - 2]: -2, [L - 1]: -1 };
     orbs.forEach((o, j) => {
-      const L = orbs.length, np = ((j - i + L + 1) % L) - 1, op = +o.dataset.pos;
-      if (Math.abs(np - op) > 1) {
-        o.classList.add('is-jump'); o.dataset.pos = np; o.offsetWidth;
-        requestAnimationFrame(() => o.classList.remove('is-jump'));
-      } else o.dataset.pos = np;
+      const d = ((j - k) % L + L) % L;
+      o.dataset.pos = map[d] ?? (dir > 0 ? 2 : -2);
     });
     slides.forEach((s, j) => s.classList.toggle('is-active', j === i));
     bgs.forEach((b, j) => b.classList.toggle('is-active', j === i));
@@ -64,43 +69,58 @@ function swipe(el, onStep, onDrag) {
   el.addEventListener('dragstart', e => e.preventDefault());
 }
 
-// Benefits carousel: step by one card
-document.querySelectorAll('[data-carousel]').forEach(root => {
-  const track = root.querySelector('[data-track]');
-  const items = [...track.children];
-  let i = 0;
-  const step = () => items[0].offsetWidth + parseFloat(getComputedStyle(track).columnGap || 24);
-  const visible = () => Math.max(1, Math.floor((track.parentElement.clientWidth + 24) / step()));
-  const maxShift = () => Math.max(0, track.scrollWidth - track.parentElement.clientWidth);
-  const last = () => Math.ceil(maxShift() / step());
-  const pos = (n, d = 0) => { track.style.transform = `translateX(${-Math.min(n * step(), maxShift()) + d}px)`; };
-  const go = n => { i = Math.max(0, Math.min(last(), n)); pos(i); prev.disabled = i === 0; next.disabled = i === last(); };
+// Native horizontal scrollers (benefits, quotes): smooth trackpad/touch, snap, mouse drag, arrows
+function scroller(root, sc, items, onActive) {
   const prev = root.querySelector('[data-prev]'), next = root.querySelector('[data-next]');
-  prev.addEventListener('click', () => go(i - 1));
-  next.addEventListener('click', () => go(i + 1));
-  go(0);
-  swipe(track.parentElement, d => go(i + d), d => pos(i, d));
-  addEventListener('resize', () => go(i));
-});
-
-// Quotes slider
-document.querySelectorAll('[data-slider]').forEach(root => {
-  const track = root.querySelector('[data-track]');
-  const slides = [...track.children];
-  let i = 0;
-  const off = n => slides[n].offsetLeft - slides[0].offsetLeft;
-  const prev = root.querySelector('[data-prev]'), next = root.querySelector('[data-next]');
-  const go = n => {
-    i = Math.max(0, Math.min(slides.length - 1, n));
-    track.style.transform = `translateX(${-off(i)}px)`;
-    slides.forEach((s, j) => s.classList.toggle('is-active', j === i));
-    prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+  const max = () => sc.scrollWidth - sc.clientWidth;
+  const idx = () => {
+    let best = 0, d = 1e9;
+    items.forEach((it, j) => { const dd = Math.abs(it.offsetLeft - items[0].offsetLeft - sc.scrollLeft); if (dd < d) { d = dd; best = j; } });
+    return sc.scrollLeft >= max() - 2 ? items.length - 1 : best;
   };
-  prev.addEventListener('click', () => go(i - 1));
-  next.addEventListener('click', () => go(i + 1));
-  go(0);
-  swipe(track, d => go(i + d), d => { track.style.transform = `translateX(${-off(i) + d}px)`; });
-  addEventListener('resize', () => go(i));
+  const to = j => {
+    j = Math.max(0, Math.min(items.length - 1, j));
+    sc.scrollTo({ left: Math.min(max(), items[j].offsetLeft - items[0].offsetLeft), behavior: 'smooth' });
+  };
+  const sync = () => {
+    prev.disabled = sc.scrollLeft <= 2;
+    next.disabled = sc.scrollLeft >= max() - 2;
+    onActive && onActive(idx());
+  };
+  prev.addEventListener('click', () => to(idx() - 1));
+  next.addEventListener('click', () => to(sc.scrollLeft >= max() - 2 ? items.length : idx() + 1));
+  sc.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+  addEventListener('resize', sync);
+  // mouse drag (touch & trackpad are native)
+  let x0 = null, s0 = 0, moved = false;
+  sc.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    x0 = e.clientX; s0 = sc.scrollLeft; moved = false;
+  });
+  addEventListener('pointermove', e => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0;
+    if (!moved && Math.abs(dx) > 5) { moved = true; sc.classList.add('is-drag'); }
+    if (moved) sc.scrollLeft = s0 - dx;
+  });
+  addEventListener('pointerup', () => {
+    if (x0 === null) return;
+    x0 = null;
+    if (moved) { const j = idx(); sc.classList.remove('is-drag'); to(j); }
+  });
+  sc.addEventListener('dragstart', e => e.preventDefault());
+  sync();
+}
+document.querySelectorAll('[data-carousel]').forEach(root => {
+  const sc = root.querySelector('.carousel');
+  scroller(root, sc, [...sc.querySelector('[data-track]').children]);
+});
+document.querySelectorAll('[data-slider]').forEach(root => {
+  const sc = root.querySelector('[data-track]'), slides = [...sc.children];
+  // let the last quote reach the start position (active slot)
+  const pad = () => { const gx = parseFloat(getComputedStyle(sc).paddingLeft); sc.style.paddingRight = Math.max(gx, sc.clientWidth - slides[slides.length - 1].offsetWidth - gx) + 'px'; };
+  pad(); addEventListener('resize', pad);
+  scroller(root, sc, slides, i => slides.forEach((s, j) => s.classList.toggle('is-active', j === i)));
 });
 
 // Dotted icons: inline the SVG so each dot can pulse (diagonal wave)
@@ -120,6 +140,7 @@ document.querySelectorAll(DOT_ICONS).forEach(async img => {
     circles.forEach(c => {
       const k = (+c.getAttribute('cx') + +c.getAttribute('cy')) / span;
       c.style.setProperty('--d', `${(k * 1.6 - 1.6).toFixed(2)}s`);
+      c.style.setProperty('--i', `${(+c.getAttribute('cx') / vb[2] * .35).toFixed(3)}s`);
     });
     svg.querySelectorAll('[clip-path]').forEach(n => n.removeAttribute('clip-path'));
     svg.querySelectorAll('clipPath').forEach(n => n.remove());
@@ -149,27 +170,4 @@ document.querySelectorAll('.tabs[role=tablist]').forEach(list => {
   addEventListener('resize', place);
   addEventListener('load', place);
   place();
-});
-
-// Contact CTA: planets follow the cursor a little
-document.querySelectorAll('[data-planets]').forEach(pl => {
-  const card = pl.closest('.card');
-  card.addEventListener('pointermove', e => {
-    const r = card.getBoundingClientRect();
-    pl.style.setProperty('--px', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
-    pl.style.setProperty('--py', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
-  });
-  card.addEventListener('pointerleave', () => { pl.style.setProperty('--px', 0); pl.style.setProperty('--py', 0); });
-});
-
-// Performance: pause animations and the globe while their section is offscreen
-const io = new IntersectionObserver(es => es.forEach(e => {
-  e.target.classList.toggle('is-off', !e.isIntersecting);
-  const f = e.target.querySelector('iframe');
-  if (f) try { f.contentWindow.__paused = !e.isIntersecting; } catch (_) {}
-}), { rootMargin: '100px' });
-document.querySelectorAll('main > section').forEach(s => io.observe(s));
-document.addEventListener('visibilitychange', () => {
-  const f = document.querySelector('.missions iframe');
-  if (f) try { f.contentWindow.__paused = document.hidden; } catch (_) {}
 });
