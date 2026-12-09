@@ -146,8 +146,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .orb[data-pos="2"]{transform:translateX(calc(var(--dx) * 1.45)) scale(.38);filter:blur(16px) brightness(.6);opacity:0;transition:transform 1.2s cubic-bezier(.65,0,.35,1),filter 1.2s cubic-bezier(.65,0,.35,1),opacity .45s ease}
 .orb[data-pos="-2"] span,.orb[data-pos="2"] span{opacity:0}
 .pfeat{display:grid;width:100%}
-.pslide{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .6s ease,transform .6s ease,visibility 0s .6s}
-.pslide.is-active{opacity:1;visibility:visible;transform:none;transition:opacity .7s ease .35s,transform .7s ease .35s}
+.pslide{grid-area:1/1;opacity:0;visibility:hidden;transform:translateX(var(--sx,0px));filter:blur(4px);transition:opacity .5s ease,transform .8s cubic-bezier(.65,0,.35,1),filter .5s ease,visibility 0s .8s}
+.pslide.is-active{opacity:1;visibility:visible;filter:none;transition:opacity .7s ease .3s,transform 1s cubic-bezier(.22,1,.36,1) .25s,filter .7s ease .3s}
 .features{display:flex;gap:var(--s4);padding:0 200px;width:100%}
 .feature{flex:1 0 0;display:flex;flex-direction:column;align-items:center;gap:var(--s12);text-align:center}
 .feature :is(img,svg){width:20px;height:20px}

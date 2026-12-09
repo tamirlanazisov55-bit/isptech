@@ -31,7 +31,13 @@ document.querySelectorAll('[data-stage]').forEach(st => {
       const d = ((j - k) % L + L) % L;
       o.dataset.pos = map[d] ?? (dir > 0 ? 2 : -2);
     });
-    slides.forEach((s, j) => s.classList.toggle('is-active', j === i));
+    if (name === 'products') {
+      // text slides in from the side the orbs move to
+      const inc = slides[i], out = slides.find(x => x.classList.contains('is-active'));
+      if (out && out !== inc) { out.style.setProperty('--sx', `${-dir * 48}px`); out.classList.remove('is-active'); }
+      inc.style.transition = 'none'; inc.style.setProperty('--sx', `${dir * 48}px`); inc.offsetWidth; inc.style.transition = '';
+      inc.style.setProperty('--sx', '0px'); inc.classList.add('is-active');
+    } else slides.forEach((s, j) => s.classList.toggle('is-active', j === i));
     bgs.forEach((b, j) => b.classList.toggle('is-active', j === i));
     tabs.forEach((t, j) => t.setAttribute('aria-selected', j === i));
   };
