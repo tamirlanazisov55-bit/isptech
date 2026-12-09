@@ -31,12 +31,10 @@ document.querySelectorAll('[data-stage]').forEach(st => {
       const d = ((j - k) % L + L) % L;
       o.dataset.pos = map[d] ?? (dir > 0 ? 2 : -2);
     });
-    if (name === 'products') {
-      // spheres converge, fuse like drops (goo filter), then split into the new order
-      const ob = st.querySelector('.orbs');
-      clearTimeout(ob._t); clearTimeout(ob._g); ob.classList.add('is-goo', 'is-merge');
-      ob._t = setTimeout(() => { place(); ob.classList.remove('is-merge'); ob._g = setTimeout(() => ob.classList.remove('is-goo'), 1000); }, 600);
+    if (name === 'products' && window.ISPOrbs) {
+      window.ISPOrbs.go(delta, i);
       const bgc = document.querySelector('.products__gl'); bgc && window.ISPSpheres && window.ISPSpheres.morph(bgc, [1, 0, 2][i]);
+      place();
     } else place();
     if (name === 'products') {
       // text slides in from the side the orbs move to
