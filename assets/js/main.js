@@ -4,9 +4,17 @@ document.querySelectorAll('[data-stage]').forEach(st => {
   const slides = [...st.querySelectorAll('[data-slide]')];
   const tabs = [...document.querySelectorAll(`[data-slides="${name}"] [role=tab]`)];
   const bgs = name === 'products' ? [...document.querySelectorAll('.products__bg')] : [];
+  const orbs = [...st.querySelectorAll('[data-orb]')];
   let i = 0;
   const go = n => {
     i = (n + slides.length) % slides.length;
+    orbs.forEach((o, j) => {
+      const L = orbs.length, np = ((j - i + L + 1) % L) - 1, op = +o.dataset.pos;
+      if (Math.abs(np - op) > 1) {
+        o.classList.add('is-jump'); o.dataset.pos = np; o.offsetWidth;
+        requestAnimationFrame(() => o.classList.remove('is-jump'));
+      } else o.dataset.pos = np;
+    });
     slides.forEach((s, j) => s.classList.toggle('is-active', j === i));
     bgs.forEach((b, j) => b.classList.toggle('is-active', j === i));
     tabs.forEach((t, j) => t.setAttribute('aria-selected', j === i));
@@ -63,10 +71,14 @@ document.querySelectorAll('[data-carousel]').forEach(root => {
   let i = 0;
   const step = () => items[0].offsetWidth + parseFloat(getComputedStyle(track).columnGap || 24);
   const visible = () => Math.max(1, Math.floor((track.parentElement.clientWidth + 24) / step()));
-  const pos = (n, d = 0) => { track.style.transform = `translateX(${-n * step() + d}px)`; };
-  const go = n => { i = Math.max(0, Math.min(items.length - visible(), n)); pos(i); };
-  root.querySelector('[data-prev]').addEventListener('click', () => go(i - 1));
-  root.querySelector('[data-next]').addEventListener('click', () => go(i + 1));
+  const maxShift = () => Math.max(0, track.scrollWidth - track.parentElement.clientWidth);
+  const last = () => Math.ceil(maxShift() / step());
+  const pos = (n, d = 0) => { track.style.transform = `translateX(${-Math.min(n * step(), maxShift()) + d}px)`; };
+  const go = n => { i = Math.max(0, Math.min(last(), n)); pos(i); prev.disabled = i === 0; next.disabled = i === last(); };
+  const prev = root.querySelector('[data-prev]'), next = root.querySelector('[data-next]');
+  prev.addEventListener('click', () => go(i - 1));
+  next.addEventListener('click', () => go(i + 1));
+  go(0);
   swipe(track.parentElement, d => go(i + d), d => pos(i, d));
   addEventListener('resize', () => go(i));
 });
@@ -77,13 +89,16 @@ document.querySelectorAll('[data-slider]').forEach(root => {
   const slides = [...track.children];
   let i = 0;
   const off = n => slides[n].offsetLeft - slides[0].offsetLeft;
+  const prev = root.querySelector('[data-prev]'), next = root.querySelector('[data-next]');
   const go = n => {
-    i = (n + slides.length) % slides.length;
+    i = Math.max(0, Math.min(slides.length - 1, n));
     track.style.transform = `translateX(${-off(i)}px)`;
     slides.forEach((s, j) => s.classList.toggle('is-active', j === i));
+    prev.disabled = i === 0; next.disabled = i === slides.length - 1;
   };
-  root.querySelector('[data-prev]').addEventListener('click', () => go(i - 1));
-  root.querySelector('[data-next]').addEventListener('click', () => go(i + 1));
+  prev.addEventListener('click', () => go(i - 1));
+  next.addEventListener('click', () => go(i + 1));
+  go(0);
   swipe(track, d => go(i + d), d => { track.style.transform = `translateX(${-off(i) + d}px)`; });
   addEventListener('resize', () => go(i));
 });
@@ -114,4 +129,35 @@ document.querySelectorAll(DOT_ICONS).forEach(async img => {
     if (img.style.cssText) svg.style.cssText = img.style.cssText;
     img.replaceWith(document.importNode(svg, true));
   } catch (e) { /* keep the <img> */ }
+});
+
+// Sliding selection pill in tab groups
+document.querySelectorAll('.tabs[role=tablist]').forEach(list => {
+  const pill = document.createElement('span');
+  pill.className = 'tabs__pill';
+  list.prepend(pill);
+  list.classList.add('has-pill');
+  const place = () => {
+    const t = list.querySelector('[aria-selected=true]');
+    if (!t) return;
+    pill.style.width = t.offsetWidth + 'px';
+    pill.style.height = t.offsetHeight + 'px';
+    pill.style.transform = `translate(${t.offsetLeft}px,${t.offsetTop}px)`;
+  };
+  new MutationObserver(place).observe(list, { subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
+  list.addEventListener('scroll', place);
+  addEventListener('resize', place);
+  addEventListener('load', place);
+  place();
+});
+
+// Contact CTA: planets follow the cursor a little
+document.querySelectorAll('[data-planets]').forEach(pl => {
+  const card = pl.closest('.card');
+  card.addEventListener('pointermove', e => {
+    const r = card.getBoundingClientRect();
+    pl.style.setProperty('--px', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
+    pl.style.setProperty('--py', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
+  });
+  card.addEventListener('pointerleave', () => { pl.style.setProperty('--px', 0); pl.style.setProperty('--py', 0); });
 });

@@ -103,40 +103,32 @@
           <button class="tab" role="tab" aria-selected="false">Demanding missions &amp; new capabilities</button>
         </div>
         <div class="stage frame" data-stage="products">
-          <div class="pslide is-active" data-slide>
-            <div class="spheres">
-              <div class="sphere sphere--side "><img src="assets/img/sphere-left.webp" alt=""></div>
-              <div class="sphere sphere--main"><img src="assets/img/sphere-hynox.webp" alt=""><span>HyNOx</span></div>
-              <div class="sphere sphere--side "><img src="assets/img/sphere-right.webp" alt=""></div>
-            </div>
+          <div class="orbs" aria-hidden="true">
+            <div class="orb" data-orb data-pos="0"><img src="assets/img/sphere-hynox.webp" alt=""><span>HyNOx</span></div>
+            <div class="orb" data-orb data-pos="1"><img src="assets/img/sphere-hiper.webp" alt=""><span>HIPer</span></div>
+            <div class="orb" data-orb data-pos="-1"><img src="assets/img/sphere-hipion.webp" alt=""><span>HIPION</span></div>
+          </div>
+          <div class="pfeat">
+            <div class="pslide is-active" data-slide>
             <div class="features">
               <div class="feature"><img src="assets/icons/feature-1.svg" alt=""><p>Affordable, quickly available, high-thrust manoeuvres</p></div>
               <div class="feature"><img src="assets/icons/feature-2.svg" alt=""><p>Cost-driven and responsive CubeSats and SmallSats</p></div>
               <div class="feature"><img src="assets/icons/feature-2.svg" alt=""><p>High agility with robust, simple and affordable solutions</p></div>
             </div>
-          </div>
-          <div class="pslide" data-slide>
-            <div class="spheres">
-              <div class="sphere sphere--side sphere--flat"><img src="assets/img/sphere2-left.webp" alt=""></div>
-              <div class="sphere sphere--main"><img src="assets/img/sphere-hiper.webp" alt=""><span>HIPer</span></div>
-              <div class="sphere sphere--side sphere--flat"><img src="assets/img/sphere2-right.webp" alt=""></div>
             </div>
+            <div class="pslide" data-slide>
             <div class="features">
               <div class="feature"><img src="assets/icons/feature-1.svg" alt=""><p>High-performance hypergolic and monopropellant propulsion</p></div>
               <div class="feature"><img src="assets/icons/feature-2.svg" alt=""><p>Larger satellites, capsules, landers and exploration vehicles</p></div>
               <div class="feature"><img src="assets/icons/feature-2.svg" alt=""><p>Hypergolic performance with simplified handling</p></div>
             </div>
-          </div>
-          <div class="pslide" data-slide>
-            <div class="spheres">
-              <div class="sphere sphere--side sphere--flat"><img src="assets/img/sphere3-left.webp" alt=""></div>
-              <div class="sphere sphere--main"><img src="assets/img/sphere-hipion.webp" alt=""><span>HIPION</span></div>
-              <div class="sphere sphere--side sphere--flat"><img src="assets/img/sphere3-right.webp" alt=""></div>
             </div>
+            <div class="pslide" data-slide>
             <div class="features">
               <div class="feature"><img src="assets/icons/feature-1.svg" alt=""><p>Combine rapid response and efficient long-duration mobility</p></div>
               <div class="feature"><img src="assets/icons/feature-2.svg" alt=""><p>Defence, servicing, logistics and advanced spacecraft</p></div>
               <div class="feature"><img src="assets/icons/feature-2.svg" alt=""><p>Chemical high-thrust and electric efficiency in one architecture</p></div>
+            </div>
             </div>
           </div>
           <button class="stage__arrow stage__arrow--prev" data-prev aria-label="Previous"><img src="assets/icons/arrow-next.svg" alt=""></button>
@@ -155,13 +147,13 @@
   </div>
   <div class="outcomes__body">
     <div class="frame kpis">
-      <div class="glow" aria-hidden="true"><img src="assets/img/vga-kinetic.webp" alt=""></div>
+      <div class="glow" aria-hidden="true"><img src="assets/img/vga-kinetic.webp" alt=""></div><div class="glow glow--b" aria-hidden="true"><img src="assets/img/vga-kinetic.webp" alt=""></div>
       <div class="kpi"><p>More cost-effective</p><div class="kpi__val"><p class="text">Up to</p><p class="number">4×</p></div></div>
       <div class="kpi"><p>Quicker delivery</p><div class="kpi__val"><p class="text">Up to</p><p class="number">4×</p></div></div>
       <div class="kpi"><p>Performance</p><div class="kpi__val"><p class="number">+10%</p></div></div>
     </div>
     <div class="frame compare" role="table" aria-label="ISPTech Chemical vs Electric">
-      <img class="compare__hl" src="assets/img/compare-col.webp" alt="" aria-hidden="true">
+      <div class="compare__hl" aria-hidden="true"><img src="assets/img/compare-col.webp" alt=""><img class="b" src="assets/img/compare-col.webp" alt=""></div>
       <div class="th" role="columnheader">Manoeuvre</div><div class="th" role="columnheader">ISPTech Chemical</div><div class="th muted" role="columnheader">Electric</div>
       <div class="rh">Reach operational orbit faster</div><div>Days</div><div class="muted">Months</div>
       <div class="rh">Respond to conjunctions and threats</div><div>Minutes</div><div class="muted">Days</div>
@@ -359,16 +351,16 @@
     <a class="btn btn--light" href="#news">Blog <img src="assets/icons/arrow-right-dots-alt.svg" alt="" style="height:16px"></a>
   </div>
   <div class="news__grid">
-    <article class="post"><a class="post__link" href="#news" aria-label="Read article"></a><div class="post__img"><img src="assets/img/news-1.webp" alt="" loading="lazy"></div><h3 class="thesis">IENAI and ISPTech partner on European Multi-Mode Propulsion for Commercial and Defence Space Missions</h3><p class="label">August 11, 2026</p></article>
-    <article class="post"><a class="post__link" href="#news" aria-label="Read article"></a><div class="post__img"><img src="assets/img/news-2.webp" alt="" loading="lazy"></div><h3 class="thesis">ISPTech Raises €5.5M Seed Round to Redefine How Spacecraft Manoeuvre in Orbit</h3><p class="label">February 27, 2026</p></article>
-    <article class="post"><a class="post__link" href="#news" aria-label="Read article"></a><div class="post__img"><img src="assets/img/news-3.webp" alt="" loading="lazy"></div><h3 class="thesis">HIP_11 22N thruster reaches TRL 5</h3><p class="label">September 25, 2025</p></article>
+    <article class="post"><a class="post__link" href="#news" aria-label="Read article"></a><div class="post__img"><span class="post__go label">Read article <img src="assets/icons/arrow-right-dots-sm.svg" alt=""></span><img src="assets/img/news-1.webp" alt="" loading="lazy"></div><h3 class="thesis">IENAI and ISPTech partner on European Multi-Mode Propulsion for Commercial and Defence Space Missions</h3><p class="label">August 11, 2026</p></article>
+    <article class="post"><a class="post__link" href="#news" aria-label="Read article"></a><div class="post__img"><span class="post__go label">Read article <img src="assets/icons/arrow-right-dots-sm.svg" alt=""></span><img src="assets/img/news-2.webp" alt="" loading="lazy"></div><h3 class="thesis">ISPTech Raises €5.5M Seed Round to Redefine How Spacecraft Manoeuvre in Orbit</h3><p class="label">February 27, 2026</p></article>
+    <article class="post"><a class="post__link" href="#news" aria-label="Read article"></a><div class="post__img"><span class="post__go label">Read article <img src="assets/icons/arrow-right-dots-sm.svg" alt=""></span><img src="assets/img/news-3.webp" alt="" loading="lazy"></div><h3 class="thesis">HIP_11 22N thruster reaches TRL 5</h3><p class="label">September 25, 2025</p></article>
   </div>
 </section>
 
 <!-- 13 CTA — Contact -->
 <section class="cta cta--contact" id="contact">
   <div class="card">
-    <img class="cta__bg" src="assets/img/contact-bg.webp" alt="">
+    <div class="planets" data-planets aria-hidden="true"><img class="cta__bg planet planet--l" src="assets/img/contact-bg.webp" alt=""><img class="cta__bg planet planet--r" src="assets/img/contact-bg.webp" alt=""></div>
     <div class="cta__content">
       <h2 class="h2">Contact ISPTech <span class="dim">to learn more about our advanced, affordable and available propulsion solutions.</span></h2>
       <a class="btn btn--light" href="mailto:contact@isptech.space">Become a partner <img src="assets/icons/arrow-right-dots.svg" alt=""></a>
