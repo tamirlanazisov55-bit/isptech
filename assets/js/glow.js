@@ -13,7 +13,7 @@ void main(){
   vec2 c=p-R*.5;float s=atan(c.y*R.x/R.y,c.x)/(2.*PI)+.5;
   float t=uTime*.03;
   float I=.35+.65*pow(.5+.5*sin((s+uSeed)*2.*PI*2.-uTime*.7),1.6);
-  vec4 E=exp(-D/uK)*1.1+exp(-D/(uK*3.5))*.3;float g=E.x+E.y+E.z+E.w;
+  vec4 E=exp(-D/uK)*.7+exp(-D/(uK*2.5))*.06;float g=(E.x+E.y+E.z+E.w)*.75;
   g*=I;
   vec3 col=pal(s*2.-uTime*.06+uSeed);
   float a=clamp(g,0.,1.);
@@ -42,7 +42,7 @@ const draw = (it, t) => {
   const W = Math.max(1, Math.round(it.el.offsetWidth * sc)), H = Math.max(1, Math.round(it.el.offsetHeight * sc));
   if (it.c.width !== W || it.c.height !== H) { it.c.width = W; it.c.height = H; }
   if (glc.width !== W || glc.height !== H) { glc.width = W; glc.height = H; }
-  gl.viewport(0, 0, W, H); gl.uniform2f(un('uRes'), W, H); gl.uniform1f(un('uTime'), t); gl.uniform1f(un('uK'), 18 * sc); gl.uniform1f(un('uSeed'), it.seed);
+  gl.viewport(0, 0, W, H); gl.uniform2f(un('uRes'), W, H); gl.uniform1f(un('uTime'), t); gl.uniform1f(un('uK'), 11 * sc); gl.uniform1f(un('uSeed'), it.seed);
   gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   it.x.clearRect(0, 0, W, H); it.x.drawImage(glc, 0, 0);
 };

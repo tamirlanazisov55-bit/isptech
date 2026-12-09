@@ -44,7 +44,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .btn--light{background:var(--white);color:var(--black)}
 
 .btn--glass{color:var(--white)}
-.icon-btn{width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r-button);transition:background-color .2s}
+.icon-btn{width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r-button);transition:background-color .5s ease,opacity .6s ease,box-shadow .5s ease}
 .icon-btn :is(img,svg){width:16px;height:16px;display:block}
 .icon-btn--prev :is(img,svg){transform:scaleX(-1)}
 
@@ -152,7 +152,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .feature{flex:1 0 0;display:flex;flex-direction:column;align-items:center;gap:var(--s12);text-align:center}
 .feature :is(img,svg){width:20px;height:20px}
 .feature p{font-size:14px;line-height:1.4;width:210px}
-.stage__arrow{position:absolute;z-index:2;transition:opacity .2s;top:225px;transform:translateY(-50%);width:24px;height:24px}
+.stage__arrow{position:absolute;z-index:2;transition:opacity .6s ease;top:225px;transform:translateY(-50%);width:24px;height:24px}
 .stage__arrow :is(img,svg){width:24px;height:24px}
 .stage__arrow--prev{left:59.5px}
 .stage__arrow--prev :is(img,svg){transform:scaleX(-1)}
@@ -485,5 +485,7 @@ canvas.whyus__bg{display:block}
 .glow-fill{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:block;mix-blend-mode:screen}
 .glow-lines{position:absolute;z-index:3;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 .feature p{width:240px;max-width:100%;text-wrap:balance;min-height:2.8em}
-.kpis__hl{position:absolute;left:0;top:0;bottom:0;width:66.667%;pointer-events:none}
+.kpis__hl{position:absolute;inset:0;pointer-events:none}
 .kpis:has(.kpis__hl.glow-on)>.gas,.compare__hl.glow-on>.gas{display:none}
+.outcomes>.btn{align-self:flex-start}
+.cta:not(.cta--contact) .card{background:#000}

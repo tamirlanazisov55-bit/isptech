@@ -280,5 +280,5 @@ document.querySelectorAll('.tabs').forEach(l => { const a = l.querySelector('.ta
     const step = now => { const p = Math.min(1, (now - t0) / D), k = 1 - Math.pow(2, -10 * p); el.textContent = src.replace(raw, fmt(n * (p < 1 ? k : 1))); if (p < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   }), { rootMargin: '0px 0px -12% 0px' });
-  document.querySelectorAll('.number').forEach(e => cio.observe(e));
+  document.querySelectorAll('.number').forEach(e => { if (!e.closest('.team__stat')) cio.observe(e); });
 })();
