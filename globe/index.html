@@ -9,10 +9,10 @@
 @font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url(../assets/fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#000}
-.block{height:100vh;height:100svh;min-height:600px;max-width:1440px;margin:0 auto;background:#000;display:flex;flex-direction:column;gap:clamp(24px,5.3vh,55px);padding:clamp(24px,11.6vh,120px) 120px}
+.block{height:100vh;height:100svh;min-height:600px;background:#000;display:flex;flex-direction:column;gap:clamp(24px,5.3vh,55px);padding:clamp(24px,11.6vh,120px) var(--px,120px)}
 .head{display:flex;justify-content:space-between;align-items:flex-start;width:100%}
 .head h2{width:620px;font:500 28px/1.2 "Suisse Intl","Helvetica Neue",Arial,sans-serif;letter-spacing:-.28px;color:#fff}
-.head p{width:445px;font:400 16px/1.4 "Suisse Intl","Suisse Intl","Helvetica Neue",Arial,sans-serif;color:rgba(255,255,255,.8)}
+.head p{width:calc((100vw - 2 * var(--px,120px)) * 445 / 1200);font:400 16px/1.4 "Suisse Intl","Suisse Intl","Helvetica Neue",Arial,sans-serif;color:rgba(255,255,255,.8)}
 .body{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;width:100%}
 .media{position:relative;flex:1;min-height:0;width:100%;border-radius:6px;overflow:hidden;background:rgba(0,0,0,.2);touch-action:pan-y}
 canvas{position:absolute;inset:0;width:100%;height:100%;cursor:default}
@@ -285,5 +285,6 @@ let rebuildT=0;SL.forEach(([k,n,mi,ma])=>{const d=document.createElement("div");
  const inp=d.querySelector("input"),out=d.querySelector("output");inp.oninput=()=>{SET[k]=+inp.value;out.textContent=SET[k].toFixed(2);if(k==="density"){clearTimeout(rebuildT);rebuildT=setTimeout(()=>{gridStep=0;build(stepFor(lay.R))},120)}};document.getElementById("sliders").appendChild(d)});
 requestAnimationFrame(frame);
 </script>
+<script>(function(){function s(){try{var v=parent.getComputedStyle(parent.document.documentElement).getPropertyValue('--px');if(v&&parent!==window)document.documentElement.style.setProperty('--px',v.trim())}catch(e){}}s();try{parent.addEventListener('resize',function(){setTimeout(s,50)})}catch(e){}})();</script>
 </body>
 </html>
