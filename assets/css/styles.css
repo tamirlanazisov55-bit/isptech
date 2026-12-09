@@ -433,10 +433,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cta--contact .card:hover .planet{transform:scale(.78)}
 /* Dotted button icons: on hover dots vanish one by one and reassemble */
 svg.dots circle{transform-box:fill-box;transform-origin:center}
-.btn__t{display:inline-block}
-.btn:hover .btn__t{animation:textswap .85s cubic-bezier(.45,0,.2,1) .12s both}
-@keyframes textswap{0%{filter:blur(0);opacity:1;transform:none}40%{filter:blur(5px);opacity:0;transform:translate(-10px,-3px)}41%{transform:translate(10px,3px)}100%{filter:blur(0);opacity:1;transform:none}}
+.btn__t{display:inline-flex}
+.btn__c{display:inline-block}
+.btn:hover .btn__c{animation:softblur .9s cubic-bezier(.22,1,.36,1) var(--k,0s) both}
+@keyframes softblur{0%{opacity:1;transform:none;filter:blur(0)}33%{opacity:0;transform:translateY(-6px);filter:blur(6px)}34%{opacity:0;transform:translateY(6px);filter:blur(6px)}100%{opacity:1;transform:none;filter:blur(0)}}
 :is(.btn,.icon-btn,.stage__arrow):hover svg.dots circle{animation:dotswap .9s cubic-bezier(.45,0,.2,1) both;animation-delay:var(--i,0s)}
+.btn:hover svg.dots circle{animation-delay:calc(var(--tb,0s) * .5 + var(--i,0s))}
 @keyframes dotswap{0%{opacity:1;transform:scale(1)}40%{opacity:0;transform:scale(0)}55%{opacity:0;transform:scale(0)}100%{opacity:1;transform:scale(1)}}
 /* Ambient motion */
 .products__bg.is-active,.cta:not(.cta--contact) .cta__bg,.whyus__bg,.cta--contact .planets{animation:drift 26s ease-in-out infinite alternate;transform-origin:50% 40%;will-change:transform}

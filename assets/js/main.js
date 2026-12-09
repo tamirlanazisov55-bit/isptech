@@ -1,6 +1,12 @@
 // Button labels in a span (for the hover blur-swap)
 document.querySelectorAll('.btn').forEach(b => [...b.childNodes].forEach(n => {
-  if (n.nodeType === 3 && n.textContent.trim()) { const sp = document.createElement('span'); sp.className = 'btn__t'; sp.textContent = n.textContent.trim(); n.replaceWith(sp); }
+  if (n.nodeType !== 3 || !n.textContent.trim()) return;
+  // soft-blur-in (pixel-point/animate-text spec, small-text variant): per character, 15ms stagger
+  const t = n.textContent.trim(), sp = document.createElement('span');
+  sp.className = 'btn__t'; sp.setAttribute('aria-label', t);
+  [...t].forEach((ch, k) => { const c = document.createElement('span'); c.className = 'btn__c'; c.setAttribute('aria-hidden', 'true'); c.textContent = ch === ' ' ? '\u00a0' : ch; c.style.setProperty('--k', `${k * 15}ms`); sp.append(c); });
+  b.style.setProperty('--tb', `${t.length * 15 + 120}ms`);
+  n.replaceWith(sp);
 }));
 
 // Slides driven by tabs: [data-slides=name] tabs -> [data-stage=name] [data-slide]
@@ -144,7 +150,7 @@ document.querySelectorAll(DOT_ICONS).forEach(async img => {
     circles.forEach(c => {
       const k = (+c.getAttribute('cx') + +c.getAttribute('cy')) / span;
       c.style.setProperty('--d', `${(k * 1.6 - 1.6).toFixed(2)}s`);
-      c.style.setProperty('--i', `${((1 - +c.getAttribute('cx') / vb[2]) * .3).toFixed(3)}s`);
+      c.style.setProperty('--i', `${(+c.getAttribute('cx') / vb[2] * .3).toFixed(3)}s`);
     });
     svg.querySelectorAll('[clip-path]').forEach(n => n.removeAttribute('clip-path'));
     svg.querySelectorAll('clipPath').forEach(n => n.remove());
