@@ -451,3 +451,6 @@ svg.dots circle{animation:dotpulse 2.8s ease-in-out infinite;animation-delay:var
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media (min-width:1200px){.head .lead,.products__head .lead{width:calc(100% * 445 / 1200)}}
 @media (min-width:1200px){.cta__content{width:900px}.cta__content .h2{max-width:none;text-wrap:balance}}
+
+.tab.is-anim .btn__c{animation-name:softswap}
+@keyframes softswap{0%{opacity:1;transform:none;filter:blur(0);color:var(--c0)}33%{opacity:0;transform:translateY(-6px);filter:blur(6px);color:var(--c0)}34%{opacity:0;transform:translateY(6px);filter:blur(6px);color:var(--c1)}100%{opacity:1;transform:none;filter:blur(0);color:var(--c1)}}

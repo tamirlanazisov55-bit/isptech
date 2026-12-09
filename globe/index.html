@@ -46,6 +46,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;heigh
 input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#fff;cursor:pointer}
 #panel{display:none!important}
 .block{height:100vh;min-height:0}
+.tabs button .c{display:inline-block}.tabs button.is-anim .c{animation:softswap .9s cubic-bezier(.22,1,.36,1) var(--k,0s) both}@keyframes softswap{0%{opacity:1;transform:none;filter:blur(0);color:rgba(255,255,255,.64)}33%{opacity:0;transform:translateY(-6px);filter:blur(6px);color:rgba(255,255,255,.64)}34%{opacity:0;transform:translateY(6px);filter:blur(6px);color:#000}100%{opacity:1;transform:none;filter:blur(0);color:#000}}@media(prefers-reduced-motion:reduce){.tabs button.is-anim .c{animation:none}}
 </style>
 </head>
 <body>
@@ -286,5 +287,7 @@ let rebuildT=0;SL.forEach(([k,n,mi,ma])=>{const d=document.createElement("div");
 requestAnimationFrame(frame);
 </script>
 <script>(function(){function s(){try{var v=parent.getComputedStyle(parent.document.documentElement).getPropertyValue('--px');if(v&&parent!==window)document.documentElement.style.setProperty('--px',v.trim())}catch(e){}}s();try{parent.addEventListener('resize',function(){setTimeout(s,50)})}catch(e){}})();</script>
+<script>(function(){var T=document.getElementById("tabs");if(!T)return;[].forEach.call(T.querySelectorAll("button"),function(b){var t=b.textContent;b.setAttribute("aria-label",t);b.textContent="";[].forEach.call(t,function(ch,k){var c=document.createElement("span");c.className="c";c.setAttribute("aria-hidden","true");c.textContent=ch===" "?"\u00a0":ch;c.style.setProperty("--k",k*15+"ms");b.appendChild(c)})});
+new MutationObserver(function(ms){ms.forEach(function(m){var b=m.target;if(b.getAttribute("aria-selected")!=="true"||m.oldValue==="true")return;b.classList.remove("is-anim");void b.offsetWidth;b.classList.add("is-anim");setTimeout(function(){b.classList.remove("is-anim")},b.textContent.length*15+1000)})}).observe(T,{subtree:true,attributes:true,attributeOldValue:true,attributeFilter:["aria-selected"]})})();</script>
 </body>
 </html>

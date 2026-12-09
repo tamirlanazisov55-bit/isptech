@@ -197,7 +197,7 @@ document.querySelectorAll('.tabs[role=tablist]').forEach(list => {
 
 // Hover/switch text animation: runs to the end even if the pointer leaves
 (() => {
-  const SEL = '.btn,.icon-btn,.stage__arrow,.tab';
+  const SEL = '.btn,.icon-btn,.stage__arrow';
   const play = b => {
     if (!b || b.classList.contains('is-anim')) return;
     b.classList.add('is-anim');
@@ -206,8 +206,11 @@ document.querySelectorAll('.tabs[role=tablist]').forEach(list => {
     setTimeout(() => { if (!b.getAnimations({ subtree: true }).length) b.classList.remove('is-anim'); }, 100);
   };
   document.addEventListener('mouseover', e => { const b = e.target.closest(SEL); if (b && !b.contains(e.relatedTarget)) play(b); });
-  new MutationObserver(ms => ms.forEach(m => m.target.matches('.tab') && m.oldValue !== m.target.getAttribute('aria-selected') && play(m.target)))
+  new MutationObserver(ms => ms.forEach(m => { const t = m.target; if (!t.matches('.tab') || m.oldValue === t.getAttribute('aria-selected') || t.getAttribute('aria-selected') !== 'true') return; t.style.setProperty('--c0', t.style.getPropertyValue('--c-in') || 'currentColor'); t.style.setProperty('--c1', t.style.getPropertyValue('--c-act') || 'currentColor'); t.classList.remove('is-anim'); void t.offsetWidth; play(t); }))
     .observe(document.body, { subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ['aria-selected'] });
 })();
 // keep hero text aligned when the nav changes size
 (() => { const n = document.querySelector('.nav'), d = document.querySelector('.hero__desc'); if (n && d && window.ResizeObserver) new ResizeObserver(() => { d.style.width = innerWidth >= 1200 ? n.offsetWidth + 'px' : ''; }).observe(n); })();
+
+// active-tab text colour, read once per tab list
+document.querySelectorAll('.tabs').forEach(l => { const a = l.querySelector('.tab[aria-selected=true]'); if (a) { const c = getComputedStyle(a).color, i = l.querySelector('.tab:not([aria-selected=true])'), ci = i ? getComputedStyle(i).color : c; l.querySelectorAll('.tab').forEach(t => { t.style.setProperty('--c-act', c); t.style.setProperty('--c-in', ci); }); } });
