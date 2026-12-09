@@ -93,7 +93,11 @@ function scroller(root, sc, items, onActive) {
     next.disabled = sc.scrollLeft >= max() - 2;
     onActive && onActive(idx());
   };
-  const offs = () => items.map(it => Math.min(max(), it.offsetLeft - items[0].offsetLeft));
+  const offs = () => {
+    const m = max(), st = items[1] ? items[1].offsetLeft - items[0].offsetLeft : m;
+    const o = items.map(it => it.offsetLeft - items[0].offsetLeft).filter(x => x < m - st * .5);
+    return [...o, m];
+  };
   prev.addEventListener('click', () => { const o = offs().filter(x => x < sc.scrollLeft - 4); sc.scrollTo({ left: o.length ? o[o.length - 1] : 0, behavior: 'smooth' }); });
   next.addEventListener('click', () => { const o = offs().find(x => x > sc.scrollLeft + 4); sc.scrollTo({ left: o ?? max(), behavior: 'smooth' }); });
   sc.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
@@ -140,7 +144,7 @@ document.querySelectorAll(DOT_ICONS).forEach(async img => {
     circles.forEach(c => {
       const k = (+c.getAttribute('cx') + +c.getAttribute('cy')) / span;
       c.style.setProperty('--d', `${(k * 1.6 - 1.6).toFixed(2)}s`);
-      c.style.setProperty('--i', `${(+c.getAttribute('cx') / vb[2] * .35).toFixed(3)}s`);
+      c.style.setProperty('--i', `${((1 - +c.getAttribute('cx') / vb[2]) * .3).toFixed(3)}s`);
     });
     svg.querySelectorAll('[clip-path]').forEach(n => n.removeAttribute('clip-path'));
     svg.querySelectorAll('clipPath').forEach(n => n.remove());
