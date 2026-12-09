@@ -168,21 +168,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .gas{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .gas::before,.gas::after{content:"";position:absolute;will-change:transform}
 /* colours sampled from the Figma bitmaps (VGA kinetic / column / CTA) */
-.gas::before{inset:-30% -20%;background:
-  radial-gradient(38% 70% at 26% 22%,#7be6c0 0%,#4bb18d 12%,#1d8761 24%,#0a734d 34%,#00452b 50%,#001911 66%,rgba(0,0,0,0) 82%),
-  radial-gradient(30% 60% at 74% 18%,rgba(43,149,111,.8) 0%,rgba(2,97,62,.6) 25%,rgba(0,41,26,.4) 50%,rgba(0,0,0,0) 75%);
-  animation:gas1 11s ease-in-out infinite alternate}
-.gas::after{inset:-40% -30%;background:
-  radial-gradient(22% 40% at 45% 28%,rgba(123,230,192,.45),rgba(16,122,84,.25) 45%,rgba(0,0,0,0) 75%),
-  radial-gradient(26% 44% at 62% 34%,rgba(3,103,67,.6),rgba(0,0,0,0) 70%);
-  mix-blend-mode:screen;filter:blur(20px);animation:gas2 15s ease-in-out infinite alternate}
-.gas--col::before{inset:-20%;background:
-  radial-gradient(70% 45% at 8% 6%,#025b3b 0%,#012518 30%,#01160f 50%,rgba(0,0,0,0) 75%),
-  radial-gradient(70% 45% at 96% 96%,#00452b 0%,#002b1c 25%,#00170f 50%,rgba(0,0,0,0) 75%)}
-.gas--col::after{inset:-30%;background:radial-gradient(40% 26% at 30% 20%,rgba(2,91,59,.55),rgba(0,0,0,0) 70%),radial-gradient(40% 26% at 75% 80%,rgba(0,69,43,.55),rgba(0,0,0,0) 70%);filter:blur(16px)}
+/* blurred colour blobs (no hard edges): each blob sits inside its own box and is blurred */
+.gas::before,.gas::after{border-radius:50%}
+.gas::before{left:4%;top:-70%;width:48%;height:150%;background:#2b956f;opacity:.85;filter:blur(60px);animation:blobA 10s ease-in-out infinite alternate}
+.gas::after{left:44%;top:-80%;width:42%;height:130%;background:#0a734d;opacity:.8;filter:blur(70px);animation:blobB 13s ease-in-out infinite alternate}
+.kpis .gas{background:radial-gradient(30% 60% at 28% 0%,rgba(123,230,192,.35),rgba(123,230,192,0) 70%)}
+.gas--col::before{left:-10%;top:-30%;width:90%;height:55%;background:#025b3b;opacity:.9;filter:blur(40px)}
+.gas--col::after{left:20%;top:75%;width:90%;height:55%;background:#00452b;opacity:.9;filter:blur(40px)}
+@keyframes blobA{0%{transform:translate3d(-8%,0,0) scale(1)}50%{transform:translate3d(18%,8%,0) scale(1.15)}100%{transform:translate3d(4%,-4%,0) scale(.9)}}
+@keyframes blobB{0%{transform:translate3d(10%,4%,0) scale(1.1)}50%{transform:translate3d(-16%,-6%,0) scale(.9)}100%{transform:translate3d(-4%,8%,0) scale(1.2)}}
 .gas--cta{background:#000604}
-.gas--cta::before{inset:-25%;background:radial-gradient(85% 120% at 22% 20%,#0a714c 0%,#016440 10%,#005838 18%,#00472d 28%,#003926 36%,#012418 48%,#00170f 58%,#00100a 68%,#000705 80%,#000503 100%)}
-.gas--cta::after{inset:-20%;background:radial-gradient(30% 40% at 18% 96%,#000 0%,rgba(0,0,0,.85) 35%,rgba(0,0,0,0) 72%),radial-gradient(34% 42% at 52% 104%,#000 0%,rgba(0,0,0,.8) 40%,rgba(0,0,0,0) 75%),radial-gradient(30% 46% at 88% 92%,#000 0%,rgba(0,0,0,.85) 35%,rgba(0,0,0,0) 72%),radial-gradient(26% 30% at 70% 70%,rgba(0,0,0,.55),rgba(0,0,0,0) 70%),linear-gradient(to bottom,rgba(0,0,0,0) 55%,rgba(0,0,0,.6) 90%);mix-blend-mode:normal;filter:blur(26px);animation:gas2 18s ease-in-out infinite alternate}
+.gas--cta::before{inset:-25%;border-radius:0;filter:none;opacity:1;animation:gasT 14s ease-in-out infinite alternate;left:-25%;top:-25%;width:auto;height:auto;background:radial-gradient(85% 120% at 22% 20%,#0a714c 0%,#016440 10%,#005838 18%,#00472d 28%,#003926 36%,#012418 48%,#00170f 58%,#00100a 68%,#000705 80%,#000503 100%)}
+.gas--cta::after{inset:-20%;background:radial-gradient(30% 40% at 18% 96%,#000 0%,rgba(0,0,0,.85) 35%,rgba(0,0,0,0) 72%),radial-gradient(34% 42% at 52% 104%,#000 0%,rgba(0,0,0,.8) 40%,rgba(0,0,0,0) 75%),radial-gradient(30% 46% at 88% 92%,#000 0%,rgba(0,0,0,.85) 35%,rgba(0,0,0,0) 72%),radial-gradient(26% 30% at 70% 70%,rgba(0,0,0,.55),rgba(0,0,0,0) 70%),linear-gradient(to bottom,rgba(0,0,0,0) 55%,rgba(0,0,0,.6) 90%);mix-blend-mode:normal;filter:blur(26px);border-radius:0;opacity:1;left:-20%;top:-20%;width:auto;height:auto;animation:gasT 18s ease-in-out infinite alternate-reverse}
+@keyframes gasT{0%{transform:translate3d(-5%,-3%,0) scale(1)}50%{transform:translate3d(5%,3%,0) scale(1.06)}100%{transform:translate3d(-2%,4%,0) scale(1.02)}}
 @keyframes gas1{0%{transform:translate3d(-6%,-3%,0) rotate(0) scale(1)}35%{transform:translate3d(6%,5%,0) rotate(9deg) scale(1.14)}70%{transform:translate3d(-3%,6%,0) rotate(-7deg) scale(.92)}100%{transform:translate3d(4%,-4%,0) rotate(4deg) scale(1.06)}}
 @keyframes gas2{0%{transform:translate3d(9%,3%,0) rotate(14deg) scale(1.1)}50%{transform:translate3d(-9%,-6%,0) rotate(-12deg) scale(.86)}100%{transform:translate3d(4%,-4%,0) rotate(6deg) scale(1.22)}}
 .kpi{z-index:1;text-shadow:0 0 18px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.6)}
@@ -245,8 +243,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .benefit__text .s16{font-size:16px}.benefit__text .s14{font-size:14px}
 .carousel-wrap{position:relative}
 .benefits .fade-r,.benefits .fade-l{top:-40px;bottom:-40px}
-.benefits .fade-l{left:calc(var(--gx) * -1)}
-.benefits .fade-r{right:calc(var(--gx) * -1)}
+.benefits .fade-l{left:calc(var(--gx) * -1 - 4px);width:253px;filter:none}
+.benefits .fade-r{right:calc(var(--gx) * -1 - 4px);width:253px;filter:none}
+.benefits .fade-r{background:linear-gradient(to left,#000 3%,rgba(0,0,0,0))}
+.benefits .fade-l{background:linear-gradient(to right,#000 3%,rgba(0,0,0,0))}
 .benefits .fade-l{opacity:0;transition:opacity .5s ease}
 .benefits.is-scrolled .fade-l{opacity:1}
 
@@ -410,7 +410,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .cta .card{height:auto;min-height:480px;padding:72px 20px}
   .cta__content{width:100%}
   .benefit{width:min(320px,82vw)}
-  .benefits .fade-r,.benefits .fade-l{width:40px}
+  .benefits .fade-r,.benefits .fade-l{width:44px}
   .quotes__track{grid-template-columns:1fr;gap:var(--s56)}
   .quote blockquote{font-size:20px;min-height:0}
   .team__media{min-height:720px}
