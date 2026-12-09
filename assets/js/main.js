@@ -161,3 +161,15 @@ document.querySelectorAll('[data-planets]').forEach(pl => {
   });
   card.addEventListener('pointerleave', () => { pl.style.setProperty('--px', 0); pl.style.setProperty('--py', 0); });
 });
+
+// Performance: pause animations and the globe while their section is offscreen
+const io = new IntersectionObserver(es => es.forEach(e => {
+  e.target.classList.toggle('is-off', !e.isIntersecting);
+  const f = e.target.querySelector('iframe');
+  if (f) try { f.contentWindow.__paused = !e.isIntersecting; } catch (_) {}
+}), { rootMargin: '100px' });
+document.querySelectorAll('main > section').forEach(s => io.observe(s));
+document.addEventListener('visibilitychange', () => {
+  const f = document.querySelector('.missions iframe');
+  if (f) try { f.contentWindow.__paused = document.hidden; } catch (_) {}
+});

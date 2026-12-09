@@ -119,7 +119,7 @@ function layout(m){const s=Math.min(H/628,W/700);
  if(m===0)return{R:195*s,cx:W/2-32*s,cy:H/2-6*s};
  if(m===1){const r=Math.min(H*.44,W*.3);return{R:r,cx:W/2,cy:H/2}}
  const r=Math.max(W*.62,H*1.05);return{R:r,cx:W/2,cy:H*.42+r}}
-function resize(){dpr=Math.min(2,devicePixelRatio||1);W=media.clientWidth*dpr;H=media.clientHeight*dpr;cv.width=W;cv.height=H;lay=layout(mode);gridStep=0;build(stepFor(lay.R))}
+function resize(){dpr=Math.min(1.5,devicePixelRatio||1);W=media.clientWidth*dpr;H=media.clientHeight*dpr;cv.width=W;cv.height=H;lay=layout(mode);gridStep=0;build(stepFor(lay.R))}
 new ResizeObserver(resize).observe(media);resize();
 let from=lay,to=lay,modeT=1;
 
@@ -250,7 +250,7 @@ const FX={
 };
 // ---------- loop ----------
 let prev=performance.now()/1e3;
-function frame(){SATN=0;const now=performance.now()/1e3,dt=Math.min(.05,now-prev);prev=now;
+function frame(){const tn=performance.now()/1e3;if(window.__paused||tn-prev<1/61){if(window.__paused)prev=tn;requestAnimationFrame(frame);return}SATN=0;const now=performance.now()/1e3,dt=Math.min(.05,now-prev);prev=now;
  if(modeT<1){modeT=Math.min(1,modeT+dt/1.1);const e=ease(modeT);lay={R:lerp(from.R,to.R,e),cx:lerp(from.cx,to.cx,e),cy:lerp(from.cy,to.cy,e)};Kcur=lerp(Kfrom,KM[mode],e)}
  hudA=lerp(hudA,hud?1:0,Math.min(1,dt*4));
  R=lay.R;cx=lay.cx;cy=lay.cy;
