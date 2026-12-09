@@ -67,7 +67,7 @@ window.ISPOrbs = {
 };
 let W = 0, H = 0;
 const size = () => { const z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z')) || 1, dpr = Math.min(devicePixelRatio || 1, 1.5);
-  const w = Math.round(cv.offsetWidth * z * dpr * .8), h = Math.round(cv.offsetHeight * z * dpr * .8);
+  const w = Math.round(cv.offsetWidth * z * dpr), h = Math.round(cv.offsetHeight * z * dpr);
   if (w !== W || h !== H) { W = cv.width = w; H = cv.height = h; gl.viewport(0, 0, W, H); } };
 const dxPx = () => (parseFloat(getComputedStyle(host).getPropertyValue('--dx')) || 287.5) / cv.offsetWidth * W;
 const hostR = () => host.offsetHeight / cv.offsetHeight * H / 2 * .98;

@@ -52,15 +52,15 @@ const zoom = () => parseFloat(getComputedStyle(document.documentElement).getProp
 const DUR = 2200, ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const step = (it, now) => {
   if (!it.to) return;
-  const x = Math.min(1, (now - it.t0) / (it.calm ? 3600 : DUR)), e = ease(x), q = {};
-  NUM.forEach(k => { q[k] = it.from[k] + (it.to[k] - it.from[k]) * e; });
+  const x = Math.min(1, (now - it.t0) / (it.calm ? 4200 : DUR)), e = ease(x), q = {};
+  NUM.forEach(k => { q[k] = it.calm ? it.from[k] : it.from[k] + (it.to[k] - it.from[k]) * e; });
   COL.forEach(k => { const a = toRGB(it.from[k]), b = toRGB(it.to[k]); q[k] = toHex(a.map((v, i) => v + (b[i] - v) * e)); });
   q.detail = Math.round(q.detail);
   const bump = it.calm ? 0 : Math.sin(Math.PI * x);
   q.warp += .9 * bump; q.contrast += .15 * bump;
   it.boost = it.calm ? 0 : .8 * (x - Math.sin(2 * Math.PI * x) / (2 * Math.PI)); // extra flow time during the morph
   it.p = q;
-  if (x >= 1) { it.p = Object.assign({}, it.to); it.off += it.boost; it.boost = 0; it.to = null; }
+  if (x >= 1) { it.p = it.calm ? Object.assign({}, it.from, Object.fromEntries(COL.map(k => [k, it.to[k]]))) : Object.assign({}, it.to); it.off += it.boost; it.boost = 0; it.to = null; }
 };
 const draw = (it, t) => {
   const z = zoom(), dpr = Math.min(devicePixelRatio || 1, 1.5), res = +it.c.dataset.res || 1;
