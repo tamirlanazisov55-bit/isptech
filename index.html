@@ -9,7 +9,7 @@
 <title>ISPTech — Preview</title>
 <link rel="preload" href="assets/fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/styles.css">
-<script>(function(){var r=document.documentElement;function z(){var w=r.clientWidth||innerWidth;r.style.setProperty('--z',w>=1200?Math.min(w,1920)/1440:1)}z();addEventListener('resize',z)})()</script>
+<script>(function(){var r=document.documentElement;function z(){var w=r.clientWidth||innerWidth,k=w>=1200?Math.max(.86,Math.min(w,2240)/1680):1;r.style.setProperty('--z',k);r.style.setProperty('--hh',Math.max(560,innerHeight/k-(w<768?16:20))+'px')}z();addEventListener('resize',z)})()</script>
 </head>
 <body>
 <main class="page">
@@ -70,6 +70,18 @@
         <img class="op32" src="assets/logos/final-frontier.png" width="132" height="41" alt="Final Frontier">
         <img class="op32" src="assets/logos/join-capital.png" width="93" height="41" alt="Join Capital">
       </div>
+      <div class="logos__group" aria-hidden="true">
+        <img class="dlr" src="assets/logos/dlr.svg" width="44" height="37" alt="">
+        <img src="assets/logos/esa.svg" width="97" height="35" alt="">
+        <img src="assets/logos/faber.svg" width="85" height="38" alt="">
+        <img src="assets/logos/first-momentum.svg" width="169" height="36" alt="">
+      </div>
+      <div class="logos__group" aria-hidden="true">
+        <img src="assets/logos/helmholtz.svg" width="200" height="27" alt="">
+        <img src="assets/logos/htgf.svg" width="121" height="38" alt="">
+        <img class="op32" src="assets/logos/final-frontier.png" width="132" height="41" alt="">
+        <img class="op32" src="assets/logos/join-capital.png" width="93" height="41" alt="">
+      </div>
     </div>
     <div class="fade-l"></div><div class="fade-r"></div>
   </div>
@@ -78,31 +90,57 @@
 <!-- 03 Products -->
 <section class="products section--inset" id="products">
   <div class="card">
-    <img class="products__bg" src="assets/img/products-bg.webp" alt="">
+    <div class="products__bgs" aria-hidden="true"><img class="products__bg is-active" src="assets/img/products-bg.webp" alt=""><img class="products__bg" src="assets/img/products-bg-2.webp" alt="" loading="lazy"><img class="products__bg" src="assets/img/products-bg-3.webp" alt="" loading="lazy"></div>
     <div class="products__inner">
       <div class="products__head">
         <h2 class="h2"><span class="dim">Cost-effective, quickly available, scalable and robust in-space </span>maneuverability solutions</h2>
         <p class="lead">ISPTech makes high-agility spacecraft accessible: cost-effective propulsion, radically simple handling and uncompromised performance. Extensively validated for mission-critical reliability, and delivered fast.</p>
       </div>
       <div class="products__body">
-        <div class="tabs" role="tablist" data-tabs>
+        <div class="tabs" role="tablist" data-tabs data-slides="products">
           <button class="tab" role="tab" aria-selected="true">CubeSats &amp; small satellites</button>
           <button class="tab" role="tab" aria-selected="false">Medium to large spacecraft</button>
           <button class="tab" role="tab" aria-selected="false">Demanding missions &amp; new capabilities</button>
         </div>
-        <div class="stage frame">
-          <div class="spheres">
-            <div class="sphere sphere--side"><img src="assets/img/sphere-left.webp" alt=""></div>
-            <div class="sphere sphere--main"><img src="assets/img/sphere-hynox.webp" alt=""><span>HyNOx</span></div>
-            <div class="sphere sphere--side"><img src="assets/img/sphere-right.webp" alt=""></div>
+        <div class="stage frame" data-stage="products">
+          <div class="pslide is-active" data-slide>
+            <div class="spheres">
+              <div class="sphere sphere--side "><img src="assets/img/sphere-left.webp" alt=""></div>
+              <div class="sphere sphere--main"><img src="assets/img/sphere-hynox.webp" alt=""><span>HyNOx</span></div>
+              <div class="sphere sphere--side "><img src="assets/img/sphere-right.webp" alt=""></div>
+            </div>
+            <div class="features">
+              <div class="feature"><img src="assets/icons/feature-1.svg" alt=""><p>Affordable, quickly available, high-thrust manoeuvres</p></div>
+              <div class="feature"><img src="assets/icons/feature-2.svg" alt=""><p>Cost-driven and responsive CubeSats and SmallSats</p></div>
+              <div class="feature"><img src="assets/icons/feature-2.svg" alt=""><p>High agility with robust, simple and affordable solutions</p></div>
+            </div>
           </div>
-          <div class="features">
-            <div class="feature"><img src="assets/icons/feature-1.svg" alt=""><p>Affordable, quickly available, high-thrust manoeuvres</p></div>
-            <div class="feature"><img src="assets/icons/feature-2.svg" alt=""><p>Cost-driven and responsive CubeSats and SmallSats</p></div>
-            <div class="feature"><img src="assets/icons/feature-2.svg" alt=""><p>High agility with robust, simple and affordable solutions</p></div>
+          <div class="pslide" data-slide>
+            <div class="spheres">
+              <div class="sphere sphere--side sphere--flat"><img src="assets/img/sphere2-left.webp" alt=""></div>
+              <div class="sphere sphere--main"><img src="assets/img/sphere-hiper.webp" alt=""><span>HIPer</span></div>
+              <div class="sphere sphere--side sphere--flat"><img src="assets/img/sphere2-right.webp" alt=""></div>
+            </div>
+            <div class="features">
+              <div class="feature"><img src="assets/icons/feature-1.svg" alt=""><p>High-performance hypergolic and monopropellant propulsion</p></div>
+              <div class="feature"><img src="assets/icons/feature-2.svg" alt=""><p>Larger satellites, capsules, landers and exploration vehicles</p></div>
+              <div class="feature"><img src="assets/icons/feature-2.svg" alt=""><p>Hypergolic performance with simplified handling</p></div>
+            </div>
           </div>
-          <button class="stage__arrow stage__arrow--prev" aria-label="Previous"><img src="assets/icons/arrow-next.svg" alt=""></button>
-          <button class="stage__arrow stage__arrow--next" aria-label="Next"><img src="assets/icons/arrow-next.svg" alt=""></button>
+          <div class="pslide" data-slide>
+            <div class="spheres">
+              <div class="sphere sphere--side sphere--flat"><img src="assets/img/sphere3-left.webp" alt=""></div>
+              <div class="sphere sphere--main"><img src="assets/img/sphere-hipion.webp" alt=""><span>HIPION</span></div>
+              <div class="sphere sphere--side sphere--flat"><img src="assets/img/sphere3-right.webp" alt=""></div>
+            </div>
+            <div class="features">
+              <div class="feature"><img src="assets/icons/feature-1.svg" alt=""><p>Combine rapid response and efficient long-duration mobility</p></div>
+              <div class="feature"><img src="assets/icons/feature-2.svg" alt=""><p>Defence, servicing, logistics and advanced spacecraft</p></div>
+              <div class="feature"><img src="assets/icons/feature-2.svg" alt=""><p>Chemical high-thrust and electric efficiency in one architecture</p></div>
+            </div>
+          </div>
+          <button class="stage__arrow stage__arrow--prev" data-prev aria-label="Previous"><img src="assets/icons/arrow-next.svg" alt=""></button>
+          <button class="stage__arrow stage__arrow--next" data-next aria-label="Next"><img src="assets/icons/arrow-next.svg" alt=""></button>
         </div>
       </div>
     </div>
@@ -142,14 +180,37 @@
     <p class="lead">In-house assembly and testing mean shorter lead times and fewer supplier risks, so we deliver on time and in spec.</p>
   </div>
   <div class="built__body">
-    <div class="frame built__media">
-      <img src="assets/img/built-design.webp" alt="Engineer working on a CAD model">
-      <div class="built__caption">
-        <div><h3 class="h3">Design</h3><p class="text">Cost-driven and responsive CubeSats and SmallSats</p></div>
-        <div class="tags"><span class="tag glass-tag">DIGITAL TWINS</span><span class="tag glass-tag">SIMULATION</span></div>
+    <div class="frame built__media" data-stage="built">
+      <div class="bslide is-active bslide--design" data-slide>
+        <img src="assets/img/built-design.webp" alt="">
+        <div class="built__caption">
+          <div><h3 class="h3">Design</h3><p class="text">Cost-driven and responsive CubeSats and SmallSats</p></div>
+          <div class="tags"><span class="tag glass-tag">DIGITAL TWINS</span><span class="tag glass-tag">SIMULATION</span></div>
+        </div>
       </div>
-    </div>
-    <div class="tabs tabs--glow glass-btn" role="tablist" data-tabs>
+      <div class="bslide" data-slide>
+        <img src="assets/img/built-manufacture.webp" alt="" loading="lazy">
+        <div class="built__caption">
+          <div><h3 class="h3">Manufacture</h3><p class="text">Complex thruster parts are 3D-printed in-house, removing long supplier lead times.</p></div>
+          <div class="tags"><span class="tag glass-tag">ADDITIVE MANUFACTURING</span><span class="tag glass-tag">IN-HOUSE</span></div>
+        </div>
+      </div>
+      <div class="bslide" data-slide>
+        <img src="assets/img/built-assemble.webp" alt="" loading="lazy">
+        <div class="built__caption">
+          <div><h3 class="h3">Assemble</h3><p class="text">Our team integrates complete propulsion systems, keeping quality and schedule under our control.</p></div>
+          <div class="tags"><span class="tag glass-tag">INTEGRATION</span><span class="tag glass-tag">IN SPEC</span></div>
+        </div>
+      </div>
+      <div class="bslide" data-slide>
+        <img src="assets/img/built-test.webp" alt="" loading="lazy">
+        <div class="built__caption">
+          <div><h3 class="h3">Test</h3><p class="text">Hot-fire and vacuum testing on our own stands — 50,000+ firings and counting.</p></div>
+          <div class="tags"><span class="tag glass-tag">HOT-FIRE TEST</span><span class="tag glass-tag">VACUUM CHAMBER</span><span class="tag glass-tag">&gt;50.000 HOTFIRES</span></div>
+        </div>
+      </div>
+      </div>
+    <div class="tabs tabs--glow glass-btn" role="tablist" data-tabs data-slides="built">
       <button class="tab" role="tab" aria-selected="true">Design</button>
       <button class="tab" role="tab" aria-selected="false">Manufacture</button>
       <button class="tab" role="tab" aria-selected="false">Assemble</button>
@@ -213,6 +274,7 @@
         <img class="quote__logo" src="assets/logos/curtin.svg" alt="Curtin University">
       </figure>
     </div>
+    <div class="quotes__blur" aria-hidden="true"></div>
     <div class="arrows">
       <button class="icon-btn icon-btn--prev glass-btn" data-prev aria-label="Previous"><img src="assets/icons/arrow-right-dots-sm.svg" alt=""></button>
       <button class="icon-btn glass-btn" data-next aria-label="Next"><img src="assets/icons/arrow-right-dots-sm.svg" alt=""></button>
@@ -262,17 +324,29 @@
           <h3 class="thesis">The NewSpace age is unfolding</h3>
           <div class="text"><p>The NewSpace age is fundamentally changing how we operate and create value in space. Industrialization of spacecraft and a growing demand for space-based services are driving an unprecedented increase in orbital assets, while the need for sovereign capabilities and independent supply chains is accelerating the development of new space infrastructure.</p><p>Beyond this, entirely new opportunities are emerging as humankind is learning to utilize resources and the unique conditions of space.</p></div>
         </div>
-        <div class="tags"><span class="tag glass-tag">Industrialization</span><span class="tag glass-tag">Space-based services</span><span class="tag glass-tag">Sovereign capabilities</span><span class="tag glass-tag">Independent supply chains</span></div>
+        <div class="tags tags--sm"><span class="tag glass-tag">Industrialization</span><span class="tag glass-tag">Space-based services</span><span class="tag glass-tag">Sovereign capabilities</span><span class="tag glass-tag">Independent supply chains</span></div>
       </div>
-      <!-- Panels 2–4: copy from the client-approved wireframe (node 2062:14301); headlines/tags not designed yet -->
+      <!-- Panels 2–4: Figma 2171:1438 -->
       <div class="whyus__panel glass-frame" role="tabpanel" hidden>
-        <div class="whyus__copy"><div class="text"><p>These developments fundamentally change what is required from maneuverability in space. Operators need increasing agility to respond to changing conditions, protect their assets, meet evolving regulatory requirements and continuously increase the value generated throughout a mission. Yet traditional constraints in cost, performance, lead time and operations continue to limit what can be achieved.</p></div></div>
+        <div class="whyus__copy">
+          <h3 class="thesis">Orbits are becoming contested</h3>
+          <div class="text"><p>With more assets and greater economic value at stake, space is recognised as an important strategic domain. Growing militarization is creating contested orbits, where the ability to manoeuvre, evade threats, inspect objects and respond decisively is becoming essential.</p><p>Operators need increasing agility to respond to changing conditions, protect their assets, meet evolving regulatory requirements and continuously increase the value generated throughout a mission. Yet traditional constraints in cost, performance, lead time and operations continue to limit what can be achieved.</p></div>
+        </div>
+        <div class="tags tags--sm"><span class="tag glass-tag">Evade threats</span><span class="tag glass-tag">Inspect objects</span><span class="tag glass-tag">Protect assets</span><span class="tag glass-tag">Evolving regulation</span></div>
       </div>
       <div class="whyus__panel glass-frame" role="tabpanel" hidden>
-        <div class="whyus__copy"><div class="text"><p>ISPTech delivers the solutions and services to overcome these limitations and enable the agility the NewSpace age requires. Our solutions match to individual mission requirements, combining performance, cost efficiency and operational simplicity without restrictions. With this, ISPTech builds for a future in which space becomes an increasingly active and interconnected economy. As orbital infrastructure grows, the ability to maintain, reposition, refuel and reuse assets will become just as important as launching them. We aim to support this transition with future-proof maneuverability solutions and services designed to accommodate emerging capabilities such as in-situ resource utilization and in-orbit refuelling, enabling more sustainable, long-term operations.</p></div></div>
+        <div class="whyus__copy">
+          <h3 class="thesis">Agility without restrictions</h3>
+          <div class="text"><p>ISPTech delivers the solutions and services to overcome these limitations and enable the agility the NewSpace age requires. Our solutions match individual mission requirements, combining performance, cost efficiency and operational simplicity without restrictions.</p><p>With this, ISPTech builds for a future in which space becomes an increasingly active and interconnected economy.</p></div>
+        </div>
+        <div class="tags tags--sm"><span class="tag glass-tag">Performance</span><span class="tag glass-tag">Cost efficiency</span><span class="tag glass-tag">Operational simplicity</span><span class="tag glass-tag">Mission-matched</span></div>
       </div>
       <div class="whyus__panel glass-frame" role="tabpanel" hidden>
-        <div class="whyus__copy"><div class="text"><p>Ultimately, greater agility means greater value from every asset in orbit. It enables longer and more productive missions, more responsive services and entirely new business models, from orbital logistics and manufacturing to infrastructure maintenance and resource utilization. By removing today's mobility constraints, ISPTech helps unlock the full economic and societal potential of space, supporting the continued growth of existing and the next generation of commercial and institutional activities in orbit.</p></div></div>
+        <div class="whyus__copy">
+          <h3 class="thesis">Every asset keeps creating value</h3>
+          <div class="text"><p>As orbital infrastructure grows, the ability to maintain, reposition, refuel and reuse assets will become just as important as launching them. Our future-proof maneuverability solutions are designed to accommodate in-situ resource utilization and in-orbit refuelling, enabling more sustainable, long-term operations.</p><p>Greater agility enables longer and more productive missions, more responsive services and entirely new business models for commercial and institutional activities in orbit.</p></div>
+        </div>
+        <div class="tags tags--sm"><span class="tag glass-tag">Orbital logistics</span><span class="tag glass-tag">In-space manufacturing</span><span class="tag glass-tag">Infrastructure maintenance</span><span class="tag glass-tag">Resource utilization</span></div>
       </div>
     </div>
   </div>
@@ -285,9 +359,9 @@
     <a class="btn btn--light" href="#news">Blog <img src="assets/icons/arrow-right-dots-alt.svg" alt="" style="height:16px"></a>
   </div>
   <div class="news__grid">
-    <article class="post"><div class="post__img"><img src="assets/img/news-1.webp" alt="" loading="lazy"></div><h3 class="thesis">IENAI and ISPTech partner on European Multi-Mode Propulsion for Commercial and Defence Space Missions</h3><p class="label">August 11, 2026</p></article>
-    <article class="post"><div class="post__img"><img src="assets/img/news-2.webp" alt="" loading="lazy"></div><h3 class="thesis">ISPTech Raises €5.5M Seed Round to Redefine How Spacecraft Manoeuvre in Orbit</h3><p class="label">February 27, 2026</p></article>
-    <article class="post"><div class="post__img"><img src="assets/img/news-3.webp" alt="" loading="lazy"></div><h3 class="thesis">HIP_11 22N thruster reaches TRL 5</h3><p class="label">September 25, 2025</p></article>
+    <article class="post"><a class="post__link" href="#news" aria-label="Read article"></a><div class="post__img"><img src="assets/img/news-1.webp" alt="" loading="lazy"></div><h3 class="thesis">IENAI and ISPTech partner on European Multi-Mode Propulsion for Commercial and Defence Space Missions</h3><p class="label">August 11, 2026</p></article>
+    <article class="post"><a class="post__link" href="#news" aria-label="Read article"></a><div class="post__img"><img src="assets/img/news-2.webp" alt="" loading="lazy"></div><h3 class="thesis">ISPTech Raises €5.5M Seed Round to Redefine How Spacecraft Manoeuvre in Orbit</h3><p class="label">February 27, 2026</p></article>
+    <article class="post"><a class="post__link" href="#news" aria-label="Read article"></a><div class="post__img"><img src="assets/img/news-3.webp" alt="" loading="lazy"></div><h3 class="thesis">HIP_11 22N thruster reaches TRL 5</h3><p class="label">September 25, 2025</p></article>
   </div>
 </section>
 

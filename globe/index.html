@@ -208,9 +208,14 @@ function drawHUD(t){const A=hudA;ctx.save();
  ctx.restore()}
 // ---------- per-mission scenes ----------
 const TH=th=>CU>.5?-PI/2+((((th*.45)%1.5)+1.5)%1.5-.75):th;
-function sat(i,v,act,cls){const p=P(v);if(i>=0)satScreen[i]=p;if(occl(v))return null;
+function sat(i,v,act,cls){const p=P(v),k=SATN++;if(i>=0)satScreen[i]=p;if(occl(v))return null;
  if(cls){ctx.globalAlpha=(act?.9:.35)*GA;ctx.strokeStyle="#fff";ctx.lineWidth=1.2*dpr;ctx.beginPath();ctx.arc(p[0],p[1],3.5*dpr,0,TAU);ctx.stroke();return p}
- dot(p[0],p[1],(act?3:2.2)*dpr,act?1:.45,"#fff");return p}
+ const q=SATP[k];let ang=SATA[k]||0;if(q){const dx=p[0]-q[0],dy=p[1]-q[1];if(dx*dx+dy*dy>.04)ang=Math.atan2(dy,dx)}SATP[k]=[p[0],p[1]];SATA[k]=ang;
+ arrow(p[0],p[1],ang,(act?1:.75)*dpr,act?1:.45);return p}
+// ISP Tech logo arrowhead (Figma 2150:8671) instead of a dot, pointing along the motion
+const ARW=new Path2D("M1.44836 8.15575C1.34789 7.80465 1.51967 7.4312 1.85031 7.28187L13.4482 2.04399C13.9552 1.81502 14.5147 2.22501 14.4574 2.78349L13.0191 16.7961C12.9774 17.2025 12.6151 17.4971 12.2148 17.45L4.29997 16.5203C4.01257 16.4865 3.77371 16.282 3.69323 16.0007L1.44836 8.15575Z");
+let SATN=0;const SATP=[],SATA=[];
+function arrow(x,y,ang,sc,a){ctx.save();ctx.globalAlpha=a*GA;ctx.fillStyle="#fff";ctx.translate(x,y);ctx.rotate(ang+.89);ctx.scale(sc*.75,sc*.75);ctx.translate(-8,-10);ctx.fill(ARW);ctx.restore()}
 function ringLine(n,rho,a){let t1=Math.abs(n[1])<.9?[0,1,0]:[1,0,0];const d=t1[0]*n[0]+t1[1]*n[1]+t1[2]*n[2];t1=t1.map((q,j)=>q-d*n[j]);const l=Math.hypot(...t1);t1=t1.map(q=>q/l);
  const t2=[n[1]*t1[2]-n[2]*t1[1],n[2]*t1[0]-n[0]*t1[2],n[0]*t1[1]-n[1]*t1[0]],pts=[];
  for(let k=0;k<=48;k++){const f=k/48*TAU,c=C(rho),s=S(rho);pts.push(n.map((q,j)=>q*c+(t1[j]*C(f)+t2[j]*S(f))*s))}
@@ -245,7 +250,7 @@ const FX={
 };
 // ---------- loop ----------
 let prev=performance.now()/1e3;
-function frame(){const now=performance.now()/1e3,dt=Math.min(.05,now-prev);prev=now;
+function frame(){SATN=0;const now=performance.now()/1e3,dt=Math.min(.05,now-prev);prev=now;
  if(modeT<1){modeT=Math.min(1,modeT+dt/1.1);const e=ease(modeT);lay={R:lerp(from.R,to.R,e),cx:lerp(from.cx,to.cx,e),cy:lerp(from.cy,to.cy,e)};Kcur=lerp(Kfrom,KM[mode],e)}
  hudA=lerp(hudA,hud?1:0,Math.min(1,dt*4));
  R=lay.R;cx=lay.cx;cy=lay.cy;
