@@ -485,4 +485,5 @@ canvas.whyus__bg{display:block}
 .glow-fill{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:block;mix-blend-mode:screen}
 .glow-lines{position:absolute;z-index:3;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 .feature p{width:240px;max-width:100%;text-wrap:balance;min-height:2.8em}
-.compare.glow-on .compare__hl{display:none}
+.kpis__hl{position:absolute;left:0;top:0;bottom:0;width:66.667%;pointer-events:none}
+.kpis:has(.kpis__hl.glow-on)>.gas,.compare__hl.glow-on>.gas{display:none}

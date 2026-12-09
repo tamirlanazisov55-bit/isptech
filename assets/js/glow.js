@@ -4,22 +4,24 @@ const FS = `precision highp float;
 uniform vec2 uRes;uniform float uTime,uK,uSeed;
 const float PI=3.14159265;
 vec3 pal(float s){s=fract(s);
-  vec3 a=vec3(.48,.90,.75),b=vec3(.17,.58,.44),c=vec3(.04,.45,.30),d=vec3(.12,.62,.62);
-  float x=s*4.;
-  if(x<1.)return mix(a,b,x);if(x<2.)return mix(b,c,x-1.);if(x<3.)return mix(c,d,x-2.);return mix(d,a,x-3.);}
+  vec3 c0=vec3(.48,.90,.75),c1=vec3(.10,.62,.45),c2=vec3(.08,.70,.66),c3=vec3(.20,.58,.86),c4=vec3(.36,.46,.92);
+  float x=s*5.;
+  if(x<1.)return mix(c0,c1,x);if(x<2.)return mix(c1,c2,x-1.);if(x<3.)return mix(c2,c3,x-2.);if(x<4.)return mix(c3,c4,x-3.);return mix(c4,c0,x-4.);}
 void main(){
   vec2 p=gl_FragCoord.xy;vec2 R=uRes;
-  float d=min(min(p.x,R.x-p.x),min(p.y,R.y-p.y));
+  vec4 D=vec4(p.x,R.x-p.x,p.y,R.y-p.y);
   vec2 c=p-R*.5;float s=atan(c.y*R.x/R.y,c.x)/(2.*PI)+.5;
   float t=uTime*.03;
-  float I=.25+.75*pow(.5+.5*sin((s+uSeed)*2.*PI+uTime*.12),2.2);
-  float g=exp(-d/uK)*1.15+exp(-d/(uK*3.5))*.35;
+  float I=.35+.65*pow(.5+.5*sin((s+uSeed)*2.*PI*2.-uTime*.7),1.6);
+  vec4 E=exp(-D/uK)*1.1+exp(-D/(uK*3.5))*.3;float g=E.x+E.y+E.z+E.w;
   g*=I;
-  vec3 col=pal(s*1.+t+uSeed);
+  vec3 col=pal(s*2.-uTime*.06+uSeed);
   float a=clamp(g,0.,1.);
   gl_FragColor=vec4(col*a,a);
 }`;
-const els = [...document.querySelectorAll('.kpis, .compare')];
+const kp = document.querySelector('.kpis');
+if (kp && !kp.querySelector('.kpis__hl')) { const d = document.createElement('div'); d.className = 'kpis__hl'; d.setAttribute('aria-hidden', 'true'); kp.prepend(d); }
+const els = [...document.querySelectorAll('.kpis__hl, .compare__hl')];
 if (!els.length) return;
 const glc = document.createElement('canvas');
 const gl = glc.getContext('webgl', { premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true });
@@ -49,6 +51,6 @@ items.forEach(it => { io.observe(it.el); draw(it, 0); });
 addEventListener('resize', () => items.forEach(it => draw(it, performance.now() / 1000)));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let last = 0;
-const loop = now => { requestAnimationFrame(loop); if (reduce || document.hidden || now - last < 40) return; last = now; items.forEach(it => it.vis && draw(it, now / 1000)); };
+const loop = now => { requestAnimationFrame(loop); if (reduce || document.hidden || now - last < 33) return; last = now; items.forEach(it => it.vis && draw(it, now / 1000)); };
 requestAnimationFrame(loop);
 })();
