@@ -83,7 +83,7 @@ items.forEach(it => io.observe(it.c));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 items.forEach(it => draw(it, 0));
 let last = 0;
-const loop = now => { requestAnimationFrame(loop); if (document.hidden || now - last < 33) return; last = now; const t = reduce ? 0 : now / 1000; items.forEach(it => { if (!it.vis) return; if (it.to) step(it, now); else if (reduce) return; draw(it, t); }); };
+const loop = now => { requestAnimationFrame(loop); if (document.hidden || now - last < 33) return; last = now; const t = reduce ? 0 : now / 1000; items.forEach(it => { if (!it.vis || it.c.closest('.orbs.is-gl')) return; if (it.to) step(it, now); else if (reduce) return; draw(it, t); }); };
 requestAnimationFrame(loop);
 addEventListener('resize', () => items.forEach(it => draw(it, performance.now() / 1000)));
 })();
