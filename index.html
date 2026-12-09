@@ -9,7 +9,7 @@
 <title>ISPTech — Preview</title>
 <link rel="preload" href="assets/fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/styles.css">
-<script>if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0);addEventListener('pageshow',function(){scrollTo(0,0)});(function(){var r=document.documentElement;function z(){var w=r.clientWidth||innerWidth,k=w>=1200?Math.max(.86,Math.min(w,2240)/1680):1;r.style.setProperty('--z',k);r.style.setProperty('--hh',Math.max(560,innerHeight/k-(w<768?16:20))+'px')}z();addEventListener('resize',z)})()</script>
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0);addEventListener('pageshow',function(){scrollTo(0,0)});(function(){var r=document.documentElement;function z(){var w=r.clientWidth||innerWidth,k=w>=1200?Math.max(.86,w/1680):1;r.style.setProperty('--z',k);r.style.setProperty('--hh',Math.max(560,innerHeight/k-(w<768?16:20))+'px')}z();addEventListener('resize',z)})()</script>
 </head>
 <body>
 <main class="page">
@@ -222,7 +222,7 @@
 <!-- 07 CTA — Partner -->
 <section class="cta">
   <div class="card">
-    <img class="cta__bg" src="assets/img/cta-bg.webp" alt="">
+    <div class="gas gas--cta" aria-hidden="true"></div>
     <div class="cta__content">
       <h2 class="h2">Partner with ISPTech <span class="dim">for cost-effective, quickly available, scalable and robust in-space manoeuvrability.</span></h2>
       <a class="btn btn--light" href="#contact">Become a partner <img src="assets/icons/arrow-right-dots.svg" alt=""></a>
@@ -239,26 +239,28 @@
       <button class="icon-btn glass-btn" data-next aria-label="Next"><img src="assets/icons/arrow-right-dots-sm.svg" alt=""></button>
     </div>
   </div>
-  <div class="carousel">
-    <div class="carousel__track" data-track>
-      <article class="benefit"><img src="assets/icons/benefit-1.svg" alt=""><div class="benefit__text"><h3 class="thesis">Confidence in Mission Success</h3><div><p class="s16">Over 50,000 firings under relevant test conditions, independently validated at third-party test facilities.</p><p class="s14">Reliable deorbiting capabilities to support mission success and launch licensing requirements.</p></div></div></article>
-      <article class="benefit"><img src="assets/icons/benefit-2.svg" alt=""><div class="benefit__text"><h3 class="thesis">Simplified Operations &amp; Maximum Payload Availability</h3><div><p class="s16">Low-power propulsion systems maximize power availability for payload operations.</p><p class="s16">Digital twins simplify system integration, simulation and mission planning.</p></div></div></article>
-      <article class="benefit"><img src="assets/icons/benefit-3.svg" alt=""><div class="benefit__text"><h3 class="thesis">Rapid Availability</h3><div><p class="s16">Validated core hardware minimizes non-recurring engineering (NRE) and accelerates delivery.</p><p class="s16">Readily available propellants and additive manufacturing of critical components reduce supply-chain dependencies.</p></div></div></article>
-      <article class="benefit"><img src="assets/icons/benefit-4.svg" alt=""><div class="benefit__text"><h3 class="thesis">Unrestricted Performance on Demand</h3><div><p class="s16">Direct ADCS interfaces and commanding enable precise pointing and momentum desaturation, particularly for CubeSats and SmallSats.</p><p class="s16">No preheating required, enabling immediate thruster availability and sustained steady-state operation for demanding manoeuvres.</p></div></div></article>
-      <article class="benefit"><img src="assets/icons/benefit-5.svg" alt=""><div class="benefit__text"><h3 class="thesis">Launch-Ready Integration</h3><div><p class="s16">Designed for compatibility with SpaceX rideshare requirements.</p><p class="s16">Simplified propellant handling and fueling infrastructure, with HyNOx and Cold Gas systems designed to remain integrated and pre-fueled well ahead of launch.</p></div></div></article>
-      <article class="benefit"><img src="assets/icons/benefit-6.svg" alt=""><div class="benefit__text"><h3 class="thesis">Scalable by Design</h3><div><p class="s16">Modular propulsion architectures adapt to available spacecraft envelopes, not the other way around.</p><p class="s16">In-house assembly and qualification enable responsive production from individual spacecraft to entire constellations.</p></div></div></article>
+  <div class="carousel-wrap">
+    <div class="carousel">
+      <div class="carousel__track" data-track>
+        <article class="benefit"><img src="assets/icons/benefit-1.svg" alt=""><div class="benefit__text"><h3 class="thesis">Confidence in Mission Success</h3><div><p class="s16">Over 50,000 firings under relevant test conditions, independently validated at third-party test facilities.</p><p class="s14">Reliable deorbiting capabilities to support mission success and launch licensing requirements.</p></div></div></article>
+        <article class="benefit"><img src="assets/icons/benefit-2.svg" alt=""><div class="benefit__text"><h3 class="thesis">Simplified Operations &amp; Maximum Payload Availability</h3><div><p class="s16">Low-power propulsion systems maximize power availability for payload operations.</p><p class="s16">Digital twins simplify system integration, simulation and mission planning.</p></div></div></article>
+        <article class="benefit"><img src="assets/icons/benefit-3.svg" alt=""><div class="benefit__text"><h3 class="thesis">Rapid Availability</h3><div><p class="s16">Validated core hardware minimizes non-recurring engineering (NRE) and accelerates delivery.</p><p class="s16">Readily available propellants and additive manufacturing of critical components reduce supply-chain dependencies.</p></div></div></article>
+        <article class="benefit"><img src="assets/icons/benefit-4.svg" alt=""><div class="benefit__text"><h3 class="thesis">Unrestricted Performance on Demand</h3><div><p class="s16">Direct ADCS interfaces and commanding enable precise pointing and momentum desaturation, particularly for CubeSats and SmallSats.</p><p class="s16">No preheating required, enabling immediate thruster availability and sustained steady-state operation for demanding manoeuvres.</p></div></div></article>
+        <article class="benefit"><img src="assets/icons/benefit-5.svg" alt=""><div class="benefit__text"><h3 class="thesis">Launch-Ready Integration</h3><div><p class="s16">Designed for compatibility with SpaceX rideshare requirements.</p><p class="s16">Simplified propellant handling and fueling infrastructure, with HyNOx and Cold Gas systems designed to remain integrated and pre-fueled well ahead of launch.</p></div></div></article>
+        <article class="benefit"><img src="assets/icons/benefit-6.svg" alt=""><div class="benefit__text"><h3 class="thesis">Scalable by Design</h3><div><p class="s16">Modular propulsion architectures adapt to available spacecraft envelopes, not the other way around.</p><p class="s16">In-house assembly and qualification enable responsive production from individual spacecraft to entire constellations.</p></div></div></article>
+      </div>
     </div>
+    <div class="fade-l"></div><div class="fade-r"></div>
   </div>
   <a class="btn btn--light" href="#contact" style="align-self:flex-start">Get in touch <img src="assets/icons/arrow-right-dots.svg" alt=""></a>
-  <div class="fade-l"></div><div class="fade-r"></div>
 </section>
 
 <!-- 09 Customer quotes — slider -->
-<section class="section stack-56 quotes" data-slider>
+<section class="section stack-56 quotes">
   <h2 class="h2">From the teams we fly with</h2>
   <div class="quotes__body">
-    <div class="quotes__track" data-track>
-      <figure class="quote is-active">
+    <div class="quotes__track">
+      <figure class="quote">
         <blockquote>“Our contract with ISPTech is a testament to the short lead time, the great capabilities of their thrusters and propulsion systems, and the capable team behind them.”</blockquote>
         <figcaption class="person"><img src="assets/img/avatar-klaus.png" alt=""><div><p class="name">Sebastian Klaus</p><p class="role">CEO and CO-Founder ATMOS</p></div></figcaption>
         <img class="quote__logo" src="assets/logos/atmos.svg" alt="ATMOS Space Cargo">
@@ -269,13 +271,7 @@
         <img class="quote__logo" src="assets/logos/curtin.svg" alt="Curtin University">
       </figure>
     </div>
-    <div class="quotes__blur" aria-hidden="true"></div>
-    <div class="arrows">
-      <button class="icon-btn icon-btn--prev glass-btn" data-prev aria-label="Previous"><img src="assets/icons/arrow-right-dots-sm.svg" alt=""></button>
-      <button class="icon-btn glass-btn" data-next aria-label="Next"><img src="assets/icons/arrow-right-dots-sm.svg" alt=""></button>
-    </div>
   </div>
-  <div class="fade-l"></div><div class="fade-r"></div>
 </section>
 
 <!-- 10 Team -->
@@ -305,7 +301,7 @@
         <h2 class="h2">Agility for the NewSpace Age</h2>
         <p class="lead">Greater agility means greater value from every asset in orbit.<br>ISPTech removes today’s mobility constraints to unlock the full potential of space.</p>
       </div>
-      <a class="btn btn--light" href="#contact">Back our mission <img src="assets/icons/arrow-right-dots-alt.svg" alt="" style="height:16px"></a>
+      <a class="btn btn--light" href="#contact">Back our mission <img src="assets/icons/arrow-right-dots.svg" alt=""></a>
     </div>
     <div class="whyus__body" data-tabpanels>
       <div class="tabs tabs--vertical" role="tablist" data-tabs>
@@ -351,7 +347,7 @@
 <section class="section stack-56" id="news">
   <div class="news__head">
     <h2 class="h2">Latest news</h2>
-    <a class="btn btn--light" href="#news">Blog <img src="assets/icons/arrow-right-dots-alt.svg" alt="" style="height:16px"></a>
+    <a class="btn btn--light" href="#news">Blog <img src="assets/icons/arrow-right-dots.svg" alt=""></a>
   </div>
   <div class="news__grid">
     <article class="post"><a class="post__link" href="#news" aria-label="Read article"></a><div class="post__img"><span class="post__go label">Read article <img src="assets/icons/arrow-right-dots-sm.svg" alt=""></span><img src="assets/img/news-1.webp" alt="" loading="lazy"></div><h3 class="thesis">IENAI and ISPTech partner on European Multi-Mode Propulsion for Commercial and Defence Space Missions</h3><p class="label">August 11, 2026</p></article>

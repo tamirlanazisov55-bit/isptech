@@ -1,3 +1,8 @@
+// Button labels in a span (for the hover blur-swap)
+document.querySelectorAll('.btn').forEach(b => [...b.childNodes].forEach(n => {
+  if (n.nodeType === 3 && n.textContent.trim()) { const sp = document.createElement('span'); sp.className = 'btn__t'; sp.textContent = n.textContent.trim(); n.replaceWith(sp); }
+}));
+
 // Slides driven by tabs: [data-slides=name] tabs -> [data-stage=name] [data-slide]
 document.querySelectorAll('[data-stage]').forEach(st => {
   const name = st.dataset.stage;
@@ -84,11 +89,13 @@ function scroller(root, sc, items, onActive) {
   };
   const sync = () => {
     prev.disabled = sc.scrollLeft <= 2;
+    root.classList.toggle('is-scrolled', sc.scrollLeft > 2);
     next.disabled = sc.scrollLeft >= max() - 2;
     onActive && onActive(idx());
   };
-  prev.addEventListener('click', () => to(idx() - 1));
-  next.addEventListener('click', () => to(sc.scrollLeft >= max() - 2 ? items.length : idx() + 1));
+  const offs = () => items.map(it => Math.min(max(), it.offsetLeft - items[0].offsetLeft));
+  prev.addEventListener('click', () => { const o = offs().filter(x => x < sc.scrollLeft - 4); sc.scrollTo({ left: o.length ? o[o.length - 1] : 0, behavior: 'smooth' }); });
+  next.addEventListener('click', () => { const o = offs().find(x => x > sc.scrollLeft + 4); sc.scrollTo({ left: o ?? max(), behavior: 'smooth' }); });
   sc.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
   addEventListener('resize', sync);
   // mouse drag (touch & trackpad are native)
@@ -114,13 +121,6 @@ function scroller(root, sc, items, onActive) {
 document.querySelectorAll('[data-carousel]').forEach(root => {
   const sc = root.querySelector('.carousel');
   scroller(root, sc, [...sc.querySelector('[data-track]').children]);
-});
-document.querySelectorAll('[data-slider]').forEach(root => {
-  const sc = root.querySelector('[data-track]'), slides = [...sc.children];
-  // let the last quote reach the start position (active slot)
-  const pad = () => { const gx = parseFloat(getComputedStyle(sc).paddingLeft); sc.style.paddingRight = Math.max(gx, sc.clientWidth - slides[slides.length - 1].offsetWidth - gx) + 'px'; };
-  pad(); addEventListener('resize', pad);
-  scroller(root, sc, slides, i => slides.forEach((s, j) => s.classList.toggle('is-active', j === i)));
 });
 
 // Dotted icons: inline the SVG so each dot can pulse (diagonal wave)
