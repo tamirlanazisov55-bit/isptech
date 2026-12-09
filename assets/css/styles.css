@@ -139,11 +139,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .orb img{width:100%;height:100%;border-radius:50%}
 .orb span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:24px;line-height:1.2;letter-spacing:-.12px;transition:opacity .6s ease}
 .orb[data-pos="0"]{z-index:2}
-.orb[data-pos="-1"]{transform:translateX(calc(var(--dx) * -1)) scale(.5);filter:blur(9px) brightness(.75);opacity:.85}
-.orb[data-pos="1"]{transform:translateX(var(--dx)) scale(.5);filter:blur(9px) brightness(.75);opacity:.85}
+.orb[data-pos="-1"]{transform:translateX(calc(var(--dxm) * -1)) scale(.5);filter:blur(9px) brightness(.75);opacity:.85}
+.orb[data-pos="1"]{transform:translateX(var(--dxm)) scale(.5);filter:blur(9px) brightness(.75);opacity:.85}
 .orb:not([data-pos="0"]) span{opacity:0}
-.orb[data-pos="-2"]{transform:translateX(calc(var(--dx) * -1.45)) scale(.38);filter:blur(16px) brightness(.6);opacity:0;transition:transform 1.2s cubic-bezier(.65,0,.35,1),filter 1.2s cubic-bezier(.65,0,.35,1),opacity .45s ease}
-.orb[data-pos="2"]{transform:translateX(calc(var(--dx) * 1.45)) scale(.38);filter:blur(16px) brightness(.6);opacity:0;transition:transform 1.2s cubic-bezier(.65,0,.35,1),filter 1.2s cubic-bezier(.65,0,.35,1),opacity .45s ease}
+.orb[data-pos="-2"]{transform:translateX(calc(var(--dxm) * -1.45)) scale(.38);filter:blur(16px) brightness(.6);opacity:0;transition:transform 1.2s cubic-bezier(.65,0,.35,1),filter 1.2s cubic-bezier(.65,0,.35,1),opacity .45s ease}
+.orb[data-pos="2"]{transform:translateX(calc(var(--dxm) * 1.45)) scale(.38);filter:blur(16px) brightness(.6);opacity:0;transition:transform 1.2s cubic-bezier(.65,0,.35,1),filter 1.2s cubic-bezier(.65,0,.35,1),opacity .45s ease}
 .orb[data-pos="-2"] span,.orb[data-pos="2"] span{opacity:0}
 .pfeat{display:grid;width:100%}
 .pslide{grid-area:1/1;opacity:0;visibility:hidden;transform:translateX(var(--sx,0px));filter:blur(4px);transition:opacity .5s ease,transform .8s cubic-bezier(.65,0,.35,1),filter .5s ease,visibility 0s .8s}
@@ -470,3 +470,9 @@ html.intro .hero :is(.hero__logo,.nav,.hero__left,.hero__desc){opacity:0}
 .products__gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 canvas.whyus__bg{display:block}
 .orb span{transition:opacity .5s ease}.orb span.is-swap{opacity:0}
+.orbs{--dxm:var(--dx)}
+.orbs.is-goo{filter:url(#goo)}
+.orbs.is-merge{--dxm:calc(var(--dx) * .6)}
+.orbs.is-merge .orb{filter:none;transition:transform .6s cubic-bezier(.45,0,.2,1),filter .6s ease,opacity .45s ease}
+.orbs.is-merge .orb[data-pos="-1"],.orbs.is-merge .orb[data-pos="1"]{transform:translateX(calc(var(--dxm) * var(--sg,1))) scale(.62)}
+.orbs.is-merge .orb[data-pos="-1"]{--sg:-1}

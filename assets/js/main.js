@@ -27,20 +27,17 @@ document.querySelectorAll('[data-stage]').forEach(st => {
     k += delta;
     i = ((k % S) + S) % S;
     const L = orbs.length, map = { 0: 0, 1: 1, 2: 2, [L - 2]: -2, [L - 1]: -1 };
-    if (name === 'products' && window.ISPSpheres) {
-      // liquid morph in place: each visible sphere flows into its new product
-      const PM = [1, 0, 2], NM = ['HyNOx', 'HIPer', 'HIPION'];
-      [-1, 0, 1].forEach(pos => {
-        const o = orbs.find(x => x.dataset.pos === String(pos)); if (!o) return;
-        const idx = ((i + pos) % S + S) % S, cv = o.querySelector('canvas'), sp = o.querySelector('span');
-        cv && window.ISPSpheres.morph(cv, PM[idx]);
-        if (sp && pos === 0) { sp.classList.add('is-swap'); setTimeout(() => { sp.textContent = NM[idx]; sp.classList.remove('is-swap'); }, 550); }
-      });
-      const bgc = document.querySelector('.products__gl'); bgc && window.ISPSpheres.morph(bgc, PM[i]);
-    } else orbs.forEach((o, j) => {
+    const place = () => orbs.forEach((o, j) => {
       const d = ((j - k) % L + L) % L;
       o.dataset.pos = map[d] ?? (dir > 0 ? 2 : -2);
     });
+    if (name === 'products') {
+      // spheres converge, fuse like drops (goo filter), then split into the new order
+      const ob = st.querySelector('.orbs');
+      clearTimeout(ob._t); clearTimeout(ob._g); ob.classList.add('is-goo', 'is-merge');
+      ob._t = setTimeout(() => { place(); ob.classList.remove('is-merge'); ob._g = setTimeout(() => ob.classList.remove('is-goo'), 1000); }, 600);
+      const bgc = document.querySelector('.products__gl'); bgc && window.ISPSpheres && window.ISPSpheres.morph(bgc, [1, 0, 2][i]);
+    } else place();
     if (name === 'products') {
       // text slides in from the side the orbs move to
       const inc = slides[i], out = slides.find(x => x.classList.contains('is-active'));
