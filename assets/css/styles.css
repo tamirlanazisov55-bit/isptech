@@ -454,3 +454,13 @@ svg.dots circle{animation:dotpulse 2.8s ease-in-out infinite;animation-delay:var
 
 .tab.is-anim .btn__c{animation-name:softswap}
 @keyframes softswap{0%{opacity:1;transform:none;filter:blur(0);color:var(--c0)}33%{opacity:0;transform:translateY(-6px);filter:blur(6px);color:var(--c0)}34%{opacity:0;transform:translateY(6px);filter:blur(6px);color:var(--c1)}100%{opacity:1;transform:none;filter:blur(0);color:var(--c1)}}
+/* Reveal system: intro + scroll (once) */
+.is-in .rv,.is-in .rv-w,.is-in .rv-c{transition:opacity .9s cubic-bezier(.22,1,.36,1) var(--rd,0s),transform .9s cubic-bezier(.22,1,.36,1) var(--rd,0s),filter .9s cubic-bezier(.22,1,.36,1) var(--rd,0s)}
+.rv{opacity:0;transform:translateY(14px);filter:blur(6px)}
+.rv-w{display:inline-block;opacity:0;transform:translateY(10px);filter:blur(8px)}
+.rv-c{opacity:0;transform:translateY(24px)}
+.is-in .rv,.is-in .rv-w,.is-in .rv-c,.rv.is-in,.rv-c.is-in{opacity:1;transform:none;filter:none}
+.hero video,.hero .hero__img{transition:opacity 1.6s ease}
+.hero:not(.is-in) video,.hero:not(.is-in) .hero__img{opacity:0}
+@media (prefers-reduced-motion:reduce){.rv,.rv-w,.rv-c{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}}
+html.intro .hero :is(.hero__logo,.nav,.hero__left,.hero__desc){opacity:0}

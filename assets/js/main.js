@@ -214,3 +214,66 @@ document.querySelectorAll('.tabs[role=tablist]').forEach(list => {
 
 // active-tab text colour, read once per tab list
 document.querySelectorAll('.tabs').forEach(l => { const a = l.querySelector('.tab[aria-selected=true]'); if (a) { const c = getComputedStyle(a).color, i = l.querySelector('.tab:not([aria-selected=true])'), ci = i ? getComputedStyle(i).color : c; l.querySelectorAll('.tab').forEach(t => { t.style.setProperty('--c-act', c); t.style.setProperty('--c-in', ci); }); } });
+
+// Reveal system: hero intro on load, sections reveal once on scroll
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.remove('intro'); return; }
+  const words = (el, base, step) => {
+    let i = 0;
+    const walk = n => [...n.childNodes].forEach(c => {
+      if (c.nodeType === 3) {
+        const f = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(w => {
+          if (!w) return;
+          if (/^\s+$/.test(w)) { f.append(' '); return; }
+          const s = document.createElement('span'); s.className = 'rv-w'; s.textContent = w;
+          s.style.setProperty('--rd', `${base + i++ * step}ms`); f.append(s);
+        });
+        c.replaceWith(f);
+      } else if (c.nodeType === 1 && !c.classList.contains('btn__t')) walk(c);
+    });
+    walk(el);
+    return base + i * step;
+  };
+  const mark = (el, cls, d) => { el.classList.add(cls); el.style.setProperty('--rd', `${d}ms`); };
+  const cleanup = sec => setTimeout(() => sec.querySelectorAll('.rv,.rv-w,.rv-c').forEach(e => { e.classList.remove('rv', 'rv-c'); if (!e.classList.contains('rv-w')) e.style.removeProperty('--rd'); }), 2600);
+
+  // Hero intro
+  const hero = document.querySelector('.hero');
+  if (hero) {
+    const lg = hero.querySelector('.hero__logo'); lg && mark(lg, 'rv', 150);
+    hero.querySelectorAll('.nav > *').forEach((e, i) => mark(e, 'rv', 250 + i * 80));
+    const h1 = hero.querySelector('h1'); const end = h1 ? words(h1, 400, 45) : 400;
+    hero.querySelectorAll('.hero__ctas > *').forEach((e, i) => mark(e, 'rv', end + 80 + i * 80));
+    const ds = hero.querySelector('.hero__desc'); ds && mark(ds, 'rv', end + 200);
+    document.documentElement.classList.remove('intro'); hero.querySelectorAll('.rv,.rv-w').forEach(e => getComputedStyle(e).opacity); void hero.offsetWidth;
+    setTimeout(() => { hero.classList.add('is-in'); cleanup(hero); }, 60);
+  }
+
+  // Sections
+  const CARDS = '.stat,.logos__viewport,.products .stage,.kpi,.compare,.built .stage,.built .tabs,.benefit,.carousel-wrap,.quote,.team__media,.missions iframe,.whyus .tabs,.whyus__panel,.news__grid > *,.footer__brand,.footer__col,.footer__bottom';
+  const TEXT = '.label,.lead,.products__head p,.head p,.whyus__head p,.tabs:not(.whyus .tabs):not(.built .tabs),.cta .btn,.benefits__head .icon-btn,.news__head .btn,.whyus__head .btn,.benefits > .btn';
+  const secs = [...document.querySelectorAll('main > section:not(.hero), body > section:not(.hero), .page > section:not(.hero), footer')];
+  const seen = new Set();
+  secs.forEach(sec => {
+    if (seen.has(sec)) return; seen.add(sec);
+    let t = 0;
+    sec.querySelectorAll('h2').forEach(h => { t = Math.max(t, words(h, 0, 35)); });
+    sec.querySelectorAll(TEXT).forEach((e, i) => { if (!e.closest('.rv,.rv-c') && !e.closest('[hidden]')) mark(e, 'rv', 120 + i * 60); });
+    sec.querySelectorAll(CARDS).forEach((e, i) => { if (!e.closest('.rv,.rv-c') && !e.querySelector('.rv-c')) mark(e, 'rv-c', 200 + Math.min(i, 10) * 70); });
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); cleanup(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  seen.forEach(s => io.observe(s));
+
+  // Count-up for stat numbers
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; cio.unobserve(e.target);
+    const el = e.target, src = el.textContent, m = src.match(/(\d[\d.]*)/); if (!m) return;
+    const raw = m[1], n = parseInt(raw.replace(/\./g, ''), 10); if (n >= 1900 && n <= 2100) return;
+    const fmt = v => raw.includes('.') ? Math.round(v).toLocaleString('de-DE') : String(Math.round(v));
+    const t0 = performance.now(), D = 1600;
+    const step = now => { const p = Math.min(1, (now - t0) / D), k = 1 - Math.pow(2, -10 * p); el.textContent = src.replace(raw, fmt(n * (p < 1 ? k : 1))); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('.number').forEach(e => cio.observe(e));
+})();
