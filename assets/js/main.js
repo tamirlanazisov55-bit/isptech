@@ -187,3 +187,10 @@ document.querySelectorAll('.tabs[role=tablist]').forEach(list => {
   addEventListener('load', place);
   place();
 });
+// Hero bottom-right text starts at the left edge of the nav frame
+(() => {
+  const n = document.querySelector('.nav'), d = document.querySelector('.hero__desc');
+  if (!n || !d) return;
+  const fit = () => { d.style.width = innerWidth >= 1200 ? n.offsetWidth + 'px' : ''; };
+  fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit);
+})();
