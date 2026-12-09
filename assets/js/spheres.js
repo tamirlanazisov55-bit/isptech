@@ -39,15 +39,51 @@ const setU = (p, t) => {
   ['c0','c1','c2','c3'].forEach((c, i) => gl.uniform3fv(un('uC' + i), hex(p[c])));
   gl.uniform3fv(un('uAcc'), hex(p.acc)); gl.uniform3fv(un('uRimC'), hex(p.rimC));
 };
-const items = targets.map(c => ({ c, ctx: c.getContext('2d'), p: P(Object.assign({}, PRESETS[+c.dataset.sphere] || PRESETS[0], { radius: .985, edge: .02 }, c.dataset.lang ? { lAng: +c.dataset.lang } : {})), vis: false, off: Math.random() * 50 }));
-const size = it => { const r = it.c.getBoundingClientRect(); const z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z')) || 1; const css = it.c.offsetWidth || r.width; const px = Math.min(640, Math.round(css * z * Math.min(devicePixelRatio || 1, 1.5) * (+it.c.dataset.res || 1))); if (px > 0 && it.c.width !== px) { it.c.width = it.c.height = px; } return it.c.width; };
-const draw = (it, t) => { const s = size(it); if (!s) return; if (glc.width !== s) { glc.width = glc.height = s; } gl.viewport(0, 0, s, s); gl.uniform4f(un('uVP'), 0, 0, s, s); setU(it.p, t + it.off); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); it.ctx.clearRect(0, 0, s, s); it.ctx.drawImage(glc, 0, 0); };
+const NUM = Object.keys(BASE).filter(k => typeof BASE[k] === 'number');
+const COL = Object.keys(BASE).filter(k => typeof BASE[k] === 'string');
+const toRGB = h => [1,3,5].map(i => parseInt(h.substr(i, 2), 16));
+const toHex = a => '#' + a.map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+const mk = (c, idx) => {
+  const d = c.dataset, bg = d.bg !== undefined;
+  return P(Object.assign({}, PRESETS[idx] || PRESETS[0], { radius: .985, edge: bg ? .3 : .02 }, bg ? { grain: 0 } : {}, d.lang ? { lAng: +d.lang } : {}, d.lel ? { lEl: +d.lel } : {}));
+};
+const items = targets.map(c => { const p = mk(c, +c.dataset.sphere); return { c, ctx: c.getContext('2d'), bg: c.dataset.bg !== undefined, p, from: null, to: null, t0: 0, vis: false, off: Math.random() * 50, boost: 0 }; });
+const zoom = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z')) || 1;
+const DUR = 1500, ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const step = (it, now) => {
+  if (!it.to) return;
+  const x = Math.min(1, (now - it.t0) / DUR), e = ease(x), q = {};
+  NUM.forEach(k => { q[k] = it.from[k] + (it.to[k] - it.from[k]) * e; });
+  COL.forEach(k => { const a = toRGB(it.from[k]), b = toRGB(it.to[k]); q[k] = toHex(a.map((v, i) => v + (b[i] - v) * e)); });
+  q.detail = Math.round(q.detail);
+  const bump = Math.sin(Math.PI * x);
+  q.warp += 2.6 * bump; q.scale *= 1 + .35 * bump; q.contrast += .5 * bump;
+  it.boost = 1.8 * (x - Math.sin(2 * Math.PI * x) / (2 * Math.PI)); // extra flow time during the morph
+  it.p = q;
+  if (x >= 1) { it.p = Object.assign({}, it.to); it.off += it.boost; it.boost = 0; it.to = null; }
+};
+const draw = (it, t) => {
+  const z = zoom(), dpr = Math.min(devicePixelRatio || 1, 1.5), res = +it.c.dataset.res || 1;
+  const w = Math.max(1, Math.round(it.c.offsetWidth * z * dpr * res)), h = it.bg ? Math.max(1, Math.round(it.c.offsetHeight * z * dpr * res)) : w;
+  const W = Math.min(it.bg ? 900 : 640, w), H = Math.round(h * W / w);
+  if (it.c.width !== W || it.c.height !== H) { it.c.width = W; it.c.height = H; }
+  if (glc.width !== W || glc.height !== H) { glc.width = W; glc.height = H; }
+  let vx = 0, vy = 0, vs = W;
+  if (it.bg) { const R = (+it.c.dataset.r || 1) * W; vx = (+it.c.dataset.cx || .5) * W - R; vy = H - (+it.c.dataset.cy || .5) * H - R; vs = 2 * R; }
+  gl.viewport(0, 0, W, H); gl.uniform4f(un('uVP'), vx, vy, vs, vs);
+  setU(it.p, t + it.off + it.boost);
+  gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  it.ctx.clearRect(0, 0, W, H); it.ctx.drawImage(glc, 0, 0);
+};
+window.ISPSpheres = {
+  morph(c, idx) { const it = items.find(i => i.c === c); if (!it) return; const to = mk(c, idx); if (it.to) { it.off += it.boost; it.boost = 0; } it.from = Object.assign({}, it.p); it.to = to; it.t0 = performance.now(); }
+};
 const io = new IntersectionObserver(es => es.forEach(e => { const it = items.find(i => i.c === e.target); if (it) it.vis = e.isIntersecting; }), { rootMargin: '200px 0px' });
 items.forEach(it => io.observe(it.c));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 items.forEach(it => draw(it, 0));
 let last = 0;
-const loop = now => { requestAnimationFrame(loop); if (reduce || document.hidden || now - last < 33) return; last = now; const t = now / 1000; items.forEach(it => { if (it.vis && getComputedStyle(it.c).opacity !== '0') draw(it, t); }); };
+const loop = now => { requestAnimationFrame(loop); if (document.hidden || now - last < 33) return; last = now; const t = reduce ? 0 : now / 1000; items.forEach(it => { if (!it.vis) return; if (it.to) step(it, now); else if (reduce) return; draw(it, t); }); };
 requestAnimationFrame(loop);
 addEventListener('resize', () => items.forEach(it => draw(it, performance.now() / 1000)));
 })();
