@@ -56,6 +56,7 @@ const DUR = 2200, ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 
 const step = (it, now) => {
   if (!it.to) return;
   const x = Math.min(1, (now - it.t0) / (it.calm ? 2800 : DUR)), e = ease(x), q = {};
+  if (it.calm) { it.ghostA = 1 - (x * x * (3 - 2 * x)); if (x >= 1) { it.ghost = null; it.ghostA = 0; it.to = null; } return; }
   NUM.forEach(k => { q[k] = it.calm && k !== 'lAng' && k !== 'lEl' ? it.from[k] : it.from[k] + (it.to[k] - it.from[k]) * e; });
   COL.forEach(k => { const a = toRGB(it.from[k]), b = toRGB(it.to[k]); q[k] = toHex(a.map((v, i) => v + (b[i] - v) * e)); });
   q.detail = Math.round(q.detail);
@@ -77,9 +78,15 @@ const draw = (it, t) => {
   setU(it.p, t + it.off + it.boost);
   gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   it.ctx.clearRect(0, 0, W, H); it.ctx.drawImage(glc, 0, 0);
+  if (it.ghost && it.ghostA > 0) { setU(it.ghost, t + it.off); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); it.ctx.globalAlpha = it.ghostA; it.ctx.drawImage(glc, 0, 0); it.ctx.globalAlpha = 1; }
 };
 window.ISPSpheres = {
-  morph(c, idx) { const it = items.find(i => i.c === c); if (!it) return; const to = mk(c, idx); if (it.to) { it.off += it.boost; it.boost = 0; } it.from = Object.assign({}, it.p); it.to = to; it.t0 = performance.now(); }
+  morph(c, idx) { const it = items.find(i => i.c === c); if (!it) return; const to = mk(c, idx); if (it.to) { it.off += it.boost; it.boost = 0; }
+    if (it.calm) { // same transition for every background: crossfade from the old look to the new one (texture keeps flowing in both)
+      it.ghost = it.to && it.ghostA > .5 ? it.ghost : Object.assign({}, it.p);
+      it.p = Object.assign({}, it.p, Object.fromEntries(COL.concat(['lAng', 'lEl']).map(k => [k, to[k]])));
+      it.from = it.ghost; it.to = to; it.ghostA = 1; it.t0 = performance.now(); return; }
+    it.from = Object.assign({}, it.p); it.to = to; it.t0 = performance.now(); }
 };
 const io = new IntersectionObserver(es => es.forEach(e => { const it = items.find(i => i.c === e.target); if (it) it.vis = e.isIntersecting; }), { rootMargin: '200px 0px' });
 items.forEach(it => io.observe(it.c));
