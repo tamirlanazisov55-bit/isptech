@@ -115,7 +115,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .logos{position:relative;padding:0 var(--px,120px) 60px;display:flex;flex-direction:column;gap:var(--s24)}
 .logos__viewport{position:relative;overflow:hidden;margin:0 calc(-1 * var(--px,120px))}
 .logos__row{--mg:120px;display:flex;align-items:center;gap:var(--mg);padding:var(--s32) 0;width:max-content;animation:marquee 60s linear infinite}
-.logos__row:hover{animation-play-state:paused}
 @keyframes marquee{to{transform:translateX(calc(-50% - var(--mg,120px) / 2))}}
 .logos__group{display:flex;align-items:center;gap:var(--s120);flex:none}
 .logos__group img{flex:none;max-width:none}
@@ -488,4 +487,12 @@ canvas.whyus__bg{display:block}
 .kpis__hl{position:absolute;inset:0;pointer-events:none}
 .kpis:has(.kpis__hl.glow-on)>.gas,.compare__hl.glow-on>.gas{display:none}
 .outcomes>.btn{align-self:flex-start}
-.cta:not(.cta--contact) .card{background:#000}
+
+
+.tab[aria-selected=false].is-anim .btn__c{animation:none}
+.cta__hl{position:absolute;inset:0;pointer-events:none;border-radius:inherit;overflow:hidden}
+.footer__brand a{display:inline-flex;align-self:flex-start}
+.post.is-anim .btn__c{animation:softin .7s cubic-bezier(.22,1,.36,1) calc(var(--k,0s) + .08s) both}
+.post.is-anim svg.dots circle{animation:dotin .7s cubic-bezier(.45,0,.2,1) calc(var(--i,0s) + .2s) both}
+@keyframes softin{0%{opacity:0;transform:translateY(6px);filter:blur(6px)}100%{opacity:1;transform:none;filter:blur(0)}}
+@keyframes dotin{0%{opacity:0;transform:scale(0)}100%{opacity:1;transform:scale(1)}}

@@ -1,5 +1,5 @@
 // Button labels in a span (for the hover blur-swap)
-document.querySelectorAll('.btn, .tab').forEach(b => [...b.childNodes].forEach(n => {
+document.querySelectorAll('.btn, .tab, .post__go').forEach(b => [...b.childNodes].forEach(n => {
   if (n.nodeType !== 3 || !n.textContent.trim()) return;
   // soft-blur-in (pixel-point/animate-text spec, small-text variant): per character, 15ms stagger
   const t = n.textContent.trim(), sp = document.createElement('span');
@@ -145,7 +145,7 @@ document.querySelectorAll('[data-carousel]').forEach(root => {
 });
 
 // Dotted icons: inline the SVG so each dot can pulse (diagonal wave)
-const DOT_ICONS = '.feature img, .benefit > img, .btn img, .icon-btn img, .stage__arrow img';
+const DOT_ICONS = '.feature img, .benefit > img, .btn img, .post__go img, .icon-btn img, .stage__arrow img';
 const svgCache = {};
 document.querySelectorAll(DOT_ICONS).forEach(async img => {
   const src = img.getAttribute('src');
@@ -202,7 +202,7 @@ document.querySelectorAll('.tabs[role=tablist]').forEach(list => {
 
 // Hover/switch text animation: runs to the end even if the pointer leaves
 (() => {
-  const SEL = '.btn,.icon-btn,.stage__arrow';
+  const SEL = '.btn,.icon-btn,.stage__arrow,.post';
   const play = b => {
     if (!b || b.classList.contains('is-anim')) return;
     b.classList.add('is-anim');
@@ -211,7 +211,7 @@ document.querySelectorAll('.tabs[role=tablist]').forEach(list => {
     setTimeout(() => { if (!b.getAnimations({ subtree: true }).length) b.classList.remove('is-anim'); }, 100);
   };
   document.addEventListener('mouseover', e => { const b = e.target.closest(SEL); if (b && !b.contains(e.relatedTarget)) play(b); });
-  new MutationObserver(ms => ms.forEach(m => { const t = m.target; if (!t.matches('.tab') || m.oldValue === t.getAttribute('aria-selected') || t.getAttribute('aria-selected') !== 'true') return; t.style.setProperty('--c0', t.style.getPropertyValue('--c-in') || 'currentColor'); t.style.setProperty('--c1', t.style.getPropertyValue('--c-act') || 'currentColor'); t.classList.remove('is-anim'); void t.offsetWidth; play(t); }))
+  new MutationObserver(ms => ms.forEach(m => { const t = m.target; if (!t.matches('.tab') || m.oldValue === t.getAttribute('aria-selected')) return; if (t.getAttribute('aria-selected') !== 'true') { t.classList.remove('is-anim'); return; } t.style.setProperty('--c0', t.style.getPropertyValue('--c-in') || 'currentColor'); t.style.setProperty('--c1', t.style.getPropertyValue('--c-act') || 'currentColor'); t.classList.remove('is-anim'); void t.offsetWidth; play(t); }))
     .observe(document.body, { subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ['aria-selected'] });
 })();
 // keep hero text aligned when the nav changes size
