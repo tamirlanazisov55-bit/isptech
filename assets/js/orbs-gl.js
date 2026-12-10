@@ -13,7 +13,8 @@ const PRESETS = [
  P({lAng:145,lEl:20,c0:'#d3ecc7',c1:'#6e8f66',c2:'#173612',c3:'#020a00',acc:'#e0f2d6',stretch:3,tilt:-5,seed:55}),
  P({lAng:50,lEl:20,wrap:.9,hard:1.2,gamma:.85,c0:'#eef7ff',c1:'#93bfe8',c2:'#3a6995',c3:'#022649',acc:'#e3f1ff',accAmt:.2,lineFreq:12,lineSharp:6,tilt:-32,stretch:4.5,specks:.12,speckSize:1,speckAmt:.45,seed:63}),
  P({lAng:125,lEl:25,c0:'#a2dcd3',c1:'#3c8a82',c2:'#08403b',c3:'#000605',acc:'#b5e6de',seed:71,tilt:-10,warp:2.2}),
- P({lAng:175,lEl:10,wrap:.3,hard:1.3,c0:'#a8cff5',c1:'#4f80b3',c2:'#16283a',c3:'#010304',acc:'#c0dcf8',rimAmt:.25,rimPow:6,rimC:'#5d6f84',seed:83,tilt:-40,warp:2.4})
+ P({lAng:175,lEl:10,wrap:.3,hard:1.3,c0:'#a8cff5',c1:'#4f80b3',c2:'#16283a',c3:'#010304',acc:'#c0dcf8',rimAmt:.25,rimPow:6,rimC:'#5d6f84',seed:83,tilt:-40,warp:2.4}),
+ P({lAng:85,lEl:5,wrap:.45,hard:1.9,gamma:.75,mid:.38,scale:.4,warp:1.8,detail:3,stretch:3.2,tilt:-20,contrast:.45,patLit:.5,seed:27,lineFreq:8,lineSharp:12,accAmt:.25,c0:'#e8fff2',c1:'#daa3ff',c2:'#2145b0',c3:'#000f07',acc:'#f2d9ef'})
 ];
 const host = document.querySelector('.products .orbs');
 if (!host) return;
@@ -33,7 +34,7 @@ const U = {}; const un = n => U[n] || (U[n] = gl.getUniformLocation(prog, n));
 const hex = h => [1,3,5].map(i => parseInt(h.substr(i, 2), 16) / 255);
 host.append(cv); host.classList.add('is-gl');
 const label = document.createElement('span'); label.className = 'orbs-label'; host.append(label);
-const NAMES = ['HyNOx', 'HIPer', 'HIPION'], PM = [1, 0, 2];
+const NAMES = ['HyNOx', 'HIPer', 'HIPION'], PM = [1, 0, 8];
 const S0 = P(PRESETS[0]);
 // shared surface params
 const setShared = () => {
