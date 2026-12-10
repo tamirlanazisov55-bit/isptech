@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -11,8 +11,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#000;color:#fff;font:14px/1.4 "Suisse","Suisse Intl",Inter,system-ui,sans-serif;overflow:hidden}
 .mono{font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:0;font-size:12px}
-#app{display:grid;grid-template-columns:1fr 340px;height:100%}
-#stage{position:relative;min-width:0}
+#app{position:relative;height:100%}
+#stage{position:absolute;inset:0}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 #top{position:absolute;left:16px;right:16px;top:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;z-index:2}
 .seg{display:flex;gap:4px;padding:4px;border-radius:10px;background:rgba(255,255,255,.06);border:.5px solid rgba(255,255,255,.1)}
@@ -22,7 +22,15 @@ html,body{height:100%;background:#000;color:#fff;font:14px/1.4 "Suisse","Suisse 
 .btn.w{color:#000;background:#fff}
 .btn.g{color:#fff;background:rgba(255,255,255,.08)}
 #ref{position:absolute;pointer-events:none;display:none;image-rendering:auto}
-#panel{border-left:.5px solid rgba(255,255,255,.1);overflow-y:auto;padding:16px 16px 40px;background:#050607}
+#panel{position:absolute;top:72px;right:16px;bottom:16px;width:340px;overflow-y:auto;padding:16px 16px 24px;border-radius:12px;background:rgba(8,10,12,.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:.5px solid rgba(255,255,255,.1);z-index:3;transition:opacity .3s,transform .3s}
+#panel.off{opacity:0;transform:translateX(16px);pointer-events:none}
+#top .sp{flex:1}
+.presets{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.pr{display:flex;align-items:center;gap:4px}
+.pr .btn{padding:6px 8px}
+.pr .nm{flex:1;text-align:left;color:rgba(255,255,255,.8);text-transform:none;font-family:inherit;font-size:13px}
+.save{display:flex;gap:6px}
+.save input{flex:1;min-width:0;background:rgba(255,255,255,.06);border:.5px solid rgba(255,255,255,.15);border-radius:6px;color:#fff;padding:8px;font:13px inherit}
 #panel h3{font:500 12px "JetBrains Mono",monospace;text-transform:uppercase;color:rgba(255,255,255,.5);margin:24px 0 10px}
 #panel h3:first-child{margin-top:0}
 .row{display:grid;grid-template-columns:118px 1fr 44px;gap:8px;align-items:center;margin:6px 0}
@@ -36,7 +44,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
 input[type=color]{width:100%;height:28px;border:.5px solid rgba(255,255,255,.15);border-radius:6px;background:none;padding:2px;cursor:pointer}
 .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:24px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#000;padding:8px 12px;border-radius:6px;opacity:0;transition:opacity .3s;pointer-events:none}
-@media (max-width:900px){#app{grid-template-columns:1fr;grid-template-rows:55vh 1fr}#panel{border-left:0;border-top:.5px solid rgba(255,255,255,.1)}}
+@media (max-width:700px){#panel{left:16px;width:auto;top:auto;height:55%}}
 </style>
 </head>
 <body>
@@ -45,9 +53,12 @@ input[type=color]{width:100%;height:28px;border:.5px solid rgba(255,255,255,.15)
     <canvas id="gl"></canvas>
     <img id="ref" alt="">
     <div id="top">
-      <div class="seg"><button class="btn on" data-view="grid">Все 8</button><button class="btn" data-view="one">Одна</button></div>
+      <div class="seg"><button class="btn on" data-view="grid">All 8</button><button class="btn" data-view="one">Single</button></div>
       <div class="seg" id="picks"></div>
-      <div class="seg"><button class="btn" id="refBtn">Макет</button><button class="btn" id="playBtn">Пауза</button></div>
+      <div class="seg"><button class="btn" id="refBtn">Mockup</button><button class="btn" id="playBtn">Pause</button></div>
+      <div class="seg"><button class="btn" id="rndBtn">Random</button></div>
+      <span class="sp"></span>
+      <div class="seg"><button class="btn on" id="panelBtn">Settings</button></div>
     </div>
   </div>
   <div id="panel"></div>
@@ -167,22 +178,22 @@ void main(){
 
 <script>
 const PARAMS=[
- ['Свет',[
-  ['lAng','Угол света',0,360,1],['lEl','Высота света',-60,85,1],
-  ['wrap','Заход света',0,1.5,.01],['hard','Жёсткость тени',.3,4,.01],
-  ['gamma','Баланс',.3,3,.01],['mid','Средний тон',.1,.9,.01]]],
- ['Рисунок',[
-  ['scale','Масштаб',.3,6,.01],['warp','Завихрения',0,4,.01],['detail','Детализация',1,8,1],
-  ['stretch','Растяжение полос',.3,5,.01],['tilt','Наклон',-90,90,1],
-  ['contrast','Контраст рисунка',0,2,.01],['patLit','Рисунок только на свету',0,1,.01],['seed','Seed',0,100,1]]],
- ['Прожилки',[
-  ['lineFreq','Частота',0,60,.1],['lineSharp','Тонкость',1,40,.1],['accAmt','Яркость',0,1,.01]]],
- ['Ободок',[['rimAmt','Сила',0,1.5,.01],['rimPow','Ширина',1,12,.1]]],
- ['Частицы',[['specks','Плотность',0,.5,.005],['speckSize','Размер',.3,3,.01],['speckAmt','Яркость',0,1,.01]]],
- ['Поверхность',[['grain','Зерно',0,.15,.001],['edge','Мягкость края',0,1,.01],['radius','Размер сферы',.3,1,.001]]],
- ['Анимация',[['spin','Вращение',-1,1,.001],['flow','Течение',0,.5,.001]]]
+ ['Light',[
+  ['lAng','Light angle',0,360,1],['lEl','Light elevation',-60,85,1],
+  ['wrap','Light wrap',0,1.5,.01],['hard','Shadow hardness',.3,4,.01],
+  ['gamma','Balance',.3,3,.01],['mid','Midtone',.1,.9,.01]]],
+ ['Pattern',[
+  ['scale','Scale',.3,6,.01],['warp','Swirl',0,4,.01],['detail','Detail',1,8,1],
+  ['stretch','Band stretch',.3,5,.01],['tilt','Tilt',-90,90,1],
+  ['contrast','Pattern contrast',0,2,.01],['patLit','Lit-side pattern',0,1,.01],['seed','Seed',0,100,1]]],
+ ['Veins',[
+  ['lineFreq','Frequency',0,60,.1],['lineSharp','Thinness',1,40,.1],['accAmt','Brightness',0,1,.01]]],
+ ['Rim',[['rimAmt','Strength',0,1.5,.01],['rimPow','Width',1,12,.1]]],
+ ['Particles',[['specks','Density',0,.5,.005],['speckSize','Size',.3,3,.01],['speckAmt','Brightness',0,1,.01]]],
+ ['Surface',[['grain','Grain',0,.15,.001],['edge','Edge softness',0,1,.01],['radius','Sphere size',.3,1,.001]]],
+ ['Animation',[['spin','Rotation',-1,1,.001],['flow','Flow',0,.5,.001]]]
 ];
-const COLORS=[['c0','Блик'],['c1','Свет'],['c2','Средний'],['c3','Тень'],['acc','Прожилки'],['rimC','Ободок']];
+const COLORS=[['c0','Highlight'],['c1','Light'],['c2','Mid'],['c3','Shadow'],['acc','Veins'],['rimC','Rim']];
 const BASE={lAng:125,lEl:-5,wrap:.35,hard:2.2,gamma:1,mid:.4,scale:.35,warp:1.3,detail:3,stretch:3.2,tilt:-15,contrast:.2,patLit:.5,seed:1,
  lineFreq:9,lineSharp:10,accAmt:.035,rimAmt:0,rimPow:4,specks:0,speckSize:1,speckAmt:.5,grain:.014,edge:.05,radius:.6616,spin:.03,flow:.04,
  c0:'#a6f0cf',c1:'#2fa576',c2:'#06492f',c3:'#000302',acc:'#c9f5e2',rimC:'#000000'};
@@ -229,7 +240,8 @@ function drawCell(p,x,y,s,t){gl.viewport(x,y,s,s);gl.uniform4f(un('uVP'),x,y,s,s
 
 // layout (cells in css px, top-left origin)
 function cells(){
-  const w=cv.clientWidth,h=cv.clientHeight;
+  const pOpen=!document.getElementById('panel').classList.contains('off')&&innerWidth>700;
+  const w=cv.clientWidth-(pOpen?372:0),h=cv.clientHeight;
   if(state.view==='one'){const s=Math.min(w,h-80)*0.9;return [{i:state.sel,x:(w-s)/2,y:(h-s)/2+24,s}]}
   // Figma slide: 4x2 cells 404.75, gap 27
   const W=1700,H=839.5,k=Math.min((w-32)/W,(h-96)/H);
@@ -273,20 +285,59 @@ function build(){
   for(const [k,l] of COLORS)h+=`<label class="col">${l}<input type="color" data-k="${k}"></label>`;
   h+='</div>';
   for(const [g,list] of PARAMS){h+=`<h3>${g}</h3>`;for(const [k,l,mi,ma,st] of list)h+=`<div class="row"><label title="${l}">${l}</label><input type="range" min="${mi}" max="${ma}" step="${st}" data-k="${k}"><output data-o="${k}"></output></div>`}
-  h+=`<div class="acts"><button class="btn g" id="reset">Сброс к макету</button><button class="btn g" id="resetAll">Сбросить все 8</button><button class="btn g" id="copy">Копировать JSON</button><button class="btn g" id="paste">Вставить JSON</button><button class="btn w" id="png">PNG 2048</button></div>`;
+  h+=`<h3>My presets</h3><div class="save"><input id="pname" placeholder="Name" maxlength="40"><button class="btn w" id="psave">Save</button></div><div class="presets" id="plist"></div>`;
+  h+=`<div class="acts"><button class="btn g" id="reset">Reset to mockup</button><button class="btn g" id="resetAll">Reset all 8</button><button class="btn g" id="copy">Copy JSON</button><button class="btn g" id="paste">Paste JSON</button><button class="btn w" id="png">PNG 2048</button></div>`;
   panel.innerHTML=h;
   panel.querySelectorAll('[data-k]').forEach(el=>{inputs[el.dataset.k]=el;el.addEventListener('input',()=>{const p=state.planets[state.sel];p[el.dataset.k]=el.type==='color'?el.value:+el.value;out(el.dataset.k);save();if(el.dataset.k==='radius')placeRef()})});
   document.getElementById('reset').onclick=()=>{state.planets[state.sel]={...PRESETS[state.sel]};sync()};
   document.getElementById('resetAll').onclick=()=>{state.planets=PRESETS.map(p=>({...p}));sync()};
-  document.getElementById('copy').onclick=async()=>{await navigator.clipboard.writeText(JSON.stringify(state.planets[state.sel],null,1));toast('Скопировано')};
-  document.getElementById('paste').onclick=async()=>{try{const o=JSON.parse(await navigator.clipboard.readText());state.planets[state.sel]=P(o);sync();toast('Готово')}catch(e){toast('Не JSON')}};
+  document.getElementById('copy').onclick=async()=>{await navigator.clipboard.writeText(JSON.stringify(state.planets[state.sel],null,1));toast('Copied')};
+  document.getElementById('paste').onclick=async()=>{try{const o=JSON.parse(await navigator.clipboard.readText());state.planets[state.sel]=P(o);sync();toast('Done')}catch(e){toast('Not JSON')}};
   document.getElementById('png').onclick=exportPNG;
+  document.getElementById('psave').onclick=()=>{const i=document.getElementById('pname');const n=i.value.trim()||('Preset '+(userP.length+1));
+    const ex=userP.findIndex(x=>x.name===n);const it={name:n,p:{...state.planets[state.sel]}};if(ex>=0)userP[ex]=it;else userP.push(it);i.value='';saveP();renderP();toast('Saved')};
+  document.getElementById('pname').onkeydown=e=>{if(e.key==='Enter')document.getElementById('psave').click()};
+  renderP();
 }
+const LSP='isp-planets-presets';
+let userP=[];try{userP=JSON.parse(localStorage.getItem(LSP))||[]}catch(e){}
+const saveP=()=>localStorage.setItem(LSP,JSON.stringify(userP));
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function renderP(){
+  const l=document.getElementById('plist');
+  l.innerHTML=userP.length?userP.map((x,i)=>`<div class="pr"><button class="btn nm" data-load="${i}" title="Apply to current planet">${esc(x.name)}</button><button class="btn" data-up="${i}" title="Overwrite with current settings">↻</button><button class="btn" data-del="${i}" title="Delete">✕</button></div>`).join(''):'<div style="color:rgba(255,255,255,.5);font-size:13px">No presets yet</div>';
+  l.querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{state.planets[state.sel]=P(userP[+b.dataset.load].p);sync();toast('Applied')});
+  l.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{userP[+b.dataset.up].p={...state.planets[state.sel]};saveP();toast('Overwritten')});
+  l.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(!confirm('Delete preset “'+userP[+b.dataset.del].name+'”?'))return;userP.splice(+b.dataset.del,1);saveP();renderP()});
+}
+// random: palette from one hue (dark→light ramp), parameters within ranges of the mock presets
+function hsl(h,s,l){h=(h%360+360)%360/360;const f=n=>{const k=(n+h*12)%12,a=s*Math.min(l,1-l);return l-a*Math.max(-1,Math.min(k-3,9-k,1))};return '#'+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('')}
+function randomize(){
+  const r=(a,b)=>a+Math.random()*(b-a),p=state.planets[state.sel];
+  const h=r(0,360),hs=r(-20,20),s=r(.35,.85);
+  Object.assign(p,{
+    c0:hsl(h+hs,s*.8,r(.78,.94)),c1:hsl(h,s,r(.45,.62)),c2:hsl(h-hs*.5,s,r(.13,.26)),c3:hsl(h-hs,s,r(.005,.06)),
+    acc:hsl(h+r(-60,60),r(.2,.6),r(.8,.92)),rimC:hsl(h,s*.6,r(.25,.5)),
+    lAng:Math.round(r(40,180)),lEl:Math.round(r(-10,35)),wrap:+r(.25,.9).toFixed(2),hard:+r(1,2.2).toFixed(2),gamma:+r(.75,1.1).toFixed(2),mid:+r(.32,.48).toFixed(2),
+    scale:+r(.3,.6).toFixed(2),warp:+r(1,2.6).toFixed(2),detail:Math.round(r(3,4)),stretch:+r(2,4.5).toFixed(2),tilt:Math.round(r(-40,10)),
+    contrast:+r(.15,.6).toFixed(2),patLit:+r(.3,.7).toFixed(2),seed:Math.round(r(0,100)),
+    lineFreq:+r(6,14).toFixed(1),lineSharp:+r(6,14).toFixed(1),accAmt:+(Math.random()<.4?r(.15,.4):r(.02,.08)).toFixed(2),
+    rimAmt:+(Math.random()<.4?r(.15,.4):0).toFixed(2),rimPow:+r(4,7).toFixed(1),
+    specks:+(Math.random()<.25?r(.05,.15):0).toFixed(3)
+  });
+  sync();
+}
+document.getElementById('rndBtn').onclick=randomize;
+const panelEl=document.getElementById('panel');
+function togglePanel(v){const on=v??panelEl.classList.contains('off');panelEl.classList.toggle('off',!on);document.getElementById('panelBtn').classList.toggle('on',on);localStorage.setItem('isp-planets-panel',on?'1':'0');placeRef()}
+document.getElementById('panelBtn').onclick=()=>togglePanel();
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='h'||e.key==='р')togglePanel();if(e.key==='r'||e.key==='к')randomize()});
+if(localStorage.getItem('isp-planets-panel')==='0')togglePanel(false);
 function out(k){const o=panel.querySelector(`[data-o="${k}"]`);if(o){const v=state.planets[state.sel][k];o.textContent=Number.isInteger(+inputs[k].step)?v:(+v).toFixed(2)}}
 function sync(){
   const p=state.planets[state.sel];
   for(const k in inputs){inputs[k].value=p[k];out(k)}
-  document.getElementById('ttl').textContent='Планета '+String(state.sel+1).padStart(2,'0');
+  document.getElementById('ttl').textContent='Planet '+String(state.sel+1).padStart(2,'0');
   picks.querySelectorAll('.btn').forEach((b,i)=>b.classList.toggle('on',i===state.sel));
   document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===state.view));
   document.getElementById('refBtn').classList.toggle('on',refOn);
