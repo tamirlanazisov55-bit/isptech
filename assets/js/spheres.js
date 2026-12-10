@@ -13,7 +13,8 @@ const PRESETS = [
  P({lAng:145,lEl:20,c0:'#d3ecc7',c1:'#6e8f66',c2:'#173612',c3:'#020a00',acc:'#e0f2d6',stretch:3,tilt:-5,seed:55}),
  P({lAng:50,lEl:20,wrap:.9,hard:1.2,gamma:.85,c0:'#eef7ff',c1:'#93bfe8',c2:'#3a6995',c3:'#022649',acc:'#e3f1ff',accAmt:.2,lineFreq:12,lineSharp:6,tilt:-32,stretch:4.5,specks:.12,speckSize:1,speckAmt:.45,seed:63}),
  P({lAng:125,lEl:25,c0:'#a2dcd3',c1:'#3c8a82',c2:'#08403b',c3:'#000605',acc:'#b5e6de',seed:71,tilt:-10,warp:2.2}),
- P({lAng:175,lEl:10,wrap:.3,hard:1.3,c0:'#a8cff5',c1:'#4f80b3',c2:'#16283a',c3:'#010304',acc:'#c0dcf8',rimAmt:.25,rimPow:6,rimC:'#5d6f84',seed:83,tilt:-40,warp:2.4})
+ P({lAng:175,lEl:10,wrap:.3,hard:1.3,c0:'#a8cff5',c1:'#4f80b3',c2:'#16283a',c3:'#010304',acc:'#c0dcf8',rimAmt:.25,rimPow:6,rimC:'#5d6f84',seed:83,tilt:-40,warp:2.4}),
+ P({lAng:85,lEl:5,wrap:.45,hard:1.9,gamma:.75,mid:.38,scale:.4,warp:1.8,detail:3,stretch:3.2,tilt:-20,contrast:.45,patLit:.5,seed:27,lineFreq:8,lineSharp:12,accAmt:.25,c0:'#e8fff2',c1:'#daa3ff',c2:'#2145b0',c3:'#000f07',acc:'#f2d9ef'})
 ];
 const MAP = {wrap:'uWrap',hard:'uHard',gamma:'uGamma',mid:'uMid',scale:'uScale',warp:'uWarp',detail:'uDetail',stretch:'uStretch',contrast:'uContrast',patLit:'uPatLit',seed:'uSeed',lineFreq:'uLineFreq',lineSharp:'uLineSharp',accAmt:'uAccAmt',rimAmt:'uRimAmt',rimPow:'uRimPow',specks:'uSpecks',speckSize:'uSpeckSize',speckAmt:'uSpeckAmt',grain:'uGrain',spin:'uSpin',flow:'uFlow',radius:'uRadius',edge:'uEdge'};
 const targets = [...document.querySelectorAll('canvas[data-sphere]')];
@@ -47,22 +48,22 @@ const mk = (c, idx) => {
   const d = c.dataset, bg = d.bg !== undefined;
   let tex = {};
   if (d.tex) { const [b, ...kv] = d.tex.split(';'); const src = PRESETS[+b] || {}; NUM.forEach(k => { if (src[k] !== undefined) tex[k] = src[k]; }); kv.forEach(x => { const [k, v] = x.split(':'); tex[k.trim()] = +v; }); }
-  return P(Object.assign({}, PRESETS[idx] || PRESETS[0], tex, { radius: .985, edge: bg ? .3 : .02 }, bg ? { grain: 0, spin: (PRESETS[idx] || PRESETS[0]).spin * .35 || .01, flow: .015 } : {}, d.lang ? { lAng: +d.lang } : {}, d.lel ? { lEl: +d.lel } : {}));
+  return P(Object.assign({}, PRESETS[idx] || PRESETS[0], tex, { radius: .985, edge: bg ? .3 : .02 }, bg ? { grain: 0, spin: (PRESETS[idx] || PRESETS[0]).spin * .35 || .01, flow: .015 } : {}, d.lang ? { lAng: +d.lang } : {}, d.lel ? { lEl: +d.lel } : {}, d['l' + idx] ? { lAng: +d['l' + idx].split(',')[0], lEl: +d['l' + idx].split(',')[1] } : {}));
 };
 const items = targets.map(c => { const p = mk(c, +c.dataset.sphere); return { c, ctx: c.getContext('2d'), bg: c.dataset.bg !== undefined, calm: c.dataset.bg !== undefined, p, from: null, to: null, t0: 0, vis: false, off: Math.random() * 50, boost: 0 }; });
 const zoom = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z')) || 1;
 const DUR = 2200, ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const step = (it, now) => {
   if (!it.to) return;
-  const x = Math.min(1, (now - it.t0) / (it.calm ? 4200 : DUR)), e = ease(x), q = {};
-  NUM.forEach(k => { q[k] = it.calm ? it.from[k] : it.from[k] + (it.to[k] - it.from[k]) * e; });
+  const x = Math.min(1, (now - it.t0) / (it.calm ? 2800 : DUR)), e = ease(x), q = {};
+  NUM.forEach(k => { q[k] = it.calm && k !== 'lAng' && k !== 'lEl' ? it.from[k] : it.from[k] + (it.to[k] - it.from[k]) * e; });
   COL.forEach(k => { const a = toRGB(it.from[k]), b = toRGB(it.to[k]); q[k] = toHex(a.map((v, i) => v + (b[i] - v) * e)); });
   q.detail = Math.round(q.detail);
   const bump = it.calm ? 0 : Math.sin(Math.PI * x);
   q.warp += .9 * bump; q.contrast += .15 * bump;
   it.boost = it.calm ? 0 : .8 * (x - Math.sin(2 * Math.PI * x) / (2 * Math.PI)); // extra flow time during the morph
   it.p = q;
-  if (x >= 1) { it.p = it.calm ? Object.assign({}, it.from, Object.fromEntries(COL.map(k => [k, it.to[k]]))) : Object.assign({}, it.to); it.off += it.boost; it.boost = 0; it.to = null; }
+  if (x >= 1) { it.p = it.calm ? Object.assign({}, it.from, Object.fromEntries(COL.concat(['lAng', 'lEl']).map(k => [k, it.to[k]]))) : Object.assign({}, it.to); it.off += it.boost; it.boost = 0; it.to = null; }
 };
 const draw = (it, t) => {
   const z = zoom(), dpr = Math.min(devicePixelRatio || 1, 1.5), res = +it.c.dataset.res || 1;

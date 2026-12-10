@@ -54,9 +54,9 @@ const geo = s => { const a = Math.abs(s), sg = Math.sign(s);
   const r = a <= 1 ? 1 - .5 * a : Math.max(0, .5 - .5 * (a - 1) / .4);
   const dim = a <= 1 ? 1 - .3 * a : .7;
   return { x, r, dim }; };
-let t0 = 0, dur = 1500, anim = false;
+let t0 = 0, dur = 1000, anim = false;
 const easeIO = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-const setLabel = i => { label.classList.add('is-swap'); setTimeout(() => { label.textContent = NAMES[i]; label.classList.remove('is-swap'); }, 450); };
+const setLabel = i => { label.classList.add('is-swap'); setTimeout(() => { label.textContent = NAMES[i]; label.classList.remove('is-swap'); }, 300); };
 label.textContent = NAMES[0];
 window.ISPOrbs = {
   go(delta, i) {

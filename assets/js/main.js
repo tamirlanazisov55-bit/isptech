@@ -33,7 +33,7 @@ document.querySelectorAll('[data-stage]').forEach(st => {
     });
     if (name === 'products' && window.ISPOrbs) {
       window.ISPOrbs.go(delta, i);
-      const bgc = document.querySelector('.products__gl'); bgc && window.ISPSpheres && window.ISPSpheres.morph(bgc, [1, 0, 2][i]);
+      const bgc = document.querySelector('.products__gl'); bgc && window.ISPSpheres && window.ISPSpheres.morph(bgc, [1, 0, 8][i]);
       place();
     } else place();
     if (name === 'products') {
@@ -281,4 +281,35 @@ document.querySelectorAll('.tabs').forEach(l => { const a = l.querySelector('.ta
     requestAnimationFrame(step);
   }), { rootMargin: '0px 0px -12% 0px' });
   document.querySelectorAll('.number').forEach(e => { if (!e.closest('.team__stat')) cio.observe(e); });
+})();
+
+// Logo: inline the SVG so the satellite can orbit along the arc on hover
+document.querySelectorAll('.hero__logo-link img, .footer__brand img').forEach(async img => {
+  try {
+    const txt = await (await fetch(img.getAttribute('src'))).text();
+    const svg = new DOMParser().parseFromString(txt, 'image/svg+xml').documentElement;
+    const [, , W, H] = (svg.getAttribute('viewBox') || '0 0 1 1').split(/\s+/).map(Number);
+    const paths = [...svg.querySelectorAll('path')], kite = paths[paths.length - 1];
+    kite.classList.add('logo-sat'); kite.style.transformOrigin = `${H / 2}px ${H / 2}px`;
+    svg.removeAttribute('style'); svg.setAttribute('class', img.className + ' logo-svg'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', img.alt || 'ISP Tech');
+    const node = document.importNode(svg, true); img.replaceWith(node);
+    const host = node.closest('a') || node, sat = node.querySelector('.logo-sat');
+    host.addEventListener('mouseenter', () => { if (sat.classList.contains('is-orbit')) return; sat.classList.add('is-orbit'); sat.addEventListener('animationend', () => sat.classList.remove('is-orbit'), { once: true }); });
+  } catch (e) { /* keep the <img> */ }
+});
+
+// Custom cursor: the ISP Tech satellite (logo arrowhead), grows slightly over clickable things
+(() => {
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  const c = document.createElement('div'); c.className = 'sat-cursor'; c.setAttribute('aria-hidden', 'true');
+  c.innerHTML = '<svg viewBox="0 0 16 20" width="18" height="22"><path d="M1.44836 8.15575C1.34789 7.80465 1.51967 7.4312 1.85031 7.28187L13.4482 2.04399C13.9552 1.81502 14.5147 2.22501 14.4574 2.78349L13.0191 16.7961C12.9774 17.2025 12.6151 17.4971 12.2148 17.45L4.29997 16.5203C4.01257 16.4865 3.77371 16.282 3.69323 16.0007L1.44836 8.15575Z" fill="#fff"/></svg>';
+  document.body.append(c); document.documentElement.classList.add('has-sat-cursor');
+  const CLICK = 'a,button,[role=tab],label,select,summary,.post,[data-orb],.tab,input[type=submit]';
+  let x = -100, y = -100, raf = 0;
+  const put = () => { raf = 0; c.style.transform = `translate3d(${x}px,${y}px,0)`; };
+  addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; c.classList.add('is-on'); c.classList.toggle('is-link', !!e.target.closest(CLICK)); raf ||= requestAnimationFrame(put); }, { passive: true });
+  document.addEventListener('mouseleave', () => c.classList.remove('is-on'));
+  addEventListener('blur', () => c.classList.remove('is-on'));
+  addEventListener('mousedown', () => c.classList.add('is-down')); addEventListener('mouseup', () => c.classList.remove('is-down'));
+  document.querySelectorAll('iframe').forEach(f => f.addEventListener('mouseenter', () => c.classList.remove('is-on')));
 })();
