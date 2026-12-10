@@ -45,7 +45,9 @@ const toRGB = h => [1,3,5].map(i => parseInt(h.substr(i, 2), 16));
 const toHex = a => '#' + a.map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
 const mk = (c, idx) => {
   const d = c.dataset, bg = d.bg !== undefined;
-  return P(Object.assign({}, PRESETS[idx] || PRESETS[0], { radius: .985, edge: bg ? .3 : .02 }, bg ? { grain: 0, spin: (PRESETS[idx] || PRESETS[0]).spin * .35 || .01, flow: .015 } : {}, d.lang ? { lAng: +d.lang } : {}, d.lel ? { lEl: +d.lel } : {}));
+  let tex = {};
+  if (d.tex) { const [b, ...kv] = d.tex.split(';'); const src = PRESETS[+b] || {}; NUM.forEach(k => { if (src[k] !== undefined) tex[k] = src[k]; }); kv.forEach(x => { const [k, v] = x.split(':'); tex[k.trim()] = +v; }); }
+  return P(Object.assign({}, PRESETS[idx] || PRESETS[0], tex, { radius: .985, edge: bg ? .3 : .02 }, bg ? { grain: 0, spin: (PRESETS[idx] || PRESETS[0]).spin * .35 || .01, flow: .015 } : {}, d.lang ? { lAng: +d.lang } : {}, d.lel ? { lEl: +d.lel } : {}));
 };
 const items = targets.map(c => { const p = mk(c, +c.dataset.sphere); return { c, ctx: c.getContext('2d'), bg: c.dataset.bg !== undefined, calm: c.dataset.bg !== undefined, p, from: null, to: null, t0: 0, vis: false, off: Math.random() * 50, boost: 0 }; });
 const zoom = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z')) || 1;
