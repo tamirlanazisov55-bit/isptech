@@ -36,7 +36,7 @@ const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
 gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
 gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 const U = {}; const un = n => U[n] || (U[n] = gl.getUniformLocation(prog, n));
-const items = els.map((el, i) => { el.classList.add('glow-on'); const c = document.createElement('canvas'); c.className = 'glow-fill'; el.prepend(c); const card = el.closest('.card'), btn = el.classList.contains('cta__hl') && card ? card.querySelector('.btn') : null; const it = { el, c, x: c.getContext('2d'), seed: i * .37, vis: false, gain: 1, tg: 1 }; if (btn) { btn.addEventListener('mouseenter', () => it.tg = 1.1); btn.addEventListener('mouseleave', () => it.tg = 1); } return it; });
+const items = els.map((el, i) => { el.classList.add('glow-on'); const c = document.createElement('canvas'); c.className = 'glow-fill'; el.prepend(c); const card = el.closest('.card'), btn = el.classList.contains('cta__hl') && card ? card.querySelector('.btn') : null; const it = { el, c, x: c.getContext('2d'), seed: i * .37, vis: false, gain: 1, tg: 1 }; if (btn) { btn.addEventListener('mouseenter', () => it.tg = 1.3); btn.addEventListener('mouseleave', () => it.tg = 1); } return it; });
 const draw = (it, t) => {
   const z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z')) || 1, sc = z * .75;
   const W = Math.max(1, Math.round(it.el.offsetWidth * sc)), H = Math.max(1, Math.round(it.el.offsetHeight * sc));
