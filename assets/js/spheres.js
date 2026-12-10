@@ -71,7 +71,7 @@ const draw = (it, t) => {
   if (it.c.width !== W || it.c.height !== H) { it.c.width = W; it.c.height = H; }
   if (glc.width !== W || glc.height !== H) { glc.width = W; glc.height = H; }
   let vx = 0, vy = 0, vs = W;
-  if (it.bg) { const R = (+it.c.dataset.r || 1) * W; vx = (+it.c.dataset.cx || .5) * W - R; vy = H - (+it.c.dataset.cy || .5) * H - R; vs = 2 * R; }
+  if (it.bg) { const R = (+it.c.dataset.r || 1) * (H > W ? Math.max(W, H * 1.6) : W); vx = (+it.c.dataset.cx || .5) * W - R; vy = H - (+it.c.dataset.cy || .5) * H - R; vs = 2 * R; }
   gl.viewport(0, 0, W, H); gl.uniform4f(un('uVP'), vx, vy, vs, vs);
   setU(it.p, t + it.off + it.boost);
   gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);

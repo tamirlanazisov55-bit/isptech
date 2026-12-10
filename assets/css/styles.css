@@ -496,3 +496,24 @@ canvas.whyus__bg{display:block}
 .post.is-anim svg.dots circle{animation:dotin .7s cubic-bezier(.45,0,.2,1) calc(var(--i,0s) + .2s) both}
 @keyframes softin{0%{opacity:0;transform:translateY(6px);filter:blur(6px)}100%{opacity:1;transform:none;filter:blur(0)}}
 @keyframes dotin{0%{opacity:0;transform:scale(0)}100%{opacity:1;transform:scale(1)}}
+/* Mobile pass (refs: lightshiprv, integratedbio, riotters): larger type, compact grids, left-aligned CTAs */
+@media (max-width:767px){
+  .section,.stats{padding-top:88px;padding-bottom:88px}
+  .display{font-size:44px;line-height:1;letter-spacing:-.02em}
+  .h2{font-size:34px;line-height:1.05;letter-spacing:-.02em}
+  .lead{font-size:16px;line-height:1.4}
+  .btn{padding:16px;min-height:48px}
+  .hero__ctas{flex-wrap:nowrap;gap:var(--s8)}
+  .hero__ctas .btn{padding:16px 12px;white-space:nowrap}
+  .stats__grid{grid-template-columns:1fr 1fr}
+  .stat{padding:20px 16px;gap:var(--s16);border-top:var(--hairline) solid var(--white-32)!important;border-left:0!important}
+  .stat:nth-child(-n+2){border-top:0!important}
+  .stat:nth-child(2n){border-left:var(--hairline) solid var(--white-32)!important}
+  .stat .lead{font-size:14px}
+  .cta .card{min-height:560px;padding:32px 20px;align-items:flex-end;justify-content:flex-start}
+  .cta__content{align-items:flex-start;text-align:left;gap:var(--s24)}
+  .cta__content .h2{font-size:30px}
+  .quote blockquote{font-size:22px}
+  .person{flex-wrap:wrap;row-gap:var(--s16)}.person>div{flex:1;min-width:0}
+  .person .quote__logo{flex:0 0 100%;height:24px;margin:0;padding:var(--s16) 0 0;border-left:0;border-top:var(--hairline) solid var(--white-32);object-fit:contain;object-position:left center}
+}
