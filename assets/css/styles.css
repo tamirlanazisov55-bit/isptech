@@ -517,3 +517,21 @@ canvas.whyus__bg{display:block}
   .person{flex-wrap:wrap;row-gap:var(--s16)}.person>div{flex:1;min-width:0}
   .person .quote__logo{flex:0 0 100%;height:24px;margin:0;padding:var(--s16) 0 0;border-left:0;border-top:var(--hairline) solid var(--white-32);object-fit:contain;object-position:left center}
 }
+@media (max-width:1199px){.whyus__panel{flex:none}}
+@media (max-width:767px){
+  /* carousel arrows under the cards, not glued to the heading */
+  .benefits__head{display:contents}
+  .benefits .arrows{order:3;margin-top:-16px}
+  .benefits>.btn{order:4}
+  /* tab groups wrap instead of being cut off */
+  .tabs{overflow:visible;flex-wrap:wrap}
+  .tab,.tabs--vertical .tab,.tabs--glow .tab{flex:1 1 calc(50% - 2px);width:auto;white-space:normal;line-height:1.2}
+  .products .tabs .tab{flex-basis:100%}
+  .tabs--vertical{flex-direction:row}
+  /* team: photo on top, copy and stats below */
+  .team__media{display:block;min-height:0!important;height:auto;background:none}
+  .team__media::after{display:none}
+  .team__media>img{position:relative;left:0;top:0;width:100%;height:auto;aspect-ratio:4/3;transform:none;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+  .team__bar{position:relative;padding:0 16px 16px;margin-top:-56px}
+  .team__intro .lead{width:100%}
+}
