@@ -572,3 +572,5 @@ html.has-sat-cursor,html.has-sat-cursor *{cursor:none!important}
 .btn--glass svg.dots [fill="black"]{fill:#fff}
 .btn--glass img[src*="arrow-right-dots"]{filter:invert(1)}
 @media (min-width:1200px){.hero__desc{margin-bottom:-.42em}}
+/* iframe inside the zoomed page: counter-zoom it (Chrome mis-maps clicks in zoomed iframes); the globe zooms its own document instead */
+@media (min-width:1200px){.missions iframe{zoom:calc(1 / var(--z,1));height:calc(928px * var(--z,1))}}

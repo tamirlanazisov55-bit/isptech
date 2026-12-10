@@ -315,7 +315,7 @@ document.querySelectorAll('.hero__logo-link img, .footer__brand img').forEach(as
   const hook = f => { try {
     const d = f.contentDocument; if (!d || d.__satHooked) return; d.__satHooked = true;
     const st = d.createElement('style'); st.textContent = '*{cursor:none!important}'; d.head.append(st);
-    d.addEventListener('mousemove', e => { const r = f.getBoundingClientRect(); x = r.left + e.clientX; y = r.top + e.clientY; c.classList.add('is-on'); c.classList.toggle('is-link', !!(e.target.closest && (e.target.closest(CLICK) || e.target.closest('.hov')))); raf ||= requestAnimationFrame(put); }, { passive: true });
+    d.addEventListener('mousemove', e => { const r = f.getBoundingClientRect(), k = r.width / (d.documentElement.clientWidth || r.width); x = r.left + e.clientX * k; y = r.top + e.clientY * k; c.classList.add('is-on'); c.classList.toggle('is-link', !!(e.target.closest && (e.target.closest(CLICK) || e.target.closest('.hov')))); raf ||= requestAnimationFrame(put); }, { passive: true });
     d.addEventListener('mousedown', () => c.classList.add('is-down')); d.addEventListener('mouseup', () => c.classList.remove('is-down'));
   } catch (e) {} };
   document.querySelectorAll('iframe').forEach(f => { f.addEventListener('load', () => hook(f)); hook(f); });
