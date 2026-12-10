@@ -574,3 +574,12 @@ html.has-sat-cursor,html.has-sat-cursor *{cursor:none!important}
 @media (min-width:1200px){.hero__desc{margin-bottom:-.42em}}
 /* iframe inside the zoomed page: counter-zoom it (Chrome mis-maps clicks in zoomed iframes); the globe zooms its own document instead */
 @media (min-width:1200px){.missions iframe{zoom:calc(1 / var(--z,1));height:calc(928px * var(--z,1))}}
+/* Standalone buttons: hover = glass + contour glow (white turns into glass) */
+.btn.has-glow{position:relative;isolation:isolate;overflow:hidden}
+.btn.has-glow>:not(.btn-glow){position:relative;z-index:1}
+.btn-glow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;mix-blend-mode:screen}
+.btn--light.has-glow{background-color:#fff;background-image:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,0) 10.1%,rgba(255,255,255,.05) 100%);transition:background-color .45s ease,color .45s ease,box-shadow .45s ease}
+.btn--light.has-glow:hover{background-color:rgba(0,0,0,.2);color:#fff;box-shadow:var(--glass-btn-edge)}
+.btn--light.has-glow svg.dots [fill="black"]{transition:fill .45s ease}
+.btn--light.has-glow:hover svg.dots [fill="black"]{fill:#fff}
+.btn--light.has-glow:hover img[src*="arrow-right-dots"]{filter:invert(1)}
