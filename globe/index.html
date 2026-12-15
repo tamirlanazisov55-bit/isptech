@@ -26,8 +26,9 @@ canvas.drag{cursor:grabbing}canvas.hov{cursor:pointer}
 .mcard__img.is-blur img{filter:blur(12px) brightness(.8);transform:scale(1.12)}
 .mcard__img i{position:absolute;left:12px;bottom:10px;font:400 11px/1 "Suisse Intl","Helvetica Neue",Arial,sans-serif;font-style:normal;color:rgba(255,255,255,.35)}
 .mcard__in{display:flex;flex-direction:column;gap:12px;padding:12px 10px 10px}
-.mcard__in,.mcard__img{transition:opacity .35s ease}
-.mcard.is-out .mcard__in,.mcard.is-out .mcard__img{opacity:0}
+.mcard__img,#mT,#mD,#mP{transition:opacity .35s ease,transform .5s cubic-bezier(.22,1,.36,1),filter .4s ease;transition-delay:var(--d,0s)}
+.mcard__img{--d:0s}#mT{--d:.07s}#mD{--d:.14s}#mP{--d:.21s}
+.mcard.is-out :is(.mcard__img,#mT,#mD,#mP){opacity:0;transform:translateY(-6px);filter:blur(6px)}
 .mcard__fx{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;border-radius:inherit}
 .mcard h3{margin:0;font:500 16px/1.2 "Suisse Intl","Helvetica Neue",Arial,sans-serif;color:#fff}
 .mcard p{margin:0;font:400 13px/1.4 "Suisse Intl","Helvetica Neue",Arial,sans-serif;color:rgba(255,255,255,.8)}
@@ -205,7 +206,7 @@ function select(i){if(i===sel&&switchT)return;sel=i;switchT=performance.now()/1e
  if(!select.ready||!smoke.on){select.ready=1;fillCard(m);mc.classList.remove("is-out");mc.style.height=""}
  else{smoke.play();mc.style.height=mc.offsetHeight+"px";mc.classList.add("is-out");
   mc._t.push(setTimeout(()=>{const h0=mc.offsetHeight;fillCard(m);mc.style.height="auto";const h1=mc.offsetHeight;mc.style.height=h0+"px";void mc.offsetHeight;mc.style.height=h1+"px";mc.classList.remove("is-out");
-   mc._t.push(setTimeout(()=>{mc.style.height=""},550))},380))}
+   mc._t.push(setTimeout(()=>{mc.style.height=""},800))},560))}
  pill.style.opacity=0;setTimeout(()=>{pillT.textContent=m.label;pillL.innerHTML=m.logo?`<img src="${m.logo}" alt="">`:"";pillPos=null},250)}
 select(0);
 const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*dpr,(e.clientY-r.top)*dpr]};
