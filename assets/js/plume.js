@@ -1,6 +1,6 @@
 // Gas-plume backgrounds and jets. One shader, two combinable layers:
 //  - cloud: soft swirling plume on a dark-turquoise gradient (current Solutions, Agility, CTA);
-//  - jet:   planets-style plume — simplex flow texture, colour ramp, veins, particles, shock nodes;
+//  - jet:   gaseous plume — soft billows + wisps advected along the flow, emissive colours, particles, shock nodes;
 //           works as a lone jet (amb 0) or as a full background (amb > 0). Editor: /plume/.
 // Markup: <canvas data-plume="solutions"> — preset name from PRESETS, or inline JSON data-plume='{"jet":1,...}'.
 // Overrides saved in the editor ("Apply on site") live in localStorage 'isp-plume-live' {name: params}.
@@ -13,11 +13,11 @@
     // jet layer: passes through the frame centre; jpos = share of the length before the centre
     jet: 0, jang: 0, jlen: 1.35, jpos: .55, mirror: 0,
     w0: .09, spread: -.85, soft: 1.6, tip: .3, head: 0, chev: 0, halo: .35, core: .5,
-    scale: 1.2, warp: 1.2, detail: 4, contrast: .6, stretch: 6,
-    lineFreq: 14, lineSharp: 8, accAmt: .25,
+    scale: 1, warp: .8, detail: 5, contrast: .45, stretch: 8,
+    lineFreq: 10, lineSharp: 6, accAmt: .5,
     nodes: 1, nodeN: 2, nodePos: .72, nodeGap: .14,
-    specks: .12, speckSize: 1, speckAmt: .6,
-    expo: .65, gamma: 1.25, glow: .35, amb: 0, flow: 1,
+    specks: .05, speckSize: 1, speckAmt: .6,
+    expo: 1, gamma: 1.1, glow: .35, amb: 0, flow: 1,
     k0: '#c8fff0', k1: '#19f0c0', k2: '#0d6a4c', k3: '#000000', acc: '#8ff7da'
   };
   const JET = { cloud: 0, jet: 1 };
@@ -33,7 +33,7 @@
     ribbon: { ...JET, jang: 18, jlen: 1.7, w0: .04, expo: .55, halo: .6, gamma: 1, spread: -.5, nodes: 0, k0: '#d6f5ff', k1: '#5a9cff', k2: '#1e6b4a', acc: '#7fe0b0',
       stretch: 5, lineFreq: 20, accAmt: .35, glow: .25 },
     smoke: { ...JET, jang: 25, jlen: 1.8, jpos: .62, w0: .1, spread: .8, soft: 1.4, nodes: 0, amb: .6, head: .3,
-      k0: '#bff7e6', k1: '#3fb8a0', k2: '#0b4a44', k3: '#020a0a', acc: '#8cf2db', scale: .8, warp: 2, contrast: .9, expo: .6,
+      k0: '#bff7e6', k1: '#3fb8a0', k2: '#0b4a44', k3: '#020a0a', acc: '#8cf2db', scale: .9, warp: 2, contrast: 1, expo: .6, stretch: 2.5,
       lineFreq: 9, accAmt: .2, specks: .08, flow: .6 }
   };
   const COLS = Object.keys(DEFAULTS).filter(k => typeof DEFAULTS[k] === 'string');
@@ -118,17 +118,23 @@ void main(){
   float a=(s+u_jlen*u_jpos)/u_jlen,cr=dot(bq,bn);
   float sp=u_spread>0.?1.+u_spread*4.:1.+u_spread*.97;
   float w=u_w0*mix(1.,sp,clamp((a+.1)/1.1,0.,1.2))*(1.+.3*uBoost);
-  // flow texture: coordinates follow the jet so streams stretch along it
-  vec3 tp=vec3(a*u_jlen*u_scale*6./u_stretch-tt*1.5,cr/max(w,.02)*u_scale*.35,tt*.25);
-  vec2 wv=vec2(fbm(tp,3.),fbm(tp+vec3(5.2,1.3,2.8),3.));
-  float f=fbm(tp+u_warp*vec3(wv,0.)*.8,u_detail);
-  float cn=cr/w+wv.y*u_warp*.18;
+  // gas: soft billows advected along the flow + thin ridged wisps; no domain folding, so it reads as smoke, not liquid
+  float al=a*u_jlen;
+  vec3 tp=vec3(al*u_scale*2.4/u_stretch-tt*1.3,cr*u_scale*2.6,tt*.22);
+  vec2 wv=vec2(fbm(tp*.6,2.),fbm(tp*.6+vec3(5.2,1.3,2.8),2.));
+  float b=fbm(tp+u_warp*.35*vec3(wv,0.),u_detail);
+  float cn=cr/w+wv.y*u_warp*.12;
   float body=exp(-pow(abs(cn),u_soft));
   float env=smoothstep(-.12,.06,a)*(1.-smoothstep(1.-u_tip,1.,a));
-  float dd=body*env*max(0.,1.+u_contrast*f*1.4);
-  dd+=u_halo*exp(-pow(cr/(w*3.2+.02),2.))*env*.5;
-  dd+=u_core*exp(-cn*cn*14.)*smoothstep(-.05,.5,a)*env*(1.+.4*f);
-  dd+=u_head*exp(-pow((a-.05)/.11,2.)-cn*cn*.5)*(1.+.3*f);
+  vec3 wp=vec3(al*u_scale*3.6/u_stretch-tt*2.,cr*u_lineFreq*1.2,tt*.35)+vec3(wv*u_warp*.5,0.);
+  float wsp=pow(1.-abs(snoise(wp)),u_lineSharp)*.65+pow(1.-abs(snoise(wp*vec3(1.7,2.1,1.)+3.1)),u_lineSharp*1.3)*.35;
+  float wm=exp(-pow(cr/(w*2.2+.01),2.))*env;
+  float f=b;
+  float dd=body*env*max(0.,1.+u_contrast*b*1.6);
+  dd+=u_accAmt*wsp*wm*.6;
+  dd+=u_halo*exp(-pow(cr/(w*3.2+.02),2.))*env*.5*(.8+.4*b);
+  dd+=u_core*exp(-cn*cn*14.)*smoothstep(-.05,.5,a)*env*(1.+.4*b);
+  dd+=u_head*exp(-pow((a-.05)/.11,2.)-cn*cn*.5)*(1.+.3*b);
   float amp=1.;
   for(int i=0;i<6;i++){
    if(float(i)>=u_nodeN)break;
@@ -138,11 +144,10 @@ void main(){
    amp*=.6;
   }
   float amb=u_amb*(.55+.45*fbm(vec3(bq*1.1+vec2(-tt*.2,0.),tt*.1),3.))*smoothstep(1.6,.0,length(bq-bd*u_jlen*(.3-u_jpos)));
-  float v=1.-exp(-(dd+amb*.45)*u_expo*(1.+.4*uBoost));
-  float tv=pow(v,u_gamma);
-  vec3 col=ramp(tv);
-  float ln=pow(.5+.5*sin((f+.5*wv.x)*u_lineFreq+cn*.6),u_lineSharp);
-  col=mix(col,u_acc,clamp(ln*u_accAmt*smoothstep(.05,.6,v),0.,1.));
+  float v=pow(1.-exp(-(dd+amb*.45)*u_expo*(1.+.4*uBoost)),u_gamma);
+  // emissive gas: colours add up like light instead of a flat ramp
+  vec3 em=u_k2*v*1.1+u_k1*v*v*1.3+u_k0*pow(v,4.)*(.6+u_glow)+u_acc*wsp*wm*u_accAmt*.35;
+  vec3 col=u_k3+1.-exp(-em*1.3);
   if(u_specks>0.){
    vec2 g=vec2(a*u_jlen-tt*.35,cr)*28./max(u_speckSize,.2);
    vec2 id=floor(g),fr=fract(g)-.5;
@@ -152,7 +157,6 @@ void main(){
     col+=u_k0*smoothstep(rr,rr*.2,length(fr-o))*u_speckAmt*smoothstep(.05,.5,v)*(.4+.6*h(id+1.));
    }
   }
-  col+=u_k0*pow(v,4.)*u_glow;
   c=u_cloud>0.?c+col-u_k3:col;
  }
  c+=(h(gl_FragCoord.xy+fract(uT))-.5)/255.*3.*u_grain;
