@@ -218,21 +218,28 @@ function drawHUD(t){const A=hudA;ctx.save();
  ctx.restore()}
 // ---------- per-mission scenes ----------
 const TH=th=>CU>.5?-PI/2+((((th*.45)%1.5)+1.5)%1.5-.75):th;
-function sat(i,v,act,cls){const p=P(v),k=SATN++;if(i>=0)satScreen[i]=p;if(occl(v))return null;
- if(cls&&act&&i>=0&&M[i].sv){icon(p[0],p[1],-PI/2,M[i],performance.now()/1e3);return p}
+function sat(i,v,act,cls){const p=P(v),k=SATN++;if(i>=0)satScreen[i]=p;
+ if(act&&i>=0&&M[i].sv){const q=SATP[k];let ang=SATA[k]||0;if(q){const dx=p[0]-q[0],dy=p[1]-q[1];if(dx*dx+dy*dy>.04)ang=Math.atan2(dy,dx)}SATP[k]=[p[0],p[1]];SATA[k]=ang;icon(p[0],p[1],ang,M[i],performance.now()/1e3,0,v);return occl(v)?null:p}
+ if(occl(v))return null;
+ 
  if(cls){ctx.globalAlpha=(act?.9:.35)*GA;ctx.strokeStyle="#fff";ctx.lineWidth=1.2*dpr;ctx.beginPath();ctx.arc(p[0],p[1],3.5*dpr,0,TAU);ctx.stroke();return p}
  const q=SATP[k];let ang=SATA[k]||0;if(q){const dx=p[0]-q[0],dy=p[1]-q[1];if(dx*dx+dy*dy>.04)ang=Math.atan2(dy,dx)}SATP[k]=[p[0],p[1]];SATA[k]=ang;
- if(act&&i>=0&&M[i].sv)icon(p[0],p[1],ang,M[i],performance.now()/1e3);else if(act)arrow(p[0],p[1],ang,dpr,1);else dot(p[0],p[1],2.2*dpr,.45,"#fff");return p}
+ if(act)arrow(p[0],p[1],ang,dpr,1);else dot(p[0],p[1],2.2*dpr,.45,"#fff");return p}
 // line icons of spacecraft drawn on the orbit instead of the arrowhead; nozzle trails the motion
 const ICO={capsule:[new Path2D("M38 30h20l12 34H26z M26 64q22 10 44 0 M42 30v-6h12v6 M48 24v-6 M34 46h28 M31 55h34"),new Path2D("M34 70q14 14 28 0")],
 probe:[new Path2D("M38 38h20v20H38z M38 48H14 M58 48h24 M6 41h8v14H6z M82 41h8v14h-8z M42 38q6-12 12 0 M48 32v-6 M44 58l-2 6h12l-2-6"),new Path2D("M45 66l3 10 3-10")],
 smallsat:[new Path2D("M36 30h24v36H36z M36 42h24 M36 54h24 M36 36L16 28v36l20-8 M60 36l20-8v36l-20-8 M41 66l-1 5h7l-1-5 M50 66l-1 5h7l-1-5"),new Path2D("M42 72l1.5 9 1.5-9 M51 72l1.5 9 1.5-9")]};
-const BOX={capsule:[48,51,66],probe:[48,51,84],smallsat:[48,54.5,64]},ANG={};
-function icon(x,y,ang,m,now,key){const bx=BOX[m.sv],sc=dpr*32/bx[2];key=key||m.tab;
- const prev=ANG[key];if(prev!==undefined){const d=((ang-prev+PI)%TAU+TAU)%TAU-PI;ang=prev+d*.08}ANG[key]=ang;
- ctx.save();ctx.globalAlpha=GA*(m.hidden?.55:1);ctx.translate(x,y);ctx.rotate(ang+PI/2);ctx.scale(sc,sc);ctx.translate(-bx[0],-bx[1]);
- if(m.hidden)ctx.filter=`blur(${dpr}px)`;ctx.strokeStyle="#fff";ctx.lineWidth=1.5*dpr/sc;ctx.lineJoin=ctx.lineCap="round";ctx.stroke(ICO[m.sv][0]);
- if(!m.hidden){ctx.globalAlpha=GA*(.25+.75*(.5+.5*Math.sin(now*1.6)));ctx.stroke(ICO[m.sv][1])}ctx.restore()}
+const BOX={capsule:[48,51,66],probe:[48,51,84],smallsat:[48,54.5,64]},IST={};
+// spacecraft icon: stays upright and banks softly into the turn, floats, scales and fades with depth (no popping behind the globe), leaves a dotted trail
+function icon(x,y,ang,m,now,key,v){key=key||m.tab;const st=IST[key]||(IST[key]={bank:0,a:0,tr:[],seed:Math.random()*9}),bx=BOX[m.sv];
+ const r=Math.hypot(v[0],v[1],v[2])||1,z=v[2]/r,out=Math.hypot(v[0],v[1])-1,vis=v[2]>=0?1:clamp(out/.12,0,1);
+ st.a+=(vis-st.a)*.12;st.bank+=(clamp(Math.cos(ang)*.28,-.28,.28)-st.bank)*.05;
+ const last=st.tr[0];if(last&&Math.hypot(x-last[0],y-last[1])>60*dpr)st.tr.length=0;
+ if(!last||Math.hypot(x-last[0],y-last[1])>5*dpr){st.tr.unshift([x,y,vis]);st.tr.length=Math.min(st.tr.length,14)}
+ st.tr.forEach((q,j)=>{if(!j)return;dot(q[0],q[1],(1.4-.06*j)*dpr,(1-j/14)*.5*q[2]*(m.hidden?.5:1),"#fff")});
+ if(st.a<.01)return;const sc=dpr*32/bx[2]*(.88+.12*z),fy=Math.sin(now*1.1+st.seed)*1.6*dpr;
+ ctx.save();ctx.globalAlpha=GA*st.a*(m.hidden?.55:1);ctx.translate(x,y+fy);ctx.rotate(st.bank);ctx.scale(sc,sc);ctx.translate(-bx[0],-bx[1]);
+ if(m.hidden)ctx.filter=`blur(${dpr}px)`;ctx.strokeStyle="#fff";ctx.lineWidth=1.5*dpr/sc;ctx.lineJoin=ctx.lineCap="round";ctx.stroke(ICO[m.sv][0]);ctx.restore()}
 // ISP Tech logo arrowhead (Figma 2150:8671) instead of a dot, pointing along the motion
 const ARW=new Path2D("M1.44836 8.15575C1.34789 7.80465 1.51967 7.4312 1.85031 7.28187L13.4482 2.04399C13.9552 1.81502 14.5147 2.22501 14.4574 2.78349L13.0191 16.7961C12.9774 17.2025 12.6151 17.4971 12.2148 17.45L4.29997 16.5203C4.01257 16.4865 3.77371 16.282 3.69323 16.0007L1.44836 8.15575Z");
 let SATN=0;const SATP=[],SATA=[];
@@ -267,7 +274,7 @@ const FX={
    o2={r:lerp(o.r,oN.r,q),tilt:lerp(o.tilt,oN.tilt,q),rot:lerp(o.rot,oN.rot,q)};
   if(act){orbitLine(o,ph<.2?.9:.3);orbitLine(oN,ph>=.7?.9:.3,{dash:ph>=.7?null:[3,5]});if(ph>=.2&&ph<.7)orbitLine(o2,.9)}
   const th=TH(t*.28);sat(i,orbitPt(act?o2:o,th),act);if(act&&ph>=.2&&ph<.7)burn(orbitPt(o2,th),orbitPt(o2,th+.03),t);if(act)phase=ph<.2?"Initial orbit":ph<.7?"Burn · 2 ISPTech propulsion systems":"New orbit reached"},
- secret(m,i,act,t){m.multi.forEach((o,k)=>{orbitLine(o,.18);const th=t*.06+k*2.1,v=orbitPt(o,th),p=P(v),p2=P(orbitPt(o,th+.02));if(!k)satScreen[i]=p;if(!occl(v))icon(p[0],p[1],Math.atan2(p2[1]-p[1],p2[0]-p[0]),m,t,"u"+k)});if(act)phase="Orbit not disclosed · ISPTech propulsion"},
+ secret(m,i,act,t){m.multi.forEach((o,k)=>{orbitLine(o,.18);const th=t*.06+k*2.1,v=orbitPt(o,th),p=P(v),p2=P(orbitPt(o,th+.02));if(!k)satScreen[i]=p;icon(p[0],p[1],Math.atan2(p2[1]-p[1],p2[0]-p[0]),m,t,"u"+k,v)});if(act)phase="Orbit not disclosed · ISPTech propulsion"},
  classified(m,i,act,t){band(m,i,t);if(act)phase="Orbit not disclosed · ISPTech propulsion"}
 };
 // ---------- loop ----------
