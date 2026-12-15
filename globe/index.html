@@ -75,6 +75,12 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
 .tabs button .c{display:inline-block}.tabs button.is-anim .c{animation:softswap .9s cubic-bezier(.22,1,.36,1) var(--k,0s) both}@keyframes softswap{0%{opacity:1;transform:none;filter:blur(0);color:rgba(255,255,255,.64)}33%{opacity:0;transform:translateY(-6px);filter:blur(6px);color:rgba(255,255,255,.64)}34%{opacity:0;transform:translateY(6px);filter:blur(6px);color:#000}100%{opacity:1;transform:none;filter:blur(0);color:#000}}@media(prefers-reduced-motion:reduce){.tabs button.is-anim .c{animation:none}}
 @media(min-width:1001px){.block{height:calc(100vh / var(--gz,1));padding:clamp(24px,calc(11.6vh / var(--gz,1)),120px) var(--px,120px);gap:clamp(24px,calc(5.3vh / var(--gz,1)),55px)}}
 </style>
+<style>/* 15.12 layout (Figma 2290:1279): globe and card in a framed area */
+.head{gap:24px}
+.head p{width:auto;max-width:640px}
+.media{border:.5px solid rgba(255,255,255,.32)}
+@media(min-width:1001px){.mcard{left:30px;top:30px}}
+</style>
 </head>
 <body>
 <div class="panel glass" id="panel">
