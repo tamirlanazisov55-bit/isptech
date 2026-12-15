@@ -627,16 +627,18 @@ html.has-sat-cursor,html.has-sat-cursor *{cursor:none!important}
 .sol-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s8)}
 .sol{position:relative;display:flex;flex-direction:column;border:var(--hairline) solid var(--white-32);border-radius:var(--r-card);background:rgba(0,0,0,.72);overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s ease;z-index:0}
 .sol:hover{border-color:rgba(255,255,255,.16)}
-.sol__visual{position:relative;height:280px;overflow:hidden;margin:var(--s8) var(--s8) var(--s16);border-radius:var(--r-container);background:#000}
+.sol__visual{position:relative;height:250px;overflow:hidden;margin:0 var(--s8) var(--s8);border-radius:var(--r-container);background:#000}
 .sol__visual img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .sol:hover .sol__visual img{transform:scale(1.08) translate(1.5%,-1.5%)}
 .sol[data-sol="0"] .sol__visual img{object-fit:contain}
-.sol__body{display:flex;flex-direction:column;gap:var(--s16);padding:0 var(--s32) var(--s32);flex:1}
-.sol__list{list-style:none;display:flex;flex-direction:column;gap:var(--s8);flex:1}
+.sol__body{display:flex;flex-direction:column;gap:var(--s24);padding:var(--s8) var(--s24) var(--s24);flex:1}
+.sol__list{list-style:none;display:flex;flex-direction:column;gap:var(--s12);flex:1;margin-bottom:48px}
 .sol__list li{position:relative}
-.sol__cta{align-self:flex-start;margin-top:var(--s8)}
-@media (max-width:1199px){.sol-grid{grid-template-columns:1fr}.sol{flex-direction:row}.sol__visual{flex:0 0 300px;height:auto;min-height:280px}}
-@media (max-width:767px){.sol{flex-direction:column}.sol__visual{flex:none;height:220px}.sol__body{padding:0 var(--s16) var(--s24)}}
+.sol__cta{align-self:stretch;justify-content:space-between}
+.sol__cat{margin:0;padding:var(--s24) var(--s24) var(--s16);min-height:96px;font-size:20px;font-weight:500;line-height:1.2}
+.sol__range{color:var(--white-50);margin-left:2px}
+@media (max-width:1199px){.sol-grid{grid-template-columns:1fr}.sol{display:grid;grid-template-columns:300px 1fr;grid-template-rows:auto 1fr}.sol__visual{grid-column:1;grid-row:1/3;height:auto;min-height:280px;margin:var(--s8)}.sol__cat{grid-column:2;grid-row:1}.sol__body{grid-column:2;grid-row:2}}
+@media (max-width:767px){.sol{display:flex;flex-direction:column}.sol__visual{flex:none;height:220px;margin:0 var(--s8) var(--s8)}.sol__body{padding:var(--s8) var(--s16) var(--s24)}.sol__cat{padding:var(--s16);min-height:0}}
 /* hardware: peeking photos are dimmed, blur only in a soft band at the screen edges */
 .hw:not(.is-active){filter:brightness(.55)}
 .hardware .carousel-wrap::before,.hardware .carousel-wrap::after{content:"";position:absolute;top:0;bottom:0;z-index:2;pointer-events:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -650,12 +652,7 @@ html.has-sat-cursor,html.has-sat-cursor *{cursor:none!important}
 .post.is-anim .post__go>.btn__arrow{animation:softin .7s cubic-bezier(.22,1,.36,1) calc(var(--tb,0s) + .08s) both}
 @keyframes arrowswap{0%{opacity:1;translate:0}40%{opacity:0;translate:8px 0}41%{opacity:0;translate:-8px 0}100%{opacity:1;translate:0}}
 /* Solutions card hierarchy: 1 spacecraft type, 2 thrust range (both over the photo), 3 product */
-.sol__visual::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.6),rgba(0,0,0,0) 35%,rgba(0,0,0,0) 70%,rgba(0,0,0,.6))}
-.sol__cat{position:absolute;left:var(--s24);top:var(--s24);right:var(--s24);z-index:1;font-size:24px;line-height:1.2}
-.sol__range{position:absolute;left:var(--s24);bottom:var(--s24);z-index:1;font-size:20px;line-height:1;font-weight:400;letter-spacing:-.01em}
-.sol__unit{font-size:14px;color:var(--white-50);margin-left:4px}
 .sol__name{font-weight:500}
-@media (max-width:767px){.sol__cat{font-size:20px;left:var(--s16);top:var(--s16)}.sol__range{left:var(--s16);bottom:var(--s16)}}
 .number__sign{margin-right:.12em}
 /* Sticky header: logo and nav stay on top while scrolling, logo shrinks */
 .hero__logo,.nav{position:fixed;z-index:50}
