@@ -20,21 +20,21 @@ canvas.drag{cursor:grabbing}canvas.hov{cursor:pointer}
 .glass{position:relative;isolation:isolate;background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 45%,rgba(255,255,255,.06));backdrop-filter:blur(10px) saturate(170%) brightness(1.05);-webkit-backdrop-filter:blur(10px) saturate(170%) brightness(1.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06),inset 1px 0 0 rgba(255,255,255,.08),inset -1px 0 0 rgba(255,255,255,.08),inset 0 0 18px rgba(255,255,255,.04),0 10px 30px rgba(0,0,0,.35)}
 .glass:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.05) 35%,rgba(255,255,255,0) 60%,rgba(255,255,255,.25));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:-1}
 .pill[hidden]{display:none!important}
-.mcard{position:absolute;left:0;top:0;bottom:0;width:336px;border-radius:10px;padding:4px;display:flex;flex-direction:column;z-index:2;pointer-events:auto}
+.mcard{position:absolute;left:0;top:50%;transform:translateY(-50%);width:248px;border-radius:10px;padding:4px;display:flex;flex-direction:column;z-index:2;pointer-events:auto}
 .mcard__img{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:radial-gradient(120% 90% at 50% 110%,rgba(60,200,180,.22),rgba(0,0,0,0) 60%),#000}
 .mcard__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mcard__img i{position:absolute;left:12px;bottom:10px;font:400 11px/1 "Suisse Intl","Helvetica Neue",Arial,sans-serif;font-style:normal;color:rgba(255,255,255,.35)}
-.mcard__in{display:flex;flex-direction:column;gap:8px;padding:16px 12px 12px;flex:1;transition:opacity .35s,filter .35s,transform .35s}
+.mcard__in{display:flex;flex-direction:column;gap:6px;padding:12px 10px 10px;transition:opacity .35s,filter .35s,transform .35s}
 .mcard.is-swap .mcard__in,.mcard.is-swap .mcard__img{opacity:0;filter:blur(6px);transform:translateY(4px)}
 .mcard__img{transition:opacity .35s,filter .35s,transform .35s}
-.mcard h3{margin:0;font:500 20px/1.2 "Suisse Intl","Helvetica Neue",Arial,sans-serif;color:#fff}
-.mcard p{margin:0;font:400 14px/1.4 "Suisse Intl","Helvetica Neue",Arial,sans-serif;color:rgba(255,255,255,.8)}
-.mcard__partners{margin-top:auto;padding-top:12px;border-top:.5px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:10px}
+.mcard h3{margin:0;font:500 16px/1.2 "Suisse Intl","Helvetica Neue",Arial,sans-serif;color:#fff}
+.mcard p{margin:0;font:400 13px/1.4 "Suisse Intl","Helvetica Neue",Arial,sans-serif;color:rgba(255,255,255,.8)}
+.mcard__partners{margin-top:6px;padding-top:10px;border-top:.5px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:10px}
 .mcard__partners[hidden]{display:none}
 .mcard__partners span{font:400 12px/1 "Suisse Intl","Helvetica Neue",Arial,sans-serif;color:rgba(255,255,255,.5)}
-.mcard__logos{display:flex;gap:16px;align-items:center;height:22px}.mcard__logos img{height:100%;width:auto;filter:brightness(0) invert(1);opacity:.9}
-.mcard__logos .hidden-logo{width:90px;height:12px;border-radius:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 14px,transparent 14px 18px);filter:blur(3.5px);opacity:.8}
-@media(max-width:1000px){.mcard{position:relative;left:auto;top:auto;bottom:auto;width:auto;margin:0 12px 12px;flex-direction:row;gap:12px}.mcard__img{width:40%;flex:none}.mcard__in{padding:8px 4px}}
+.mcard__logos{display:flex;gap:14px;align-items:center;height:16px}.mcard__logos img{height:100%;width:auto;filter:brightness(0) invert(1);opacity:.9}
+.mcard__logos .hidden-logo{width:70px;height:12px;border-radius:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 14px,transparent 14px 18px);filter:blur(3.5px);opacity:.8}
+@media(max-width:1000px){.mcard{position:relative;left:auto;top:auto;bottom:auto;transform:none;width:auto;margin:0 12px 12px;flex-direction:row;gap:12px}.mcard__img{width:40%;flex:none}.mcard__in{padding:8px 4px}}
 .pill{position:absolute;left:0;top:0;display:flex;padding:12px;border-radius:6px;pointer-events:none;transition:opacity .3s;will-change:transform}
 .pill{flex-direction:column;gap:6px}.pill span{font:500 13px/1.3 "Suisse Intl","Helvetica Neue",Arial,sans-serif;color:#fff;max-width:240px}.pill b{align-self:flex-start;font:500 9px/1 "Suisse Intl","Helvetica Neue",Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#ffc46b;border:1px solid rgba(255,196,107,.45);border-radius:3px;padding:3px 5px}.pill i{font:400 11px/1.2 "Suisse Intl","Helvetica Neue",Arial,sans-serif;font-style:normal;color:rgba(255,255,255,.6);white-space:nowrap}
 .pill{flex-direction:row!important;align-items:center;gap:6px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}.pill__txt{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:6px}
@@ -101,7 +101,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
           <div class="mcard__partners" id="mP"><span>Partners</span><div class="mcard__logos" id="mL"></div></div>
         </div>
       </aside>
-      <div class="pill" id="pill" hidden><div class="pill__txt glass"><div class="pill__logo" id="pillL"></div><span id="pillT"></span></div></div>
+      <div class="pill" id="pill"><div class="pill__txt glass"><div class="pill__logo" id="pillL"></div><span id="pillT"></span></div></div>
     </div>
     <div class="tabs glass" role="tablist" id="tabs"></div>
   </div>
@@ -150,7 +150,7 @@ function build(step){if(Math.abs(step-gridStep)<.01)return;gridStep=step;const a
 const stepFor=r=>clamp(4.6*dpr*SET.density/r*180/PI,.42,2.6);
 let mode=0,modeF=0,lay={R:0,cx:0,cy:0},Kcur=1,Kfrom=1,hud=false,hudA=0;const KM=[1,.6,.32];
 function layout(m){const s=Math.min(H/628,W/700);
- if(m===0){if(W/dpr>1000){const L=352*dpr,r=Math.min(195*s,(W-L)*.36,H*.42);return{R:r,cx:L+(W-L)/2,cy:H/2-6*s}}return{R:195*s,cx:W/2-32*s,cy:H/2-6*s}}
+ if(m===0)return{R:195*s,cx:W/2-32*s,cy:H/2-6*s};
  if(m===1){const r=Math.min(H*.44,W*.3);return{R:r,cx:W/2,cy:H/2}}
  const r=Math.max(W*.62,H*1.05);return{R:r,cx:W/2,cy:H*.42+r}}
 function resize(){dpr=Math.min(1.5,devicePixelRatio||1);W=media.clientWidth*dpr;H=media.clientHeight*dpr;cv.width=W;cv.height=H;lay=layout(mode);gridStep=0;build(stepFor(lay.R))}
