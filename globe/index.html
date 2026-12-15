@@ -26,8 +26,8 @@ canvas.drag{cursor:grabbing}canvas.hov{cursor:pointer}
 .mcard__img i{position:absolute;left:12px;bottom:10px;font:400 11px/1 "Suisse Intl","Helvetica Neue",Arial,sans-serif;font-style:normal;color:rgba(255,255,255,.35)}
 .mcard__in{display:flex;flex-direction:column;gap:12px;padding:12px 10px 10px;transition:opacity .35s,filter .35s,transform .35s}
 .mcard.is-swap .mcard__in,.mcard.is-swap .mcard__img{opacity:.25;filter:blur(14px)}
-.mcard.is-swap .mcard__in,.mcard.is-hide .mcard__in{text-shadow:-3px 0 rgba(255,60,160,.7),3px 0 rgba(60,200,255,.7)}
-.mcard.is-in .mcard__in{text-shadow:0 0 rgba(255,60,160,0),0 0 rgba(60,200,255,0);transition:opacity .9s ease,filter .9s ease,text-shadow 1s ease}
+.mcard.is-swap .mcard__in,.mcard.is-hide .mcard__in{text-shadow:-3px 0 rgba(122,230,191,.65),3px 0 rgba(92,117,235,.65)}
+.mcard.is-in .mcard__in{text-shadow:0 0 rgba(122,230,191,0),0 0 rgba(92,117,235,0);transition:opacity .9s ease,filter .9s ease,text-shadow 1s ease}
 .mcard.is-hide .mcard__in,.mcard.is-hide .mcard__img{opacity:0;filter:blur(10px);transition:none}
 .mcard__fx{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;mix-blend-mode:screen;border-radius:inherit}
 .mcard.is-swap .mcard__in,.mcard.is-swap .mcard__img{transition:opacity .7s ease,filter .7s ease,text-shadow .7s ease}
@@ -172,27 +172,23 @@ M.forEach((m,i)=>{const b=document.createElement("button");b.setAttribute("role"
 const smoke=(()=>{const c=document.getElementById("mFx"),gl=c&&c.getContext("webgl",{premultipliedAlpha:true,alpha:true}),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
  if(!gl||still)return{on:false,play(){}};
  const FS=`precision mediump float;uniform vec2 R;uniform float T,S;
- float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
- float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
- float fbm(vec2 p){float s=0.,a=.5;for(int k=0;k<5;k++){s+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}
- vec3 pal(float k){return clamp(vec3(.62)+vec3(.32,.3,.34)*cos(6.2832*(k+vec3(.0,.33,.67))),0.,1.);}
- void main(){vec2 uv=gl_FragCoord.xy/R;float asp=R.x/R.y;vec2 p=vec2(uv.x*asp,uv.y)*2.+S;
-  float rise=smoothstep(0.,.42,T),fall=smoothstep(.5,1.,T);
-  vec2 w=vec2(fbm(p*.9+vec2(T*.7,-T*.9)),fbm(p*.9+vec2(4.2,1.3)-T*.6));
-  float d=fbm(p*1.2+2.*w+vec2(0.,-T*1.5));
-  // fog rises from the bottom edge and fills the card, then thins out
-  float front=rise*1.45-.2+.25*(d-.5);
-  float fog=smoothstep(front,front-.4,uv.y)*(1.-fall);
-  // iridescent rim: grows with the fog, then shrinks back to the sides
-  vec2 q=min(uv,1.-uv)*vec2(asp,1.);float e=-log(exp(-q.x*14.)+exp(-q.y*14.))/14.+.05;
-  float reach=(.05+.3*max(rise*(1.-fall*.8),fog*.6))+.1*(d-.5);
-  float rim=pow(smoothstep(reach,0.,e),1.5)*(1.-fall*fall)*max(step(.5,T),smoothstep(front+.45,front-.05,uv.y));
-  vec2 g=floor(gl_FragCoord.xy/2.);float sp=step(.997,h(g+floor(T*10.)))*fog*.8;
-  float hue=uv.x*.45-uv.y*.35+d*.7+T*.25;
-  vec3 irid=pal(hue);
-  float fa=fog*(.28+.3*d);vec3 col=irid*rim*(.55+.5*d)+mix(vec3(.08,.07,.12),irid*.35,d)*fa+vec3(1.)*sp;
-  float a=clamp(rim*(.55+.5*d)+fa+sp,0.,.92);
-  gl_FragColor=vec4(col,a);}`;
+ // same palette and saturation as the button / table glow (glow.js)
+ vec3 pal(float s){s=fract(s);vec3 c0=vec3(.48,.90,.75),c1=vec3(.10,.62,.45),c2=vec3(.08,.70,.66),c3=vec3(.20,.58,.86),c4=vec3(.36,.46,.92);float x=s*5.;
+  vec3 c=x<1.?mix(c0,c1,x):x<2.?mix(c1,c2,x-1.):x<3.?mix(c2,c3,x-2.):x<4.?mix(c3,c4,x-3.):mix(c4,c0,x-4.);float L=dot(c,vec3(.299,.587,.114));return clamp(mix(vec3(L),c,1.35),0.,1.);}
+ void main(){vec2 uv=gl_FragCoord.xy/R;float asp=R.x/R.y;
+  float rise=smoothstep(0.,.45,T),fall=smoothstep(.5,1.,T);
+  float front=rise*1.5-.25;
+  float veil=smoothstep(front,front-.5,uv.y)*(1.-fall);
+  vec2 c=(uv-.5)*vec2(asp,1.);float ang=atan(c.y,c.x)/6.2832+.5;
+  vec2 q=min(uv,1.-uv)*vec2(asp,1.);float e=-log(exp(-q.x*12.)+exp(-q.y*12.))/12.+.06;
+  float wob=.025*sin(ang*6.2832*2.+T*5.+S)+.02*sin(ang*6.2832*3.-T*4.);
+  float reach=.06+.3*max(rise*(1.-fall*.85),veil*.7)+wob;
+  float rim=smoothstep(reach,0.,e);rim=rim*rim*(3.-2.*rim);
+  rim*=(1.-fall*fall)*max(step(.5,T),smoothstep(front+.5,front-.05,uv.y));
+  vec3 col=pal(ang*2.-T*.6+S*.1);
+  float va=veil*.3;
+  float a=clamp(rim*.9+va,0.,.92);
+  gl_FragColor=vec4(col*rim*.9+vec3(.03,.06,.07)*va,a);}`;
  const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o},pr=gl.createProgram();
  gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
