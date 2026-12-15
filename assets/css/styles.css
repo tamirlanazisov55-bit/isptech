@@ -640,6 +640,6 @@ html.has-sat-cursor,html.has-sat-cursor *{cursor:none!important}
 @media (max-width:767px){.sol{flex-direction:column}.sol__visual{flex:none;height:220px}.sol__body{padding:0 var(--s16) var(--s24)}}
 /* hardware: peeking photos are dimmed, blur only in a soft band at the screen edges */
 .hw:not(.is-active){filter:brightness(.55)}
-.hardware .carousel-wrap::before,.hardware .carousel-wrap::after{content:"";position:absolute;top:0;bottom:0;z-index:2;pointer-events:none;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.hardware .carousel-wrap::before,.hardware .carousel-wrap::after{content:"";position:absolute;top:0;bottom:0;z-index:2;pointer-events:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .hardware .carousel-wrap::before{left:calc(var(--gx) * -1);width:var(--gx);-webkit-mask-image:linear-gradient(to right,#000 30%,transparent);mask-image:linear-gradient(to right,#000 20%,transparent)}
 .hardware .carousel-wrap::after{right:calc(var(--gx) * -1);width:calc(var(--gx) + 200px);-webkit-mask-image:linear-gradient(to left,#000 30%,transparent);mask-image:linear-gradient(to left,#000 20%,transparent)}
