@@ -138,7 +138,7 @@ let hoverPick=-1,sel=0,yaw=M[0].yaw,pitch=.38,vy=0,drag=null,spin=0,switchT=0,mo
 const tabs=document.getElementById("tabs");
 M.forEach((m,i)=>{const b=document.createElement("button");b.setAttribute("role","tab");b.textContent=m.tab;b.onclick=()=>select(i);tabs.appendChild(b)});
 function select(i){if(i===sel&&switchT)return;sel=i;switchT=performance.now()/1e3;[...tabs.children].forEach((b,j)=>b.setAttribute("aria-selected",j===i));
- pill.style.opacity=0;setTimeout(()=>{const m=M[i];pillT.textContent=m.label;pillL.innerHTML=m.logo?`<img src="${m.logo}" alt="">`:m.hidden?'<i class="hidden-logo" aria-label="Logo not disclosed"></i>':"";pillPos=null},250)}
+ pill.style.opacity=0;setTimeout(()=>{const m=M[i];pillT.textContent=m.label;pillL.innerHTML=m.logo?`<img src="${m.logo}" alt="">`:"";pillPos=null},250)}
 select(0);
 const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*dpr,(e.clientY-r.top)*dpr]};
 let down=0;cv.addEventListener("pointerdown",()=>{down=1});
@@ -227,9 +227,12 @@ function sat(i,v,act,cls){const p=P(v),k=SATN++;if(i>=0)satScreen[i]=p;if(occl(v
 const ICO={capsule:[new Path2D("M38 30h20l12 34H26z M26 64q22 10 44 0 M42 30v-6h12v6 M48 24v-6 M34 46h28 M31 55h34"),new Path2D("M34 70q14 14 28 0")],
 probe:[new Path2D("M38 38h20v20H38z M38 48H14 M58 48h24 M6 41h8v14H6z M82 41h8v14h-8z M42 38q6-12 12 0 M48 32v-6 M44 58l-2 6h12l-2-6"),new Path2D("M45 66l3 10 3-10")],
 smallsat:[new Path2D("M36 30h24v36H36z M36 42h24 M36 54h24 M36 36L16 28v36l20-8 M60 36l20-8v36l-20-8 M41 66l-1 5h7l-1-5 M50 66l-1 5h7l-1-5"),new Path2D("M42 72l1.5 9 1.5-9 M51 72l1.5 9 1.5-9")]};
-function icon(x,y,ang,m,now){const sc=dpr*46/96;ctx.save();ctx.globalAlpha=GA;ctx.translate(x,y);ctx.rotate(ang+PI/2);ctx.scale(sc,sc);ctx.translate(-48,-50);
- if(m.hidden)ctx.filter=`blur(${1.4*dpr}px)`;ctx.strokeStyle="#fff";ctx.lineWidth=1.7;ctx.lineJoin=ctx.lineCap="round";ctx.stroke(ICO[m.sv][0]);
- ctx.globalAlpha=GA*(.35+.65*(.5+.5*Math.sin(now*4.5)));ctx.stroke(ICO[m.sv][1]);ctx.restore()}
+const BOX={capsule:[48,51,66],probe:[48,51,84],smallsat:[48,54.5,64]},ANG={};
+function icon(x,y,ang,m,now,key){const bx=BOX[m.sv],sc=dpr*32/bx[2];key=key||m.tab;
+ const prev=ANG[key];if(prev!==undefined){const d=((ang-prev+PI)%TAU+TAU)%TAU-PI;ang=prev+d*.08}ANG[key]=ang;
+ ctx.save();ctx.globalAlpha=GA*(m.hidden?.55:1);ctx.translate(x,y);ctx.rotate(ang+PI/2);ctx.scale(sc,sc);ctx.translate(-bx[0],-bx[1]);
+ if(m.hidden)ctx.filter=`blur(${dpr}px)`;ctx.strokeStyle="#fff";ctx.lineWidth=1.5*dpr/sc;ctx.lineJoin=ctx.lineCap="round";ctx.stroke(ICO[m.sv][0]);
+ if(!m.hidden){ctx.globalAlpha=GA*(.25+.75*(.5+.5*Math.sin(now*1.6)));ctx.stroke(ICO[m.sv][1])}ctx.restore()}
 // ISP Tech logo arrowhead (Figma 2150:8671) instead of a dot, pointing along the motion
 const ARW=new Path2D("M1.44836 8.15575C1.34789 7.80465 1.51967 7.4312 1.85031 7.28187L13.4482 2.04399C13.9552 1.81502 14.5147 2.22501 14.4574 2.78349L13.0191 16.7961C12.9774 17.2025 12.6151 17.4971 12.2148 17.45L4.29997 16.5203C4.01257 16.4865 3.77371 16.282 3.69323 16.0007L1.44836 8.15575Z");
 let SATN=0;const SATP=[],SATA=[];
@@ -264,7 +267,7 @@ const FX={
    o2={r:lerp(o.r,oN.r,q),tilt:lerp(o.tilt,oN.tilt,q),rot:lerp(o.rot,oN.rot,q)};
   if(act){orbitLine(o,ph<.2?.9:.3);orbitLine(oN,ph>=.7?.9:.3,{dash:ph>=.7?null:[3,5]});if(ph>=.2&&ph<.7)orbitLine(o2,.9)}
   const th=TH(t*.28);sat(i,orbitPt(act?o2:o,th),act);if(act&&ph>=.2&&ph<.7)burn(orbitPt(o2,th),orbitPt(o2,th+.03),t);if(act)phase=ph<.2?"Initial orbit":ph<.7?"Burn · 2 ISPTech propulsion systems":"New orbit reached"},
- secret(m,i,act,t){m.multi.forEach((o,k)=>{orbitLine(o,.6);const th=t*.12+k*2.1,v=orbitPt(o,th),p=P(v),p2=P(orbitPt(o,th+.02));if(!k)satScreen[i]=p;if(!occl(v))icon(p[0],p[1],Math.atan2(p2[1]-p[1],p2[0]-p[0]),m,t)});if(act)phase="Orbit not disclosed · ISPTech propulsion"},
+ secret(m,i,act,t){m.multi.forEach((o,k)=>{orbitLine(o,.18);const th=t*.06+k*2.1,v=orbitPt(o,th),p=P(v),p2=P(orbitPt(o,th+.02));if(!k)satScreen[i]=p;if(!occl(v))icon(p[0],p[1],Math.atan2(p2[1]-p[1],p2[0]-p[0]),m,t,"u"+k)});if(act)phase="Orbit not disclosed · ISPTech propulsion"},
  classified(m,i,act,t){band(m,i,t);if(act)phase="Orbit not disclosed · ISPTech propulsion"}
 };
 // ---------- loop ----------
