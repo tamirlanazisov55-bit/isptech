@@ -20,16 +20,20 @@ canvas.drag{cursor:grabbing}canvas.hov{cursor:pointer}
 .glass{position:relative;isolation:isolate;background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 45%,rgba(255,255,255,.06));backdrop-filter:blur(10px) saturate(170%) brightness(1.05);-webkit-backdrop-filter:blur(10px) saturate(170%) brightness(1.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06),inset 1px 0 0 rgba(255,255,255,.08),inset -1px 0 0 rgba(255,255,255,.08),inset 0 0 18px rgba(255,255,255,.04),0 10px 30px rgba(0,0,0,.35)}
 .glass:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.05) 35%,rgba(255,255,255,0) 60%,rgba(255,255,255,.25));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:-1}
 .pill[hidden]{display:none!important}
-.mcard{position:absolute;left:0;top:50%;transform:translateY(-50%);width:248px;border-radius:10px;padding:4px;display:flex;flex-direction:column;z-index:2;pointer-events:auto}
-.mcard__img{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:radial-gradient(120% 90% at 50% 110%,rgba(60,200,180,.22),rgba(0,0,0,0) 60%),#000}
+.mcard{position:absolute;left:0;top:0;width:248px;overflow:hidden;border-radius:10px;padding:4px;display:flex;flex-direction:column;z-index:2;pointer-events:auto}
+.mcard__img{position:relative;height:180px;border-radius:6px;overflow:hidden;background:#000}
 .mcard__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mcard__img i{position:absolute;left:12px;bottom:10px;font:400 11px/1 "Suisse Intl","Helvetica Neue",Arial,sans-serif;font-style:normal;color:rgba(255,255,255,.35)}
-.mcard__in{display:flex;flex-direction:column;gap:6px;padding:12px 10px 10px;transition:opacity .35s,filter .35s,transform .35s}
-.mcard.is-swap .mcard__in,.mcard.is-swap .mcard__img{opacity:0;filter:blur(6px);transform:translateY(4px)}
+.mcard__in{display:flex;flex-direction:column;gap:12px;padding:12px 10px 10px;transition:opacity .35s,filter .35s,transform .35s}
+.mcard.is-swap .mcard__in,.mcard.is-swap .mcard__img{opacity:0;filter:blur(4px)}
+.mcard::after{content:"";position:absolute;left:-150%;top:-150%;width:400%;height:400%;z-index:3;pointer-events:none;mix-blend-mode:screen;opacity:0;
+ background:linear-gradient(135deg,transparent 44%,rgba(122,230,191,.7) 46.5%,rgba(26,158,115,.7) 48.5%,rgba(20,179,168,.7) 50%,rgba(51,148,219,.7) 51.5%,rgba(92,117,235,.6) 53.5%,transparent 56%)}
+.mcard.is-wipe::after{animation:mwipe .9s cubic-bezier(.65,0,.35,1)}
+@keyframes mwipe{0%{opacity:1;transform:translate(-25%,-25%)}100%{opacity:1;transform:translate(25%,25%)}}
 .mcard__img{transition:opacity .35s,filter .35s,transform .35s}
 .mcard h3{margin:0;font:500 16px/1.2 "Suisse Intl","Helvetica Neue",Arial,sans-serif;color:#fff}
 .mcard p{margin:0;font:400 13px/1.4 "Suisse Intl","Helvetica Neue",Arial,sans-serif;color:rgba(255,255,255,.8)}
-.mcard__partners{margin-top:6px;padding-top:10px;border-top:.5px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:10px}
+.mcard__partners{padding-top:10px;border-top:.5px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:24px}
 .mcard__partners[hidden]{display:none}
 .mcard__partners span{font:400 12px/1 "Suisse Intl","Helvetica Neue",Arial,sans-serif;color:rgba(255,255,255,.5)}
 .mcard__logos{display:flex;gap:14px;align-items:center;height:16px}.mcard__logos img{height:100%;width:auto;filter:brightness(0) invert(1);opacity:.9}
@@ -162,11 +166,11 @@ let hoverPick=-1,sel=0,yaw=M[0].yaw,pitch=.38,vy=0,drag=null,spin=0,switchT=0,mo
 const tabs=document.getElementById("tabs");
 M.forEach((m,i)=>{const b=document.createElement("button");b.setAttribute("role","tab");b.textContent=m.tab;b.onclick=()=>select(i);tabs.appendChild(b)});
 function select(i){if(i===sel&&switchT)return;sel=i;switchT=performance.now()/1e3;[...tabs.children].forEach((b,j)=>b.setAttribute("aria-selected",j===i));
- const mc=document.getElementById("mcard");mc.classList.add("is-swap");setTimeout(()=>{const m=M[i];
+ const mc=document.getElementById("mcard");mc.classList.remove("is-wipe");void mc.offsetWidth;mc.classList.add("is-wipe","is-swap");setTimeout(()=>mc.classList.remove("is-wipe"),950);setTimeout(()=>{const m=M[i];
   document.getElementById("mImg").innerHTML=m.img?`<img src="${m.img}" alt="${m.tab}">`:`<i>Render</i>`;
   document.getElementById("mT").textContent=m.hidden?"Undisclosed":m.tab;document.getElementById("mD").textContent=m.label;
   const lp=document.getElementById("mP");lp.hidden=!(m.logo||m.hidden);document.getElementById("mL").innerHTML=m.logo?`<img src="${m.logo}" alt="">`:m.hidden?'<i class="hidden-logo" aria-label="Logos not disclosed"></i><i class="hidden-logo" aria-hidden="true"></i>':"";
-  mc.classList.remove("is-swap")},300);
+  mc.classList.remove("is-swap")},420);
  pill.style.opacity=0;setTimeout(()=>{const m=M[i];pillT.textContent=m.label;pillL.innerHTML=m.logo?`<img src="${m.logo}" alt="">`:"";pillPos=null},250)}
 select(0);
 const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*dpr,(e.clientY-r.top)*dpr]};
