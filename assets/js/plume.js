@@ -21,9 +21,9 @@
   };
   const JET = { cloud: 0, jet: 1 };
   const PRESETS = {
-    solutions: { cx: -.12, cy: .95, ang: 18, len: 1.7 },
-    agility: { cx: 1.1, cy: 1.05, ang: 155, len: 1.6 },
-    cta: { cx: .5, cy: -.1, ang: -90, len: .9 },
+    solutions: { cx: -.12, cy: .95, ang: 18, len: 1.7, cloud: .55 },
+    agility: { cx: 1.1, cy: 1.05, ang: 155, len: 1.6, cloud: .55 },
+    cta: { cx: .5, cy: -.1, ang: -90, len: .9, cloud: .55 },
     // jet styles (refs from Tamirlan, 15.12)
     horizon: { ...JET },
     meet: { ...JET, mirror: 1, jlen: .62, jpos: 1.1, w0: .1, nodePos: .74, k1: '#5fe0b4', k2: '#1a6e50', accAmt: .2 },
