@@ -622,3 +622,32 @@ html.has-sat-cursor,html.has-sat-cursor *{cursor:none!important}
 @media (max-width:1199px){.whyus__body{grid-template-columns:1fr}.whyus__body>.tabs{grid-row:1}.whyus__body>.whyus__panel{grid-column:1;grid-row:2;min-height:0}}
 @media (max-width:767px){.hw{aspect-ratio:4/5}.hardware .carousel__track{padding-right:40px}}
 @media (max-width:767px){.person{grid-template-columns:1fr}}
+/* 03 Solutions: three cards by spacecraft class; hover = the engine fires (plume with shock diamonds) and the card lifts */
+.sol-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s8)}
+.sol{position:relative;display:flex;flex-direction:column;border:var(--hairline) solid var(--white-32);border-radius:var(--r-card);background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);overflow:hidden;transition:transform .7s cubic-bezier(.2,.7,.2,1),border-color .7s ease,background-color .7s ease}
+.sol:hover{transform:translateY(-8px) scale(1.015);border-color:rgba(255,255,255,.5);background:rgba(0,0,0,.2)}
+.sol__visual{position:relative;height:260px;overflow:hidden}
+.sol__sphere{position:absolute;left:50%;top:50%;width:170px;height:170px;margin:-85px 0 0 -85px;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.sol:hover .sol__sphere{transform:translate(14px,-10px)}
+/* plume leaves the sphere towards the lower left: soft core + four shock diamonds */
+.plume{position:absolute;left:50%;top:50%;width:260px;height:56px;margin-top:-28px;transform-origin:0 50%;transform:rotate(152deg) scaleX(.15);opacity:0;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),opacity .6s ease;pointer-events:none}
+.plume::before{content:"";position:absolute;left:62px;right:0;top:8px;bottom:8px;border-radius:50%;background:linear-gradient(to right,rgba(230,255,245,.95),rgba(140,230,200,.7) 25%,rgba(99,181,204,.3) 60%,rgba(0,0,0,0));filter:blur(7px);-webkit-mask-image:radial-gradient(100% 50% at 0% 50%,#000 40%,transparent 100%);mask-image:radial-gradient(100% 50% at 0% 50%,#000 40%,transparent 100%)}
+.plume i{position:absolute;top:50%;width:22px;height:12px;margin-top:-6px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(170,240,215,.4) 60%,transparent);filter:blur(1.5px);animation:shock 1.6s ease-in-out infinite}
+.plume i:nth-child(1){left:96px}
+.plume i:nth-child(2){left:132px;transform:scale(.8);opacity:.75;animation-delay:.15s}
+.plume i:nth-child(3){left:164px;transform:scale(.62);opacity:.55;animation-delay:.3s}
+.plume i:nth-child(4){left:192px;transform:scale(.46);opacity:.35;animation-delay:.45s}
+@keyframes shock{0%,100%{filter:blur(1.5px) brightness(1)}50%{filter:blur(2.5px) brightness(1.35)}}
+.sol:hover .plume{transform:rotate(152deg) scaleX(1);opacity:1}
+.sol__body{display:flex;flex-direction:column;gap:var(--s16);padding:0 var(--s32) var(--s32);flex:1}
+.sol__top{display:flex;flex-direction:column;gap:var(--s8);padding-bottom:var(--s16);border-bottom:var(--hairline) solid var(--white-32)}
+.sol__cat{font-size:14px;line-height:1.4;color:var(--white-80)}
+.sol__range{font-weight:400;font-size:32px;line-height:1;letter-spacing:-.02em}
+.sol__unit{font-size:14px;color:var(--white-50)}
+.sol__list{list-style:none;display:flex;flex-direction:column;gap:var(--s8);flex:1}
+.sol__list li{padding-left:var(--s16);position:relative}
+.sol__list li::before{content:"";position:absolute;left:0;top:.6em;width:4px;height:4px;border-radius:50%;background:var(--green-ocean)}
+.sol__cta{align-self:flex-start;margin-top:var(--s8)}
+@media (max-width:1199px){.sol-grid{grid-template-columns:1fr}.sol{flex-direction:row}.sol__visual{flex:0 0 240px;height:auto;min-height:240px}}
+@media (max-width:767px){.sol{flex-direction:column}.sol__visual{flex:none;height:200px}.sol__body{padding:0 var(--s16) var(--s24)}.plume{opacity:.8;transform:rotate(152deg) scaleX(.7)}}
+@media (prefers-reduced-motion:reduce){.plume i{animation:none}}
