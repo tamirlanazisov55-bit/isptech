@@ -25,11 +25,11 @@ canvas.drag{cursor:grabbing}canvas.hov{cursor:pointer}
 .mcard__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mcard__img i{position:absolute;left:12px;bottom:10px;font:400 11px/1 "Suisse Intl","Helvetica Neue",Arial,sans-serif;font-style:normal;color:rgba(255,255,255,.35)}
 .mcard__in{display:flex;flex-direction:column;gap:12px;padding:12px 10px 10px;transition:opacity .35s,filter .35s,transform .35s}
-.mcard.is-swap .mcard__in,.mcard.is-swap .mcard__img{opacity:0;filter:blur(4px)}
-.mcard::after{content:"";position:absolute;left:-150%;top:-150%;width:400%;height:400%;z-index:3;pointer-events:none;mix-blend-mode:screen;opacity:0;
- background:linear-gradient(135deg,transparent 44%,rgba(122,230,191,.7) 46.5%,rgba(26,158,115,.7) 48.5%,rgba(20,179,168,.7) 50%,rgba(51,148,219,.7) 51.5%,rgba(92,117,235,.6) 53.5%,transparent 56%)}
-.mcard.is-wipe::after{animation:mwipe .9s cubic-bezier(.65,0,.35,1)}
-@keyframes mwipe{0%{opacity:1;transform:translate(-25%,-25%)}100%{opacity:1;transform:translate(25%,25%)}}
+.mcard.is-swap .mcard__in,.mcard.is-swap .mcard__img{opacity:.5;filter:blur(10px)}
+.mcard.is-hide .mcard__in,.mcard.is-hide .mcard__img{opacity:0;filter:blur(12px);transition:none}
+.mcard__fx{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;mix-blend-mode:screen;border-radius:inherit}
+.mcard.is-swap .mcard__in,.mcard.is-swap .mcard__img{transition:opacity .5s ease,filter .5s ease}
+.mcard.is-in .mcard__in,.mcard.is-in .mcard__img{transition:opacity .8s ease,filter .8s ease}
 .mcard__img{transition:opacity .35s,filter .35s,transform .35s}
 .mcard h3{margin:0;font:500 16px/1.2 "Suisse Intl","Helvetica Neue",Arial,sans-serif;color:#fff}
 .mcard p{margin:0;font:400 13px/1.4 "Suisse Intl","Helvetica Neue",Arial,sans-serif;color:rgba(255,255,255,.8)}
@@ -98,6 +98,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
     <div class="media" id="media">
       <canvas id="c"></canvas>
       <aside class="mcard glass" id="mcard" aria-live="polite">
+        <canvas class="mcard__fx" id="mFx" aria-hidden="true"></canvas>
         <div class="mcard__img" id="mImg"></div>
         <div class="mcard__in" id="mIn">
           <h3 id="mT"></h3>
@@ -165,12 +166,43 @@ let from=lay,to=lay,modeT=1;
 let hoverPick=-1,sel=0,yaw=M[0].yaw,pitch=.38,vy=0,drag=null,spin=0,switchT=0,mouse=null,canvasHov=-1,satScreen=[],hoverA=0,pres=M.map((_,i)=>i?0:1),pillPos=null;
 const tabs=document.getElementById("tabs");
 M.forEach((m,i)=>{const b=document.createElement("button");b.setAttribute("role","tab");b.textContent=m.tab;b.onclick=()=>select(i);tabs.appendChild(b)});
+// Mission card transition: a cloud of smoke in the brand glow colours rolls in, then blows away; new content fades in after it
+const smoke=(()=>{const c=document.getElementById("mFx"),gl=c&&c.getContext("webgl",{premultipliedAlpha:true,alpha:true}),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(!gl||still)return{on:false,play(){}};
+ const FS=`precision mediump float;uniform vec2 R;uniform float T,S;
+ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+ float fbm(vec2 p){float s=0.,a=.5;for(int k=0;k<5;k++){s+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}
+ vec3 pal(float s){vec3 c0=vec3(.48,.90,.75),c1=vec3(.10,.62,.45),c2=vec3(.08,.70,.66),c3=vec3(.20,.58,.86),c4=vec3(.36,.46,.92);float x=clamp(s,0.,1.)*4.;
+  if(x<1.)return mix(c0,c1,x);if(x<2.)return mix(c1,c2,x-1.);if(x<3.)return mix(c2,c3,x-2.);return mix(c3,c4,x-3.);}
+ vec3 pal(vec2 uv,float t){float k=uv.x*.7+(1.-uv.y)*.5+t;return clamp(vec3(.30,.66,.68)+vec3(.22,.24,.22)*cos(6.2832*(k+vec3(.0,.18,.42))),0.,1.);}
+ void main(){vec2 uv=gl_FragCoord.xy/R;float asp=R.x/R.y;vec2 p=vec2(uv.x*asp,uv.y)*2.2+S;
+  float env=sin(3.14159*clamp(T,0.,1.));env=env*env*(3.-2.*env);
+  vec2 w=vec2(fbm(p*.9+vec2(T*.8,-T*.5)),fbm(p*.9+vec2(4.2,1.3)-T*.6));
+  float d=fbm(p*1.3+2.2*w+vec2(0.,-T*1.2));
+  vec2 q=min(uv,1.-uv)*vec2(asp,1.);float e=-log(exp(-q.x*14.)+exp(-q.y*14.))/14.+.05;
+  float reach=.04+.2*env+.12*(d-.5);
+  float rim=smoothstep(reach,0.,e);rim=pow(rim,1.4);
+  float haze=env*.12*smoothstep(.35,.85,d);
+  vec2 g=floor(gl_FragCoord.xy/2.);float sp=step(.997,h(g+floor(T*12.)))*env*.7;
+  float a=clamp(rim*(.45+.55*d)*env+haze+sp,0.,.9);
+  vec3 col=mix(pal(uv,T*.35+d*.3),vec3(.95,1.,.98),sp+rim*rim*.25);
+  gl_FragColor=vec4(col*a,a);}`;
+ const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o},pr=gl.createProgram();
+ gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+ const uR=gl.getUniformLocation(pr,"R"),uT=gl.getUniformLocation(pr,"T"),uS=gl.getUniformLocation(pr,"S");let t0=0,raf=0;const D=1600;
+ const frame=now=>{const t=Math.min(1,(now-t0)/D);const W=Math.round(c.clientWidth),H=Math.round(c.clientHeight);if(c.width!==W||c.height!==H){c.width=W;c.height=H;gl.viewport(0,0,W,H)}
+  gl.uniform2f(uR,W,H);gl.uniform1f(uT,t);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3);raf=t<1?requestAnimationFrame(frame):0;if(t>=1){gl.clear(gl.COLOR_BUFFER_BIT)}};
+ return{on:true,play(){gl.uniform1f(uS,Math.random()*50);t0=performance.now();if(!raf)raf=requestAnimationFrame(frame)},seek(t){t0=performance.now()-t*D;cancelAnimationFrame(raf);raf=0;const W=c.width||1;frame(performance.now());cancelAnimationFrame(raf);raf=0}};
+})();
 function select(i){if(i===sel&&switchT)return;sel=i;switchT=performance.now()/1e3;[...tabs.children].forEach((b,j)=>b.setAttribute("aria-selected",j===i));
- const mc=document.getElementById("mcard");mc.classList.remove("is-wipe");void mc.offsetWidth;mc.classList.add("is-wipe","is-swap");setTimeout(()=>mc.classList.remove("is-wipe"),950);setTimeout(()=>{const m=M[i];
+ const mc=document.getElementById("mcard");smoke.play();mc.classList.remove("is-in","is-hide");mc.classList.add("is-swap");setTimeout(()=>{const m=M[i];mc.classList.add("is-hide");
   document.getElementById("mImg").innerHTML=m.img?`<img src="${m.img}" alt="${m.tab}">`:`<i>Render</i>`;
   document.getElementById("mT").textContent=m.hidden?"Undisclosed":m.tab;document.getElementById("mD").textContent=m.label;
   const lp=document.getElementById("mP");lp.hidden=!(m.logo||m.hidden);document.getElementById("mL").innerHTML=m.logo?`<img src="${m.logo}" alt="">`:m.hidden?'<i class="hidden-logo" aria-label="Logos not disclosed"></i><i class="hidden-logo" aria-hidden="true"></i>':"";
-  mc.classList.remove("is-swap")},420);
+  },smoke.on?600:250);
+ setTimeout(()=>{mc.classList.add("is-in");mc.classList.remove("is-swap","is-hide")},smoke.on?900:300);
  pill.style.opacity=0;setTimeout(()=>{const m=M[i];pillT.textContent=m.label;pillL.innerHTML=m.logo?`<img src="${m.logo}" alt="">`:"";pillPos=null},250)}
 select(0);
 const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*dpr,(e.clientY-r.top)*dpr]};
