@@ -20,7 +20,7 @@ canvas.drag{cursor:grabbing}canvas.hov{cursor:pointer}
 .glass{position:relative;isolation:isolate;background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 45%,rgba(255,255,255,.06));backdrop-filter:blur(10px) saturate(170%) brightness(1.05);-webkit-backdrop-filter:blur(10px) saturate(170%) brightness(1.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06),inset 1px 0 0 rgba(255,255,255,.08),inset -1px 0 0 rgba(255,255,255,.08),inset 0 0 18px rgba(255,255,255,.04),0 10px 30px rgba(0,0,0,.35)}
 .glass:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.05) 35%,rgba(255,255,255,0) 60%,rgba(255,255,255,.25));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:-1}
 .pill[hidden]{display:none!important}
-.mcard{position:absolute;left:0;top:0;width:248px;overflow:hidden;border-radius:10px;padding:4px;display:flex;flex-direction:column;z-index:2;pointer-events:auto}
+.mcard{position:absolute;left:0;top:0;width:248px;overflow:hidden;transition:height .8s cubic-bezier(.65,0,.35,1);border-radius:10px;padding:4px;display:flex;flex-direction:column;z-index:2;pointer-events:auto}
 .mcard__img{position:relative;height:180px;border-radius:6px;overflow:hidden;background:#000}
 .mcard__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mcard__img i{position:absolute;left:12px;bottom:10px;font:400 11px/1 "Suisse Intl","Helvetica Neue",Arial,sans-serif;font-style:normal;color:rgba(255,255,255,.35)}
@@ -200,10 +200,12 @@ const smoke=(()=>{const c=document.getElementById("mFx"),gl=c&&c.getContext("web
  return{on:true,play(){gl.uniform1f(uS,Math.random()*50);t0=performance.now();if(!raf)raf=requestAnimationFrame(frame)},seek(t){t0=performance.now()-t*D;cancelAnimationFrame(raf);raf=0;const W=c.width||1;frame(performance.now());cancelAnimationFrame(raf);raf=0}};
 })();
 function select(i){if(i===sel&&switchT)return;sel=i;switchT=performance.now()/1e3;[...tabs.children].forEach((b,j)=>b.setAttribute("aria-selected",j===i));
- const mc=document.getElementById("mcard"),fx=smoke.on&&!!select.ready;select.ready=1;if(fx)smoke.play();mc.classList.remove("is-in","is-hide");mc.classList.add("is-swap");setTimeout(()=>{const m=M[i];mc.classList.add("is-hide");
+ const mc=document.getElementById("mcard"),fx=smoke.on&&!!select.ready;select.ready=1;if(fx)smoke.play();mc.classList.remove("is-in","is-hide");mc.classList.add("is-swap");const h0=mc.offsetHeight;mc.style.height=h0+"px";setTimeout(()=>{const m=M[i];mc.classList.add("is-hide");
   document.getElementById("mImg").innerHTML=m.img?`<img src="${m.img}" alt="${m.tab}">`:`<i>Render</i>`;
   document.getElementById("mT").textContent=m.hidden?"Undisclosed":m.tab;document.getElementById("mD").textContent=m.label;
   const lp=document.getElementById("mP");lp.hidden=!(m.logo||m.hidden);document.getElementById("mL").innerHTML=m.logo?`<img src="${m.logo}" alt="">`:m.hidden?'<i class="hidden-logo" aria-label="Logos not disclosed"></i><i class="hidden-logo" aria-hidden="true"></i>':"";
+    mc.style.height="auto";const h1=mc.offsetHeight;mc.style.height=h0+"px";void mc.offsetHeight;mc.style.height=h1+"px";
+  clearTimeout(mc._ht);mc._ht=setTimeout(()=>{mc.style.height=""},fx?900:0);
   },fx?820:0);
  setTimeout(()=>{mc.classList.add("is-in");mc.classList.remove("is-swap","is-hide")},fx?1000:20);
  pill.style.opacity=0;setTimeout(()=>{const m=M[i];pillT.textContent=m.label;pillL.innerHTML=m.logo?`<img src="${m.logo}" alt="">`:"";pillPos=null},250)}
