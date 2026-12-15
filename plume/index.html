@@ -177,7 +177,7 @@ function build(){
   <div class="acts"><button class="btn g" id="openSite">Open site</button><button class="btn g" id="unapply">Reset block</button><button class="btn g" id="unapplyAll">Reset all</button></div>
   <p class="hint">This browser only, for trying out. To make it permanent, copy the JSON and send it in the chat.</p>
   <h3>My presets</h3><div class="save"><input id="pname" placeholder="Name" maxlength="40"><button class="btn w" id="psave">Save</button></div><div class="presets" id="plist"></div>
-  <div class="acts"><button class="btn g" id="copy">Copy JSON</button><button class="btn g" id="copyAttr">Copy HTML</button><button class="btn g" id="paste">Paste JSON</button><button class="btn w" id="png">PNG 2×</button></div>`;
+  <div class="acts"><button class="btn g" id="copy">Copy JSON</button><button class="btn g" id="copyAttr">Copy HTML</button><button class="btn g" id="paste">Paste JSON</button><button class="btn w" id="png">PNG 2×</button></div><div class="acts"><button class="btn w" id="copyLive">Copy applied backgrounds</button></div>`;
   const pn=document.getElementById('panel');pn.innerHTML=h;
   pn.querySelectorAll('[data-k]').forEach(el=>{inputs[el.dataset.k]=el;el.addEventListener('input',()=>{state.p[el.dataset.k]=el.type==='color'?el.value:+el.value;state.pick=null;out(el.dataset.k);apply()})});
   const $=id=>document.getElementById(id);
@@ -188,6 +188,7 @@ function build(){
   $('mirror').onclick=()=>{state.p.mirror=state.p.mirror?0:1;state.pick=null;sync()};
   $('apply').onclick=()=>{const b=$('block').value,l=JSON.parse(localStorage.getItem(LSL)||'{}');const d=diff(state.p);if($('over').checked){delete d.cloud}l[b]=d;localStorage.setItem(LSL,JSON.stringify(l));toast('Applied: '+SITE[b])};
   $('unapply').onclick=()=>{const b=$('block').value,l=JSON.parse(localStorage.getItem(LSL)||'{}');delete l[b];localStorage.setItem(LSL,JSON.stringify(l));toast('Reset: '+SITE[b])};
+  $('copyLive').onclick=async()=>{const v=localStorage.getItem(LSL)||'{}';await navigator.clipboard.writeText(v);toast(v==='{}'?'Nothing applied in this browser':'Copied')};
   $('unapplyAll').onclick=()=>{localStorage.removeItem(LSL);toast('All blocks reset')};
   $('openSite').onclick=()=>{const b=$('block').value;open(b==='solutions'?'../#products':'../','_blank')};
   $('copy').onclick=async()=>{await navigator.clipboard.writeText(JSON.stringify(diff(state.p)));toast('Copied')};
