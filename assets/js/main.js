@@ -33,7 +33,7 @@ document.querySelectorAll('[data-stage]').forEach(st => {
     });
     if (name === 'products' && window.ISPOrbs) {
       window.ISPOrbs.go(delta, i);
-      const bgc = document.querySelector('.products__gl'); bgc && window.ISPSpheres && window.ISPSpheres.morph(bgc, [1, 0, 8][i]);
+      
       place();
     } else place();
     if (name === 'products') {
@@ -322,8 +322,11 @@ document.querySelectorAll('.hero__logo-link img, .footer__brand img').forEach(as
   document.querySelectorAll('iframe').forEach(f => { f.addEventListener('load', () => hook(f)); hook(f); });
 })();
 
-// Solutions: hovering a card morphs the section background to that product's sphere
+// Solutions: hovering a card makes the background plume flare up
 (() => {
   const bg = document.querySelector('.products__gl');
-  document.querySelectorAll('.sol').forEach((c, i) => c.addEventListener('mouseenter', () => { if (bg && window.ISPSpheres) window.ISPSpheres.morph(bg, [1, 0, 8][i]); }));
+  document.querySelectorAll('.sol').forEach(c => {
+    c.addEventListener('mouseenter', () => bg && window.ISPPlume && window.ISPPlume.boost(bg, 1));
+    c.addEventListener('mouseleave', () => bg && window.ISPPlume && window.ISPPlume.boost(bg, 0));
+  });
 })();
