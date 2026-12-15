@@ -242,7 +242,7 @@ document.querySelectorAll('.tabs').forEach(l => { const a = l.querySelector('.ta
     return base + i * step;
   };
   const mark = (el, cls, d) => { el.classList.add(cls); el.style.setProperty('--rd', `${d}ms`); };
-  const cleanup = sec => setTimeout(() => sec.querySelectorAll('.rv,.rv-w,.rv-c').forEach(e => { e.classList.remove('rv', 'rv-c'); if (!e.classList.contains('rv-w')) e.style.removeProperty('--rd'); }), 2600);
+  const cleanup = sec => setTimeout(() => sec.querySelectorAll('.rv,.rv-w,.rv-c').forEach(e => { e.classList.remove('rv', 'rv-c'); if (!e.classList.contains('rv-w')) e.style.removeProperty('--rd'); }), 3200);
 
   // Hero intro
   const hero = document.querySelector('.hero');
@@ -264,11 +264,11 @@ document.querySelectorAll('.tabs').forEach(l => { const a = l.querySelector('.ta
   secs.forEach(sec => {
     if (seen.has(sec)) return; seen.add(sec);
     let t = 0;
-    sec.querySelectorAll('h2').forEach(h => { t = Math.max(t, words(h, 0, 35)); });
-    sec.querySelectorAll(TEXT).forEach((e, i) => { if (!e.closest('.rv,.rv-c') && !e.closest('[hidden]')) mark(e, 'rv', 120 + i * 60); });
-    sec.querySelectorAll(CARDS).forEach((e, i) => { if (!e.closest('.rv,.rv-c') && !e.querySelector('.rv-c')) mark(e, 'rv-c', 200 + Math.min(i, 10) * 70); });
+    sec.querySelectorAll('h2').forEach(h => { t = Math.max(t, words(h, 0, 55)); });
+    sec.querySelectorAll(TEXT).forEach((e, i) => { if (!e.closest('.rv,.rv-c') && !e.closest('[hidden]')) mark(e, 'rv', 160 + i * 90); });
+    sec.querySelectorAll(CARDS).forEach((e, i) => { if (!e.closest('.rv,.rv-c') && !e.querySelector('.rv-c')) mark(e, 'rv-c', 260 + Math.min(i, 8) * 120); });
   });
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); cleanup(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); cleanup(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -18% 0px' });
   seen.forEach(s => io.observe(s));
 
   // Count-up for stat numbers
