@@ -16,7 +16,7 @@
     scale: 1, warp: .8, detail: 5, contrast: .45, stretch: 8,
     lineFreq: 10, lineSharp: 6, accAmt: .5,
     nodes: 1, nodeN: 2, nodePos: .72, nodeGap: .14,
-    expo: 1, gamma: 1.1, glow: .35, amb: 0, flow: 1,
+    expo: 1, gamma: 1.1, glow: .35, sat: 1.25, amb: 0, flow: 1,
     k0: '#c8fff0', k1: '#19f0c0', k2: '#0d6a4c', k3: '#000000', acc: '#8ff7da'
   };
   const JET = { cloud: 0, jet: 1 };
@@ -146,7 +146,10 @@ void main(){
   float v=pow(1.-exp(-(dd+amb*.45)*u_expo*(1.+.4*uBoost)),u_gamma);
   // emissive gas: colours add up like light instead of a flat ramp
   vec3 em=u_k2*v*1.1+u_k1*v*v*1.3+u_k0*pow(v,4.)*(.6+u_glow)+u_acc*wsp*wm*u_accAmt*.35;
-  vec3 col=u_k3+1.-exp(-em*1.3);
+  // hue-preserving tonemap: compress luminance only, so colours stay saturated instead of washing to white
+  float lu=dot(em,vec3(.2126,.7152,.0722));
+  vec3 col=em*(1.-exp(-lu*1.6))/max(lu,1e-4);
+  col=max(mix(vec3(dot(col,vec3(.2126,.7152,.0722))),col,u_sat),0.)+u_k3;
   c=u_cloud>0.?c+col-u_k3:col;
  }
  c+=(h(gl_FragCoord.xy+fract(uT))-.5)/255.*3.*u_grain;
