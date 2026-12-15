@@ -20,8 +20,8 @@ canvas.drag{cursor:grabbing}canvas.hov{cursor:pointer}
 .glass{position:relative;isolation:isolate;background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 45%,rgba(255,255,255,.06));backdrop-filter:blur(10px) saturate(170%) brightness(1.05);-webkit-backdrop-filter:blur(10px) saturate(170%) brightness(1.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06),inset 1px 0 0 rgba(255,255,255,.08),inset -1px 0 0 rgba(255,255,255,.08),inset 0 0 18px rgba(255,255,255,.04),0 10px 30px rgba(0,0,0,.35)}
 .glass:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.05) 35%,rgba(255,255,255,0) 60%,rgba(255,255,255,.25));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:-1}
 .pill{position:absolute;left:0;top:0;display:flex;padding:12px;border-radius:6px;pointer-events:none;transition:opacity .3s;will-change:transform}
-.pill{flex-direction:column;gap:6px}.pill span{font:500 11px/1.3 "Suisse Intl","Helvetica Neue",Arial,sans-serif;color:#fff;max-width:200px}.pill b{align-self:flex-start;font:500 9px/1 "Suisse Intl","Helvetica Neue",Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#ffc46b;border:1px solid rgba(255,196,107,.45);border-radius:3px;padding:3px 5px}.pill i{font:400 11px/1.2 "Suisse Intl","Helvetica Neue",Arial,sans-serif;font-style:normal;color:rgba(255,255,255,.6);white-space:nowrap}
-.pill{flex-direction:row!important;align-items:center;gap:6px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}.pill__txt{display:flex;flex-direction:column;gap:5px;padding:8px 10px;border-radius:6px}
+.pill{flex-direction:column;gap:6px}.pill span{font:500 13px/1.3 "Suisse Intl","Helvetica Neue",Arial,sans-serif;color:#fff;max-width:240px}.pill b{align-self:flex-start;font:500 9px/1 "Suisse Intl","Helvetica Neue",Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#ffc46b;border:1px solid rgba(255,196,107,.45);border-radius:3px;padding:3px 5px}.pill i{font:400 11px/1.2 "Suisse Intl","Helvetica Neue",Arial,sans-serif;font-style:normal;color:rgba(255,255,255,.6);white-space:nowrap}
+.pill{flex-direction:row!important;align-items:center;gap:6px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}.pill__txt{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:6px}
 .pill__port{flex:none;width:44px;height:44px;position:relative}
 .pill__port svg{width:100%;height:100%;fill:none;stroke:#fff;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;opacity:.9;animation:sv-float 6s ease-in-out infinite}
 .pill__port .fl{animation:sv-fire 1.4s ease-in-out infinite}
@@ -29,7 +29,7 @@ canvas.drag{cursor:grabbing}canvas.hov{cursor:pointer}
 @keyframes sv-float{0%,100%{transform:translateY(-1px) rotate(-2deg)}50%{transform:translateY(1px) rotate(2deg)}}
 @keyframes sv-fire{0%,100%{opacity:.3}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.pill__port svg,.pill__port .fl{animation:none}}
-.pill__logo{height:12px;display:flex;align-items:center}.pill__logo:empty{display:none}.pill__logo img{height:100%;width:auto;filter:brightness(0) invert(1);opacity:.9}.pill__logo .hidden-logo{width:60px;height:9px;border-radius:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 14px,transparent 14px 18px);filter:blur(3.5px);opacity:.8}
+.pill__logo{height:18px;display:flex;align-items:center}.pill__logo:empty{display:none}.pill__logo img{height:100%;width:auto;filter:brightness(0) invert(1);opacity:.9}.pill__logo .hidden-logo{width:86px;height:12px;border-radius:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 14px,transparent 14px 18px);filter:blur(3.5px);opacity:.8}
 .tabs{display:flex;gap:4px;align-items:flex-end;width:100%;padding:4px;border-radius:10px}
 .tabs button{flex:1 0 0;min-width:1px;padding:16px;border:0;border-radius:6px;background:rgba(255,255,255,0);font:500 14px/1 "Suisse Intl","Helvetica Neue",Arial,sans-serif;text-align:center;white-space:nowrap;color:rgba(255,255,255,.64);cursor:pointer;transition:background .35s,color .35s,box-shadow .35s}
 .tabs button:hover{color:#fff;background:rgba(255,255,255,.05)}
@@ -77,7 +77,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
   <div class="body">
     <div class="media" id="media">
       <canvas id="c"></canvas>
-      <div class="pill" id="pill"><div class="pill__port" id="pillI"></div><div class="pill__txt glass"><div class="pill__logo" id="pillL"></div><span id="pillT"></span></div></div>
+      <div class="pill" id="pill"><div class="pill__txt glass"><div class="pill__logo" id="pillL"></div><span id="pillT"></span></div></div>
     </div>
     <div class="tabs glass" role="tablist" id="tabs"></div>
   </div>
@@ -104,14 +104,12 @@ const M=[
  {tab:"Phoenix 2.2",label:"Reentry capsule",sv:"capsule",logo:"../assets/logos/atmos.svg",orb:{r:1.56,tilt:.28,rot:-PI/4+.5},yaw:.3,fx:"reentry",st:"Contracted"},
  {tab:"Prospector I",label:"Precursor to moon orbiters",sv:"probe",orb:{r:1.42,tilt:.3,rot:PI/4},yaw:1.6,fx:"moon",st:"Contracted"},
  {tab:"START2MOVE",label:"ISPTech satellite mission with two propulsion systems and active ACDS control loop",sv:"smallsat",orb:{r:1.38,tilt:.42,rot:-.25},yaw:.6,fx:"maneuver",st:"Contracted"},
- {tab:"Undisclosed",label:"Undisclosed customer satellite",hidden:1,sv:"probe",orb:{r:1.66,tilt:.22,rot:.12},band:[1.35,1.75],yaw:3,fx:"classified",st:"Contracted"},
- {tab:"Undisclosed",label:"Undisclosed customer satellite",hidden:1,sv:"probe",orb:{r:1.3,tilt:.5,rot:PI/2-.15},band:[1.12,1.4],yaw:-1.8,fx:"classified",st:"Contracted"},
- {tab:"Undisclosed",label:"Undisclosed customer satellite",hidden:1,sv:"probe",orb:{r:1.5,tilt:.35,rot:-PI/3},band:[1.45,1.62],yaw:1,fx:"classified",st:"Contracted"}
+ {tab:"Undisclosed",label:"Undisclosed customer satellites",hidden:1,sv:"probe",orb:{r:1.66,tilt:.22,rot:.12},multi:[{r:1.66,tilt:.22,rot:.12},{r:1.3,tilt:.5,rot:PI/2-.15},{r:1.5,tilt:.35,rot:-PI/3}],yaw:3,fx:"secret",st:"Contracted"}
 ];
 // ---------- canvas ----------
 const media=document.getElementById("media"),cv=document.getElementById("c"),ctx=cv.getContext("2d");
 const off=document.createElement("canvas"),octx=off.getContext("2d"),fld=document.createElement("canvas"),fctx=fld.getContext("2d");
-const SV={"capsule": "<path d=\"M38 30h20l12 34H26z\"/><path d=\"M26 64q22 10 44 0\"/><path d=\"M42 30v-6h12v6\"/><path d=\"M34 46h28M31 55h34\" opacity=\".45\"/><path d=\"M48 24v-6\" opacity=\".6\"/><path class=\"fl\" d=\"M34 70q14 14 28 0\"/>", "probe": "<rect x=\"38\" y=\"38\" width=\"20\" height=\"20\" rx=\"1\"/><path d=\"M38 48H14M58 48h24\"/><rect x=\"6\" y=\"41\" width=\"8\" height=\"14\"/><rect x=\"82\" y=\"41\" width=\"8\" height=\"14\"/><path d=\"M8 48h4M84 48h4\" opacity=\".45\"/><path d=\"M42 38q6-12 12 0\"/><path d=\"M48 32v-6\"/><path d=\"M44 58l-2 6h12l-2-6\"/><path class=\"fl\" d=\"M45 66l3 10 3-10\"/>", "smallsat": "<rect x=\"36\" y=\"30\" width=\"24\" height=\"36\" rx=\"1\"/><path d=\"M36 42h24M36 54h24\" opacity=\".45\"/><path d=\"M36 36L16 28v36l20-8M60 36l20-8v36l-20-8\"/><path d=\"M16 40l20 2M16 52l20 2M80 40l-20 2M80 52l-20 2\" opacity=\".35\"/><path d=\"M41 66l-1 5h7l-1-5M50 66l-1 5h7l-1-5\"/><path class=\"fl\" d=\"M42 72l1.5 9 1.5-9M51 72l1.5 9 1.5-9\"/>"},pillI=document.getElementById("pillI"),pillL=document.getElementById("pillL"),pill=document.getElementById("pill"),pillT=document.getElementById("pillT"),pillP=document.getElementById("pillP"),pillS=document.getElementById("pillS");
+const pillL=document.getElementById("pillL"),pill=document.getElementById("pill"),pillT=document.getElementById("pillT"),pillP=document.getElementById("pillP"),pillS=document.getElementById("pillS");
 let W,H,dpr,R,cx,cy,dots,phase="";
 // Fibonacci sphere: even spacing, no hole at the poles
 let gridStep=0;
@@ -140,7 +138,7 @@ let hoverPick=-1,sel=0,yaw=M[0].yaw,pitch=.38,vy=0,drag=null,spin=0,switchT=0,mo
 const tabs=document.getElementById("tabs");
 M.forEach((m,i)=>{const b=document.createElement("button");b.setAttribute("role","tab");b.textContent=m.tab;b.onclick=()=>select(i);tabs.appendChild(b)});
 function select(i){if(i===sel&&switchT)return;sel=i;switchT=performance.now()/1e3;[...tabs.children].forEach((b,j)=>b.setAttribute("aria-selected",j===i));
- pill.style.opacity=0;setTimeout(()=>{const m=M[i];pillT.textContent=m.label;pillI.className="pill__port"+(m.hidden?" is-hidden":"");pillI.innerHTML=m.sv?`<svg viewBox="0 0 96 96" aria-hidden="true">${SV[m.sv]}</svg>`:"";pillL.innerHTML=m.logo?`<img src="${m.logo}" alt="">`:m.hidden?'<i class="hidden-logo" aria-label="Logo not disclosed"></i>':"";pillPos=null},250)}
+ pill.style.opacity=0;setTimeout(()=>{const m=M[i];pillT.textContent=m.label;pillL.innerHTML=m.logo?`<img src="${m.logo}" alt="">`:m.hidden?'<i class="hidden-logo" aria-label="Logo not disclosed"></i>':"";pillPos=null},250)}
 select(0);
 const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*dpr,(e.clientY-r.top)*dpr]};
 let down=0;cv.addEventListener("pointerdown",()=>{down=1});
@@ -221,9 +219,17 @@ function drawHUD(t){const A=hudA;ctx.save();
 // ---------- per-mission scenes ----------
 const TH=th=>CU>.5?-PI/2+((((th*.45)%1.5)+1.5)%1.5-.75):th;
 function sat(i,v,act,cls){const p=P(v),k=SATN++;if(i>=0)satScreen[i]=p;if(occl(v))return null;
+ if(cls&&act&&i>=0&&M[i].sv){icon(p[0],p[1],-PI/2,M[i],performance.now()/1e3);return p}
  if(cls){ctx.globalAlpha=(act?.9:.35)*GA;ctx.strokeStyle="#fff";ctx.lineWidth=1.2*dpr;ctx.beginPath();ctx.arc(p[0],p[1],3.5*dpr,0,TAU);ctx.stroke();return p}
  const q=SATP[k];let ang=SATA[k]||0;if(q){const dx=p[0]-q[0],dy=p[1]-q[1];if(dx*dx+dy*dy>.04)ang=Math.atan2(dy,dx)}SATP[k]=[p[0],p[1]];SATA[k]=ang;
- if(act)arrow(p[0],p[1],ang,dpr,1);else dot(p[0],p[1],2.2*dpr,.45,"#fff");return p}
+ if(act&&i>=0&&M[i].sv)icon(p[0],p[1],ang,M[i],performance.now()/1e3);else if(act)arrow(p[0],p[1],ang,dpr,1);else dot(p[0],p[1],2.2*dpr,.45,"#fff");return p}
+// line icons of spacecraft drawn on the orbit instead of the arrowhead; nozzle trails the motion
+const ICO={capsule:[new Path2D("M38 30h20l12 34H26z M26 64q22 10 44 0 M42 30v-6h12v6 M48 24v-6 M34 46h28 M31 55h34"),new Path2D("M34 70q14 14 28 0")],
+probe:[new Path2D("M38 38h20v20H38z M38 48H14 M58 48h24 M6 41h8v14H6z M82 41h8v14h-8z M42 38q6-12 12 0 M48 32v-6 M44 58l-2 6h12l-2-6"),new Path2D("M45 66l3 10 3-10")],
+smallsat:[new Path2D("M36 30h24v36H36z M36 42h24 M36 54h24 M36 36L16 28v36l20-8 M60 36l20-8v36l-20-8 M41 66l-1 5h7l-1-5 M50 66l-1 5h7l-1-5"),new Path2D("M42 72l1.5 9 1.5-9 M51 72l1.5 9 1.5-9")]};
+function icon(x,y,ang,m,now){const sc=dpr*46/96;ctx.save();ctx.globalAlpha=GA;ctx.translate(x,y);ctx.rotate(ang+PI/2);ctx.scale(sc,sc);ctx.translate(-48,-50);
+ if(m.hidden)ctx.filter=`blur(${1.4*dpr}px)`;ctx.strokeStyle="#fff";ctx.lineWidth=1.7;ctx.lineJoin=ctx.lineCap="round";ctx.stroke(ICO[m.sv][0]);
+ ctx.globalAlpha=GA*(.35+.65*(.5+.5*Math.sin(now*4.5)));ctx.stroke(ICO[m.sv][1]);ctx.restore()}
 // ISP Tech logo arrowhead (Figma 2150:8671) instead of a dot, pointing along the motion
 const ARW=new Path2D("M1.44836 8.15575C1.34789 7.80465 1.51967 7.4312 1.85031 7.28187L13.4482 2.04399C13.9552 1.81502 14.5147 2.22501 14.4574 2.78349L13.0191 16.7961C12.9774 17.2025 12.6151 17.4971 12.2148 17.45L4.29997 16.5203C4.01257 16.4865 3.77371 16.282 3.69323 16.0007L1.44836 8.15575Z");
 let SATN=0;const SATP=[],SATA=[];
@@ -258,6 +264,7 @@ const FX={
    o2={r:lerp(o.r,oN.r,q),tilt:lerp(o.tilt,oN.tilt,q),rot:lerp(o.rot,oN.rot,q)};
   if(act){orbitLine(o,ph<.2?.9:.3);orbitLine(oN,ph>=.7?.9:.3,{dash:ph>=.7?null:[3,5]});if(ph>=.2&&ph<.7)orbitLine(o2,.9)}
   const th=TH(t*.28);sat(i,orbitPt(act?o2:o,th),act);if(act&&ph>=.2&&ph<.7)burn(orbitPt(o2,th),orbitPt(o2,th+.03),t);if(act)phase=ph<.2?"Initial orbit":ph<.7?"Burn · 2 ISPTech propulsion systems":"New orbit reached"},
+ secret(m,i,act,t){m.multi.forEach((o,k)=>{orbitLine(o,.6);const th=t*.12+k*2.1,v=orbitPt(o,th),p=P(v),p2=P(orbitPt(o,th+.02));if(!k)satScreen[i]=p;if(!occl(v))icon(p[0],p[1],Math.atan2(p2[1]-p[1],p2[0]-p[0]),m,t)});if(act)phase="Orbit not disclosed · ISPTech propulsion"},
  classified(m,i,act,t){band(m,i,t);if(act)phase="Orbit not disclosed · ISPTech propulsion"}
 };
 // ---------- loop ----------
@@ -279,11 +286,11 @@ function frame(){const tn=performance.now()/1e3;if(window.__paused||tn-prev<1/61
  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);
  drawGlobe(now);
  // faint context orbits for all missions, then each mission's scene cross-faded by its presence
- M.forEach((m,i)=>{if(pres[i]<.02)return;GA=pres[i];if(m.fx!=="maneuver"&&m.fx!=="classified")orbitLine(m.orb,.85);FX[m.fx](m,i,true,now)});
+ M.forEach((m,i)=>{if(pres[i]<.02)return;GA=pres[i];if(m.fx!=="maneuver"&&m.fx!=="classified"&&m.fx!=="secret")orbitLine(m.orb,.85);FX[m.fx](m,i,true,now)});
  GA=1;ctx.globalAlpha=1;
  const s=satScreen[sel];
  if(s&&pres[sel]>.6){pillPos=pillPos?[lerp(pillPos[0],s[0],.25),lerp(pillPos[1],s[1],.25)]:s;pill.style.opacity=1;
-  const flip=pillPos[0]/dpr>media.clientWidth-300;pill.style.transform=`translate(${pillPos[0]/dpr+(flip?-16:16)}px,${pillPos[1]/dpr}px) translate(${flip?-100:0}%,-50%)`}else pill.style.opacity=0;
+  const flip=pillPos[0]/dpr>media.clientWidth-300;pill.style.transform=`translate(${pillPos[0]/dpr+(flip?-34:34)}px,${pillPos[1]/dpr}px) translate(${flip?-100:0}%,-50%)`}else pill.style.opacity=0;
  requestAnimationFrame(frame)}
 function seg(id,fn){const bs=[...document.querySelectorAll("#"+id+" button")];bs.forEach((b,i)=>b.onclick=()=>{bs.forEach((x,j)=>x.setAttribute("aria-pressed",j===i));fn(i)})}
 seg("segScale",i=>{prevMode=mode;mode=i;from={...lay};to=layout(i);modeT=0;Kfrom=Kcur;build(stepFor(to.R))});
