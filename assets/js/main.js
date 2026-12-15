@@ -9,6 +9,10 @@ document.querySelectorAll('.btn, .tab, .post__go').forEach(b => [...b.childNodes
   n.replaceWith(sp);
 }));
 
+// Arrow icons in buttons become CSS-masked spans, so they take the text colour and animate with it
+document.querySelectorAll('.btn > img[src*="arrow"], .icon-btn > img[src*="arrow"], .post__go > img[src*="arrow"]').forEach(img => {
+  const s = document.createElement('span'); s.className = 'btn__arrow'; s.setAttribute('aria-hidden', 'true'); img.replaceWith(s);
+});
 // Slides driven by tabs: [data-slides=name] tabs -> [data-stage=name] [data-slide]
 document.querySelectorAll('[data-stage]').forEach(st => {
   const name = st.dataset.stage;
