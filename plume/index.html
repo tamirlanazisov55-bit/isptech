@@ -51,7 +51,7 @@ select option{background:#111}
 </head>
 <body>
 <div id="app">
-  <div id="box"><canvas id="gl"></canvas><img id="ref" src="ref.jpg" alt=""></div>
+  <div id="box"><canvas id="gl"></canvas><img id="ref" alt=""></div>
   <div id="top">
     <div class="seg" id="picks"></div>
     <div class="seg" id="frames"></div>
@@ -62,31 +62,25 @@ select option{background:#111}
   <div id="panel"></div>
 </div>
 <div id="toast"></div>
-<script src="../assets/js/plume.js?v=20261215h"></script>
+<script src="../assets/js/plume.js?v=20261215i"></script>
 <script>
 const P=window.ISPPlume,D=P.DEFAULTS;
 // built-in presets: the beam from the reference, the three site blocks, and a combo
-const BUILT={
-  'Луч':P.PRESETS.beam,
-  'Solutions':P.PRESETS.solutions,
-  'Agility':P.PRESETS.agility,
-  'CTA':P.PRESETS.cta,
-  'Луч + облако':{...P.PRESETS.beam,cloud:.6,haze:1,cx:-.1,cy:.55,ang:0,len:1.4,swirl:1.2,cwidth:.6,cshock:0,bright:1}
-};
+// styles from the refs; hidden shader params come from the style, the panel shows only the main ones
+const STYLES={horizon:'Горизонт',meet:'Встречные',nozzle:'Сопло',ribbon:'Лента'};
+const BUILT=Object.fromEntries(Object.entries(STYLES).map(([k,v])=>[v,{...P.PRESETS[k],ref:k}]));
 const SITE={solutions:'Solutions',agility:'Agility',cta:'CTA'};
 const FRAMES={'Экран':0,'Solutions':1200/860,'Agility':1200/720,'CTA':1200/520};
-const COLORS=[['bg0','Фон'],['bg1','Фон-центр'],['c1','Внешний'],['c2','Тело'],['c3','Ядро']];
+const COLORS=[['b1','Начало'],['b2','Середина'],['b3','Конец'],['bg0','Фон']];
 const PARAMS=[
- ['Общее',[['speed','Скорость',0,4,.01],['bright','Яркость',0,3,.01],['haze','Дымка',0,3,.01],['grain','Зерно',0,3,.01]]],
- ['Облако',[['cloud','Сила',0,2,.01],['cx','Источник X',-.5,1.5,.01],['cy','Источник Y',-.5,1.5,.01],['ang','Направление °',-180,180,1],['len','Длина',.2,3,.01],['cwidth','Ширина',.2,3,.01],['swirl','Завихрения',0,3,.01],['cshock','Пульс у сопла',0,3,.01]]],
- ['Луч',[['beam','Сила',0,2,.01],['bx','Источник X',-.5,1.5,.01],['by','Источник Y',-.5,1.5,.01],['bang','Направление °',-180,180,1],['blen','Длина',.2,3,.01],['bw0','Ширина у сопла',.01,.5,.001],['bw1','Ширина у конца',.001,.2,.001],['taper','Сужение',.2,3,.01],['tip','Мягкость конца',.02,1,.01],['stripes','Полосы',0,20,.1],['stripeAmt','Контраст полос',0,1,.01],['hollow','Тёмный центр',0,1,.01],['turb','Турбулентность',0,1.5,.01],['core','Ядро',0,3,.01],['tail','Нить за концом',0,2,.01],['fan','Веер',0,2,.01],['fanW','Ширина веера',.5,6,.01]]],
- ['Шок-диски',[['shocks','Количество',0,8,1],['sStart','Первый (0–1)',0,1.2,.005],['sGap','Шаг',0,.5,.005],['sSize','Размер',.01,.3,.001],['sBright','Яркость',0,5,.01],['sDecay','Затухание',0,1.5,.01],['flicker','Мерцание',0,1,.01]]]
+ ['Форма',[['bang','Направление °',-180,180,1],['blen','Длина',.3,2.5,.01],['bw0','Ширина',.01,.4,.001],['head','Свечение у сопла',0,3,.01],['fan','Веер',0,2,.01]]],
+ ['Движение и свет',[['speed','Скорость',0,4,.01],['turb','Завихрения',0,1.5,.01],['sBright','Яркие узлы',0,4,.01],['bright','Яркость',0,3,.01]]]
 ];
 const LS='isp-plume-editor',LSP='isp-plume-presets',LSL='isp-plume-live';
 const clean=o=>{const r={};for(const k in D)if(o[k]!=null)r[k]=typeof D[k]==='number'?+o[k]:String(o[k]);return{...D,...r}};
 const diff=o=>{const r={};for(const k in D)if(o[k]!==D[k])r[k]=o[k];return r};
 let state;try{state=JSON.parse(localStorage.getItem(LS))}catch(e){}
-state=state&&state.p?{...state,p:clean(state.p)}:{p:clean(BUILT['Луч']),pick:'Луч',frame:'Экран'};
+state=state&&state.p&&state.v===2?{...state,p:clean(state.p)}:{v:2,p:clean(BUILT['Горизонт']),pick:'Горизонт',ref:'horizon',frame:'Экран'};
 let userP;try{userP=JSON.parse(localStorage.getItem(LSP))||[]}catch(e){userP=[]}
 const save=()=>localStorage.setItem(LS,JSON.stringify(state));
 const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.opacity=0,1400)};
@@ -107,7 +101,7 @@ addEventListener('resize',layout);
 const picks=document.getElementById('picks'),frames=document.getElementById('frames');
 picks.innerHTML=Object.keys(BUILT).map(k=>`<button class="btn" data-pick="${esc(k)}">${esc(k)}</button>`).join('');
 frames.innerHTML=Object.keys(FRAMES).map(k=>`<button class="btn" data-frame="${esc(k)}">${k==='Экран'?'Экран':'▭ '+esc(k)}</button>`).join('');
-picks.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const k=b.dataset.pick;state.p=clean(BUILT[k]);state.pick=k;if(SITE[k.toLowerCase()]&&FRAMES[k])state.frame=k;sync()});
+picks.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const k=b.dataset.pick;state.p=clean(BUILT[k]);state.pick=k;state.ref=BUILT[k].ref;state.frame='Экран';sync()});
 frames.querySelectorAll('[data-frame]').forEach(b=>b.onclick=()=>{state.frame=b.dataset.frame;sync()});
 let refOn=false,hover=false,playing=true;
 document.getElementById('refBtn').onclick=e=>{refOn=!refOn;e.target.classList.toggle('on',refOn);document.getElementById('ref').style.display=refOn?'block':'none'};
@@ -116,10 +110,9 @@ document.getElementById('playBtn').onclick=e=>{playing=!playing;e.target.classLi
 document.getElementById('panelBtn').onclick=e=>{document.getElementById('panel').classList.toggle('off');e.target.classList.toggle('on');layout()};
 document.getElementById('rndBtn').onclick=()=>{
   const r=(a,b)=>a+Math.random()*(b-a),p=state.p;
-  const hue=r(140,190),hsl=(h,s,l)=>{const f=n=>{const k=(n+h/30)%12,a=s*Math.min(l,1-l);return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1))))};return'#'+[f(0),f(8),f(4)].map(x=>x.toString(16).padStart(2,'0')).join('')};
-  Object.assign(p,{c1:hsl(hue,.8,r(.15,.3)),c2:hsl(hue+r(-15,15),.7,r(.4,.6)),c3:hsl(hue+r(-10,10),.9,r(.6,.85)),bg1:hsl(hue,.6,r(.02,.06)),
-    bw0:r(.06,.2),bw1:r(.002,.03),taper:r(.5,1.5),stripes:r(2,12),stripeAmt:r(.2,.9),hollow:r(0,.8),turb:r(0,.6),fan:r(.2,1.2),fanW:r(1.5,4),
-    shocks:Math.round(r(1,5)),sStart:r(.4,.8),sGap:r(.06,.18),sSize:r(.03,.1),sBright:r(.8,2.2),sDecay:r(.4,.9),swirl:r(.5,2),cwidth:r(.5,1.5)});
+  const hue=r(140,230),hsl=(h,s,l)=>{const f=n=>{const k=(n+h/30)%12,a=s*Math.min(l,1-l);return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1))))};return'#'+[f(0),f(8),f(4)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+  Object.assign(p,{b1:hsl(hue,.6,r(.25,.4)),b2:hsl(hue+r(-30,40),.6,r(.3,.45)),b3:hsl(hue+r(-20,20),.85,r(.55,.75)),
+    bang:Math.round(r(-25,25)),blen:r(.9,1.8),bw0:r(.05,.22),head:Math.random()<.4?r(.5,1.5):0,fan:r(.2,1.2),turb:r(0,.5),sBright:r(.6,2)});
   state.pick=null;sync();
 };
 
@@ -127,17 +120,18 @@ const inputs={};
 function build(){
   let h='<h3>Цвета</h3><div class="cols">';
   for(const [k,l] of COLORS)h+=`<label class="col">${l}<input type="color" data-k="${k}"></label>`;
-  h+='</div>';
+  h+=`</div><div class="acts"><button class="btn g" id="mirror">Зеркально</button></div>`;
   for(const [g,list] of PARAMS){h+=`<h3>${g}</h3>`;for(const [k,l,mi,ma,st] of list)h+=`<div class="row"><label title="${l}">${l}</label><input type="range" min="${mi}" max="${ma}" step="${st}" data-k="${k}"><output data-o="${k}"></output></div>`}
   h+=`<h3>На сайт</h3><div class="save"><select id="block">${Object.entries(SITE).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><button class="btn w" id="apply">Применить</button></div>
   <div class="acts"><button class="btn g" id="openSite">Открыть сайт</button><button class="btn g" id="unapply">Сбросить блок</button><button class="btn g" id="unapplyAll">Сбросить все</button></div>
-  <p class="hint">Применяется только в этом браузере (localStorage), чтобы посмотреть пресет в блоке. Чтобы закрепить на сайте — «Копировать JSON» и прислать в чат.</p>
+  <p class="hint">Добавляет шлейф поверх фона блока, только в этом браузере — для примерки. Закрепить на сайте: «Копировать JSON» и прислать в чат.</p>
   <h3>Мои пресеты</h3><div class="save"><input id="pname" placeholder="Название" maxlength="40"><button class="btn w" id="psave">Сохранить</button></div><div class="presets" id="plist"></div>
   <div class="acts"><button class="btn g" id="copy">Копировать JSON</button><button class="btn g" id="copyAttr">Копировать для HTML</button><button class="btn g" id="paste">Вставить JSON</button><button class="btn w" id="png">PNG 2×</button></div>`;
   const pn=document.getElementById('panel');pn.innerHTML=h;
   pn.querySelectorAll('[data-k]').forEach(el=>{inputs[el.dataset.k]=el;el.addEventListener('input',()=>{state.p[el.dataset.k]=el.type==='color'?el.value:+el.value;state.pick=null;out(el.dataset.k);apply()})});
   const $=id=>document.getElementById(id);
-  $('apply').onclick=()=>{const b=$('block').value,l=JSON.parse(localStorage.getItem(LSL)||'{}');l[b]=diff(state.p);localStorage.setItem(LSL,JSON.stringify(l));toast('Применено: '+SITE[b])};
+  $('mirror').onclick=()=>{state.p.mirror=state.p.mirror?0:1;state.pick=null;sync()};
+  $('apply').onclick=()=>{const b=$('block').value,l=JSON.parse(localStorage.getItem(LSL)||'{}');const d=diff(state.p);['cloud','haze','bg0','bg1'].forEach(k=>delete d[k]);l[b]=d;localStorage.setItem(LSL,JSON.stringify(l));toast('Применено: '+SITE[b])};
   $('unapply').onclick=()=>{const b=$('block').value,l=JSON.parse(localStorage.getItem(LSL)||'{}');delete l[b];localStorage.setItem(LSL,JSON.stringify(l));toast('Сброшено: '+SITE[b])};
   $('unapplyAll').onclick=()=>{localStorage.removeItem(LSL);toast('Все блоки сброшены')};
   $('openSite').onclick=()=>{const b=$('block').value;open(b==='solutions'?'../#products':'../','_blank')};
@@ -164,6 +158,8 @@ const apply=()=>{P.set(cv,state.p);save()};
 function sync(){
   for(const k in inputs){inputs[k].value=state.p[k];out(k)}
   picks.querySelectorAll('[data-pick]').forEach(b=>b.classList.toggle('on',b.dataset.pick===state.pick));
+  document.getElementById('mirror').classList.toggle('on',!!state.p.mirror);
+  document.getElementById('ref').src='ref/'+(state.ref||'horizon')+'.jpg';
   frames.querySelectorAll('[data-frame]').forEach(b=>b.classList.toggle('on',b.dataset.frame===state.frame));
   apply();layout();
 }
