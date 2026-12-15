@@ -29,7 +29,7 @@ canvas.drag{cursor:grabbing}canvas.hov{cursor:pointer}
 .mcard.is-swap .mcard__in,.mcard.is-hide .mcard__in{text-shadow:-3px 0 rgba(122,230,191,.65),3px 0 rgba(92,117,235,.65)}
 .mcard.is-in .mcard__in{text-shadow:0 0 rgba(122,230,191,0),0 0 rgba(92,117,235,0);transition:opacity .9s ease,filter .9s ease,text-shadow 1s ease}
 .mcard.is-hide .mcard__in,.mcard.is-hide .mcard__img{opacity:0;filter:blur(10px);transition:none}
-.mcard__fx{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;mix-blend-mode:screen;border-radius:inherit}
+.mcard__fx{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;border-radius:inherit}
 .mcard.is-swap .mcard__in,.mcard.is-swap .mcard__img{transition:opacity .7s ease,filter .7s ease,text-shadow .7s ease}
 .mcard.is-in .mcard__img{transition:opacity .9s ease,filter .9s ease}
 .mcard__img{transition:opacity .35s,filter .35s,transform .35s}
@@ -182,13 +182,15 @@ const smoke=(()=>{const c=document.getElementById("mFx"),gl=c&&c.getContext("web
   vec2 c=(uv-.5)*vec2(asp,1.);float ang=atan(c.y,c.x)/6.2832+.5;
   vec2 q=min(uv,1.-uv)*vec2(asp,1.);float e=-log(exp(-q.x*12.)+exp(-q.y*12.))/12.+.06;
   float wob=.025*sin(ang*6.2832*2.+T*5.+S)+.02*sin(ang*6.2832*3.-T*4.);
-  float reach=.06+.3*max(rise*(1.-fall*.85),veil*.7)+wob;
+  float reach=.04+.2*max(rise*(1.-fall*.85),veil*.7)+wob*.7;
   float rim=smoothstep(reach,0.,e);rim=rim*rim*(3.-2.*rim);
   rim*=(1.-fall*fall)*max(step(.5,T),smoothstep(front+.5,front-.05,uv.y));
-  vec3 col=pal(ang*2.-T*.6+S*.1);
-  float va=veil*.3;
-  float a=clamp(rim*.9+va,0.,.92);
-  gl_FragColor=vec4(col*rim*.9+vec3(.03,.06,.07)*va,a);}`;
+  vec3 col=pal(ang*2.-T*.6+S*.1)*.8;
+  // soft inner shadow just inside the glow, so the light sits on a dark falloff
+  float sh=smoothstep(reach*2.2,reach*.7,e)*(1.-fall*fall)*max(step(.5,T),smoothstep(front+.5,front-.05,uv.y));
+  float ga=rim*.55,sa=clamp(sh-rim,0.,1.)*.55+veil*.25;
+  float a=clamp(ga+sa*(1.-ga),0.,.9);
+  gl_FragColor=vec4(col*ga,a);}`;
  const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o},pr=gl.createProgram();
  gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
