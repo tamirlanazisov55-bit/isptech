@@ -36,7 +36,7 @@ gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATI
 gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 const U = {}; const un = n => U[n] || (U[n] = gl.getUniformLocation(prog, n));
 const items = els.map((el, i) => { el.classList.add('glow-on'); const c = document.createElement('canvas'); c.className = 'glow-fill'; el.prepend(c); const card = el.closest('.card'), btn = el.classList.contains('cta__hl') && card ? card.querySelector('.btn') : (el.closest('.outcomes') ? el.closest('.outcomes').querySelector(':scope > .btn') : null); const it = { el, c, x: c.getContext('2d'), seed: i * .37, vis: false, gain: 1, tg: 1 }; if (btn) { btn.addEventListener('mouseenter', () => it.tg = 1.6); btn.addEventListener('mouseleave', () => it.tg = 1); } return it; });
-if (matchMedia('(hover:hover) and (pointer:fine)').matches) document.querySelectorAll('.btn--light, .btn--glass').forEach((b, i) => {
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) document.querySelectorAll('.btn--light, .btn--glass, .icon-btn').forEach((b, i) => {
   const c = document.createElement('canvas'); c.className = 'btn-glow'; c.setAttribute('aria-hidden', 'true'); b.prepend(c); b.classList.add('has-glow');
   const it = { el: b, c, x: c.getContext('2d'), seed: .13 + i * .29, vis: false, gain: 0, tg: 0, btn: true };
   b.addEventListener('mouseenter', () => it.tg = 1); b.addEventListener('mouseleave', () => it.tg = 0); items.push(it);

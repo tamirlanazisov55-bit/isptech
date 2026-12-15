@@ -643,3 +643,8 @@ html.has-sat-cursor,html.has-sat-cursor *{cursor:none!important}
 .hardware .carousel-wrap::before,.hardware .carousel-wrap::after{content:"";position:absolute;top:0;bottom:0;z-index:2;pointer-events:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .hardware .carousel-wrap::before{left:calc(var(--gx) * -1);width:var(--gx);-webkit-mask-image:linear-gradient(to right,#000 30%,transparent);mask-image:linear-gradient(to right,#000 20%,transparent)}
 .hardware .carousel-wrap::after{right:calc(var(--gx) * -1);width:calc(var(--gx) + 200px);-webkit-mask-image:linear-gradient(to left,#000 30%,transparent);mask-image:linear-gradient(to left,#000 20%,transparent)}
+/* Arrow-only buttons: same glow as the main buttons; arrows slide out and back in on hover */
+.icon-btn.has-glow{position:relative;isolation:isolate;overflow:hidden}
+.icon-btn.has-glow>:not(.btn-glow){position:relative;z-index:1}
+.btn.is-anim>img,.icon-btn.is-anim>img,.post.is-anim .post__go>img{animation:arrowswap .9s cubic-bezier(.22,1,.36,1) both}
+@keyframes arrowswap{0%{opacity:1;translate:0;filter:blur(0)}33%{opacity:0;translate:8px 0;filter:blur(3px)}34%{opacity:0;translate:-8px 0;filter:blur(3px)}100%{opacity:1;translate:0;filter:blur(0)}}
