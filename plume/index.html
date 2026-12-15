@@ -14,6 +14,7 @@ html,body{height:100%;background:#000;color:#fff;font:14px/1.4 "Suisse","Suisse 
 #box{position:absolute;overflow:hidden;border-radius:0}
 #box.framed{border-radius:16px;outline:.5px solid rgba(255,255,255,.12)}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#site{position:absolute;left:0;top:0;width:1440px;border:0;transform-origin:0 0;display:none;background:#000}
 #ref{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;display:none;clip-path:inset(0 0 0 50%)}
 #top{position:absolute;left:16px;right:16px;top:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;z-index:2}
 .seg{display:flex;gap:4px;padding:4px;border-radius:10px;background:rgba(255,255,255,.06);border:.5px solid rgba(255,255,255,.1);backdrop-filter:blur(12px)}
@@ -33,6 +34,7 @@ html,body{height:100%;background:#000;color:#fff;font:14px/1.4 "Suisse","Suisse 
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:rgba(255,255,255,.2);border-radius:2px;outline:none}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#fff;cursor:pointer}
 input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#fff;cursor:pointer}
+.anc{margin-bottom:8px}.anc .btn{flex:1;padding:8px 4px}
 .sw{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
 .sw button{aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.15);cursor:pointer;padding:0}
 .sw button[aria-pressed=true]{outline:1.5px solid #fff;outline-offset:2px}
@@ -55,7 +57,7 @@ select option{background:#111}
 </head>
 <body>
 <div id="app">
-  <div id="box"><canvas id="gl"></canvas><img id="ref" alt=""></div>
+  <div id="box"><canvas id="gl"></canvas><img id="ref" alt=""><iframe id="site" title="Block preview" tabindex="-1"></iframe></div>
   <div id="top">
     <div class="seg" id="picks"></div>
     <div class="seg" id="frames"></div>
@@ -66,14 +68,14 @@ select option{background:#111}
   <div id="panel"></div>
 </div>
 <div id="toast"></div>
-<script src="../assets/js/plume.js?v=20261215m"></script>
+<script src="../assets/js/plume.js?v=20261215z1"></script>
 <script>
 const P=window.ISPPlume,D=P.DEFAULTS;
 // styles: the four refs + a background variant; every slider works on top of any style
 const STYLES={horizon:'Horizon',meet:'Meeting',nozzle:'Nozzle',ribbon:'Ribbon',smoke:'Smoke bg'};
 const BUILT=Object.fromEntries(Object.entries(STYLES).map(([k,v])=>[v,{...P.PRESETS[k],ref:k==='smoke'?'':k}]));
 const SITE={solutions:'Solutions',agility:'Agility',cta:'CTA'};
-const FRAMES={'Full':0,'Solutions':1200/860,'Agility':1200/720,'CTA':1200/520};
+const FRAMES={'Full':0,'Solutions':1,'Agility':1,'CTA':1};
 // colour grades: row 1 = missions globe palettes, row 2 = planets palettes; dark → mid → light → highlight, + wisps
 const GRADES=[
  {n:'Emerald',s:['#021a12','#0b6b47','#3fdc9c','#d6fff0'],g:'#5effc0'},
@@ -93,9 +95,10 @@ const GRADES=[
  {n:'Planet 07',s:['#000605','#08403b','#3c8a82','#a2dcd3'],g:'#b5e6de'},
  {n:'Planet 08',s:['#010304','#16283a','#4f80b3','#a8cff5'],g:'#c0dcf8'}];
 const grade=(p,i,bg)=>{const G=GRADES[i];Object.assign(p,{k2:G.s[1],k1:G.s[2],k0:G.s[3],acc:G.g});if(bg)p.k3=p.amb>0?G.s[0]:'#000000'};
+const ANCHORS=['Centre','Left','Right','Bottom','Top'],ANG=[null,0,180,90,-90];
 const COLORS=[['k0','Highlight'],['k1','Light'],['k2','Mid'],['k3','Background'],['acc','Wisps']];
 const PARAMS=[
- ['Shape',[['jang','Direction °',-180,180,1],['jlen','Length',.3,2.5,.01],['jpos','Start',0,1.3,.01],['w0','Width',.01,.5,.001],['spread','Spread',-1,1,.01],['soft','Edge hardness',.6,4,.01],['tip','Tail fade',.02,1,.01],['core','Core',0,3,.01],['halo','Halo',0,2,.01],['head','Nozzle glow',0,3,.01]]],
+ ['Shape',[['jang','Direction °',-180,180,1],['jlen','Length',.3,2.5,.01],['jpos','Start (centre anchor)',0,1.3,.01],['w0','Width',.01,.5,.001],['spread','Spread',-1,1,.01],['soft','Edge hardness',.6,4,.01],['tip','Tail fade',.02,1,.01],['core','Core',0,3,.01],['halo','Halo',0,2,.01],['head','Nozzle glow',0,3,.01]]],
  ['Texture',[['scale','Scale',.2,4,.01],['warp','Swirl',0,3,.01],['detail','Detail',1,7,1],['contrast','Billows',0,1.5,.01],['stretch','Stretch',.5,20,.01]]],
  ['Wisps',[['accAmt','Brightness',0,2,.01],['lineFreq','Frequency',1,40,.1],['lineSharp','Thinness',1,30,.1]]],
  ['Shock nodes',[['nodes','Brightness',0,3,.01],['nodeN','Count',0,6,1],['nodePos','Position',0,1.2,.005],['nodeGap','Spacing',.03,.4,.005],['chev','Chevron',0,2,.01]]],
@@ -115,23 +118,33 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const cv=document.getElementById('gl'),box=document.getElementById('box');
 P.attach(cv,state.p,{always:true,res:.75,preserve:true});
 
+// Full = bare canvas; a block frame loads that block from the site (its real size, padding and content) in an iframe
+const site=document.getElementById('site');let siteSize=null,siteFor='';
+const SITE_W=1440;
+addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.plumeSize){siteSize=e.data.plumeSize;layout();post()}});
+const blockKey=()=>({Solutions:'solutions',Agility:'agility',CTA:'cta'}[state.frame]||'');
+const previewParams=()=>{const b=blockKey(),o=document.getElementById('over');return o&&o.checked?{...P.PRESETS[b],...diff(state.p),cloud:1}:state.p};
+const post=()=>{if(blockKey()&&site.contentWindow)site.contentWindow.postMessage({plume:previewParams(),boost:hover?1:0},location.origin)};
 function layout(){
-  const r=FRAMES[state.frame],W=innerWidth,H=innerHeight;
-  if(!r){Object.assign(box.style,{left:0,top:0,width:W+'px',height:H+'px'});box.classList.remove('framed')}
-  else{const pw=document.getElementById('panel').classList.contains('off')||W<700?0:356,aw=W-pw-48,ah=H-120;let w=aw,h=w/r;if(h>ah){h=ah;w=h*r}
-    Object.assign(box.style,{left:(24+(aw-w)/2)+'px',top:(88+(ah-h)/2)+'px',width:w+'px',height:h+'px'});box.classList.add('framed')}
-  P.draw(cv);
+  const b=blockKey(),W=innerWidth,H=innerHeight;
+  cv.style.display=b?'none':'block';site.style.display=b?'block':'none';
+  if(b&&siteFor!==b){siteFor=b;siteSize=null;site.src='../?plumePreview='+b}
+  if(!b){Object.assign(box.style,{left:0,top:0,width:W+'px',height:H+'px'});box.classList.remove('framed');P.draw(cv);return}
+  const [sw,sh]=siteSize||[SITE_W,SITE_W*.45];
+  const pw=document.getElementById('panel').classList.contains('off')||W<700?0:356,aw=W-pw-48,ah=H-120,k=Math.min(aw/sw,ah/sh);
+  Object.assign(box.style,{left:(24+(aw-sw*k)/2)+'px',top:(88+(ah-sh*k)/2)+'px',width:sw*k+'px',height:sh*k+'px'});box.classList.add('framed');
+  Object.assign(site.style,{width:SITE_W+'px',height:sh+'px',transform:`scale(${k})`});
 }
 addEventListener('resize',layout);
 
 const picks=document.getElementById('picks'),frames=document.getElementById('frames');
 picks.innerHTML=Object.keys(BUILT).map(k=>`<button class="btn" data-pick="${esc(k)}">${esc(k)}</button>`).join('');
 frames.innerHTML=Object.keys(FRAMES).map(k=>`<button class="btn" data-frame="${esc(k)}">${k==='Full'?'Full':'▭ '+esc(k)}</button>`).join('');
-picks.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const k=b.dataset.pick;state.grade=-1;state.p=clean(BUILT[k]);state.pick=k;state.ref=BUILT[k].ref;state.frame='Full';sync()});
+picks.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const k=b.dataset.pick;state.grade=-1;state.p=clean(BUILT[k]);state.pick=k;state.ref=BUILT[k].ref;sync()});
 frames.querySelectorAll('[data-frame]').forEach(b=>b.onclick=()=>{state.frame=b.dataset.frame;sync()});
 let refOn=false,hover=false,playing=true;
 document.getElementById('refBtn').onclick=e=>{refOn=!refOn;e.target.classList.toggle('on',refOn);sync()};
-document.getElementById('hoverBtn').onclick=e=>{hover=!hover;e.target.classList.toggle('on',hover);P.boost(cv,hover?1:0)};
+document.getElementById('hoverBtn').onclick=e=>{hover=!hover;e.target.classList.toggle('on',hover);P.boost(cv,hover?1:0);post()};
 document.getElementById('playBtn').onclick=e=>{playing=!playing;e.target.classList.toggle('on',!playing);P.pause(cv,!playing)};
 document.getElementById('panelBtn').onclick=e=>{document.getElementById('panel').classList.toggle('off');e.target.classList.toggle('on');layout()};
 // random generator: a whole new plume — shape, texture, nodes and a colour grade
@@ -154,10 +167,13 @@ const inputs={};
 function build(){
   let h='<h3>Colour grade</h3><div class="sw" id="sw"></div><p class="hint">Top row: globe · bottom row: planets</p><h3>Colours</h3><div class="cols">';
   for(const [k,l] of COLORS)h+=`<label class="col">${l}<input type="color" data-k="${k}"></label>`;
-  h+=`</div><div class="acts"><button class="btn g" id="mirror">Mirror</button></div>`;
+  h+=`</div><div class="acts"><button class="btn g" id="mirror">Mirror</button></div>
+  <h3>Anchor</h3><div class="seg anc" id="anc">${ANCHORS.map((a,i)=>`<button class="btn" data-anc="${i}">${a}</button>`).join('')}</div>
+  <div class="row"><label>Inset</label><input type="range" min="0" max=".4" step=".005" data-k="inset"><output data-o="inset"></output></div>
+  <div class="row"><label>Edge position</label><input type="range" min="-.5" max=".5" step=".005" data-k="edge"><output data-o="edge"></output></div>`;
   for(const [g,list] of PARAMS){h+=`<h3>${g}</h3>`;for(const [k,l,mi,ma,st] of list)h+=`<div class="row"><label title="${l}">${l}</label><input type="range" min="${mi}" max="${ma}" step="${st}" data-k="${k}"><output data-o="${k}"></output></div>`}
   h+=`<h3>Try on site</h3><div class="save"><select id="block">${Object.entries(SITE).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><button class="btn w" id="apply">Apply</button></div>
-  <label class="hint chk"><input type="checkbox" id="over"> on top of the block background</label>
+  <label class="hint chk"><input type="checkbox" id="over" onchange="post()"> on top of the block background</label>
   <div class="acts"><button class="btn g" id="openSite">Open site</button><button class="btn g" id="unapply">Reset block</button><button class="btn g" id="unapplyAll">Reset all</button></div>
   <p class="hint">This browser only, for trying out. To make it permanent, copy the JSON and send it in the chat.</p>
   <h3>My presets</h3><div class="save"><input id="pname" placeholder="Name" maxlength="40"><button class="btn w" id="psave">Save</button></div><div class="presets" id="plist"></div>
@@ -167,6 +183,7 @@ function build(){
   const $=id=>document.getElementById(id);
   GRADES.forEach((g,i)=>{const b=document.createElement('button');b.title=g.n;b.style.background=`radial-gradient(circle at 30% 30%,${g.s[3]},${g.s[2]} 30%,${g.s[1]} 60%,${g.s[0]})`;
     b.onclick=()=>{state.grade=i;grade(state.p,i,state.p.amb>0);state.pick=null;sync()};$('sw').appendChild(b)});
+  document.querySelectorAll('[data-anc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.anc;state.p.anchor=i;if(ANG[i]!=null){state.p.jang=ANG[i];state.p.jlen=Math.min(state.p.jlen,1)}state.pick=null;sync()});
   $('mirror').onclick=()=>{state.p.mirror=state.p.mirror?0:1;state.pick=null;sync()};
   $('apply').onclick=()=>{const b=$('block').value,l=JSON.parse(localStorage.getItem(LSL)||'{}');const d=diff(state.p);if($('over').checked){delete d.cloud}l[b]=d;localStorage.setItem(LSL,JSON.stringify(l));toast('Applied: '+SITE[b])};
   $('unapply').onclick=()=>{const b=$('block').value,l=JSON.parse(localStorage.getItem(LSL)||'{}');delete l[b];localStorage.setItem(LSL,JSON.stringify(l));toast('Reset: '+SITE[b])};
@@ -191,11 +208,12 @@ function renderP(){
 }
 const fmt=v=>Math.abs(v)>=10?Math.round(v):(+v).toFixed(2);
 const out=k=>{const o=document.querySelector(`[data-o="${k}"]`);if(o)o.textContent=fmt(state.p[k])};
-const apply=()=>{P.set(cv,state.p);save()};
+const apply=()=>{P.set(cv,state.p);post();save()};
 function sync(){
   for(const k in inputs){inputs[k].value=state.p[k];out(k)}
   picks.querySelectorAll('[data-pick]').forEach(b=>b.classList.toggle('on',b.dataset.pick===state.pick));
   document.getElementById('mirror').classList.toggle('on',!!state.p.mirror);
+  document.querySelectorAll('[data-anc]').forEach(b=>b.classList.toggle('on',+b.dataset.anc===state.p.anchor));
   [...document.getElementById('sw').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===state.grade));
   const ri=document.getElementById('ref');if(state.ref)ri.src='ref/'+state.ref+'.jpg';ri.style.display=refOn&&state.ref?'block':'none';
   frames.querySelectorAll('[data-frame]').forEach(b=>b.classList.toggle('on',b.dataset.frame===state.frame));
