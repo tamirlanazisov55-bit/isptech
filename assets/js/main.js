@@ -63,8 +63,17 @@ document.querySelectorAll('[data-tabs]:not([data-slides])').forEach(list => {
   const panels = host ? [...host.querySelectorAll('[role=tabpanel]')] : [];
   tabs.forEach((t, i) => t.addEventListener('click', () => {
     tabs.forEach(x => x.setAttribute('aria-selected', x === t));
-    panels.forEach((p, j) => { p.hidden = j !== i; });
+    panels.forEach((p, j) => { p.hidden = j !== i; if (j === i && p.querySelector('.pw')) { p.classList.remove('is-play'); void p.offsetWidth; p.classList.add('is-play'); } });
   }));
+});
+// Agility panels: heading and body appear word by word on tab switch (like the h2 reveal)
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.whyus__panel').forEach(p => {
+  let i = 0;
+  const split = (el, step, base) => { const walk = n => [...n.childNodes].forEach(c => {
+    if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { f.append(' '); return; } const s = document.createElement('span'); s.className = 'pw'; s.textContent = w; s.style.setProperty('--wd', `${base + i++ * step}ms`); f.append(s); }); c.replaceWith(f); }
+    else if (c.nodeType === 1) walk(c); }); walk(el); };
+  const h = p.querySelector('.thesis'), t = p.querySelector('.text');
+  h && split(h, 45, 0); const hb = i * 45; i = 0; t && split(t, 14, hb + 120);
 });
 
 // Drag / swipe / horizontal trackpad scroll for sliders
@@ -269,13 +278,14 @@ document.querySelectorAll('.tabs').forEach(l => { const a = l.querySelector('.ta
 
   // Sections
   const CARDS = '.stat,.logos__viewport,.products .stage,.kpi,.compare,.hardware .carousel-wrap,.benefit,.carousel-wrap,.quote,.team__media,.missions iframe,.whyus .tabs,.whyus__panel,.news__grid > *,.footer__brand,.footer__col,.footer__bottom';
-  const TEXT = '.label:not(.post__go),.lead,.products__head p,.head p,.whyus__head p,.tabs:not(.whyus .tabs):not(.built .tabs),.cta .btn,.benefits__head .icon-btn,.news__head .btn,.whyus__head .btn,.benefits > .btn';
+  const TEXT = '.label:not(.post__go),.lead:not(.whyus .lead),.products__head p,.head p,.whyus__head p,.tabs:not(.whyus .tabs):not(.built .tabs),.cta .btn,.benefits__head .icon-btn,.news__head .btn,.whyus__head .btn,.benefits > .btn';
   const secs = [...document.querySelectorAll('main > section:not(.hero), body > section:not(.hero), .page > section:not(.hero), footer')];
   const seen = new Set();
   secs.forEach(sec => {
     if (seen.has(sec)) return; seen.add(sec);
     let t = 0;
     sec.querySelectorAll('h2').forEach(h => { t = Math.max(t, words(h, 0, 55)); });
+    sec.querySelectorAll('.whyus__head .lead').forEach(l => { words(l, t + 80, 22); });
     sec.querySelectorAll(TEXT).forEach((e, i) => { if (!e.closest('.rv,.rv-c') && !e.closest('[hidden]')) mark(e, 'rv', 160 + i * 90); });
     sec.querySelectorAll(CARDS).forEach((e, i) => { if (!e.closest('.rv,.rv-c') && !e.querySelector('.rv-c')) mark(e, 'rv-c', 260 + Math.min(i, 8) * 120); });
   });
