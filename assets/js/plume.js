@@ -11,7 +11,7 @@
     cloud: 1, cx: .5, cy: 1, ang: 90, len: 1, haze: 1,
     bg0: '#010506', bg1: '#031313', c1: '#1a8c85', c2: '#8cf2db', c3: '#ebfff7',
     // jet layer: passes through the frame centre; jpos = share of the length before the centre
-    jet: 0, jang: 0, jlen: 1.35, jpos: .55, mirror: 0,
+    jet: 0, jang: 0, jlen: 1.35, jpos: .55, mirror: 0, anchor: 0, inset: .04, edge: 0,
     w0: .09, spread: -.85, soft: 1.6, tip: .3, head: 0, chev: 0, halo: .35, core: .5,
     scale: 1, warp: .8, detail: 5, contrast: .45, stretch: 8,
     lineFreq: 10, lineSharp: 6, accAmt: .5,
@@ -113,12 +113,24 @@ void main(){
   float tt=t*u_flow*4.;
   vec2 bq=(uv-.5)*vec2(asp,1.);
   vec2 bd=normalize(u_jdir),bn=vec2(-bd.y,bd.x);
-  float s=dot(bq,bd);if(u_mirror>.5)s=-abs(s);
-  float a=(s+u_jlen*u_jpos)/u_jlen,cr=dot(bq,bn);
+  // mirror: fold the frame about its centre line so two jets meet
+  if(u_mirror>.5&&dot(bq,bd)>0.)bq-=2.*dot(bq,bd)*bd;
+  // anchor: 0 = through the centre (jpos sets the start), 1-4 = from the left/right/bottom/top edge of the block,
+  // inset = margin from that edge, edge = position along it; length 1 then reaches the opposite edge
+  vec2 O=vec2(0.);float L=u_jlen;
+  if(u_anchor>.5){
+   float hw=asp*.5;
+   if(u_anchor<1.5){O=vec2(-hw+u_inset,u_edge);L*=asp-2.*u_inset;}
+   else if(u_anchor<2.5){O=vec2(hw-u_inset,u_edge);L*=asp-2.*u_inset;}
+   else if(u_anchor<3.5){O=vec2(u_edge*asp,-.5+u_inset);L*=1.-2.*u_inset;}
+   else{O=vec2(u_edge*asp,.5-u_inset);L*=1.-2.*u_inset;}
+  }
+  float s=dot(bq-O,bd);
+  float a=u_anchor>.5?s/L:(s+L*u_jpos)/L,cr=dot(bq-O,bn);
   float sp=u_spread>0.?1.+u_spread*4.:1.+u_spread*.97;
   float w=u_w0*mix(1.,sp,clamp((a+.1)/1.1,0.,1.2))*(1.+.3*uBoost);
   // gas: soft billows advected along the flow + thin ridged wisps; no domain folding, so it reads as smoke, not liquid
-  float al=a*u_jlen;
+  float al=a*L;
   vec3 tp=vec3(al*u_scale*2.4/u_stretch-tt*1.3,cr*u_scale*2.6,tt*.22);
   vec2 wv=vec2(fbm(tp*.6,2.),fbm(tp*.6+vec3(5.2,1.3,2.8),2.));
   float b=fbm(tp+u_warp*.35*vec3(wv,0.),u_detail);
@@ -138,11 +150,11 @@ void main(){
   for(int i=0;i<6;i++){
    if(float(i)>=u_nodeN)break;
    float p=u_nodePos+float(i)*u_nodeGap;
-   float dx=(a-p+u_chev*abs(cr)/u_jlen*1.5)/.04,dy=cr/(w*(.8+u_chev)+.004);
+   float dx=(a-p+u_chev*abs(cr)/L*1.5)/.04,dy=cr/(w*(.8+u_chev)+.004);
    dd+=u_nodes*amp*exp(-dx*dx-dy*dy*1.5)*(.9+.2*snoise(vec3(tt*3.,float(i),0.)));
    amp*=.6;
   }
-  float amb=u_amb*(.55+.45*fbm(vec3(bq*1.1+vec2(-tt*.2,0.),tt*.1),3.))*smoothstep(1.6,.0,length(bq-bd*u_jlen*(.3-u_jpos)));
+  float amb=u_amb*(.55+.45*fbm(vec3(bq*1.1+vec2(-tt*.2,0.),tt*.1),3.))*smoothstep(1.6,.0,length(bq-O-bd*L*(u_anchor>.5?.3:.3-u_jpos)));
   float v=pow(1.-exp(-(dd+amb*.45)*u_expo*(1.+.4*uBoost)),u_gamma);
   // emissive gas: colours add up like light instead of a flat ramp
   vec3 em=u_k2*v*1.1+u_k1*v*v*1.3+u_k0*pow(v,4.)*(.6+u_glow)+u_acc*wsp*wm*u_accAmt*.35;
@@ -201,6 +213,22 @@ void main(){
   };
   // on the site: soft backgrounds don't need full resolution or 60 fps — keeps scrolling and hovers smooth
   document.querySelectorAll('canvas[data-plume]').forEach(c => attach(c, resolve(c.dataset.plume), { res: .3, fps: 30 }));
+  // editor preview: ?plumePreview=solutions|agility|cta (inside the /plume/ iframe) shows only that block and takes params by postMessage
+  const pv = new URLSearchParams(location.search).get('plumePreview');
+  const pvSec = pv && document.querySelector({ solutions: '.products', agility: '.whyus', cta: 'section.cta:not(.cta--contact)' }[pv]);
+  if (pvSec && parent !== window) {
+    for (let n = pvSec; n && n !== document.body; n = n.parentElement)
+      [...n.parentElement.children].forEach(el => { if (el !== n && el.tagName !== 'SCRIPT') el.style.display = 'none'; });
+    document.documentElement.style.background = '#000';
+    const cv = pvSec.querySelector('canvas[data-plume]');
+    const report = () => parent.postMessage({ plumeSize: [pvSec.offsetWidth, pvSec.offsetHeight] }, location.origin);
+    addEventListener('resize', report); setTimeout(report, 50); setTimeout(report, 800);
+    addEventListener('message', e => {
+      if (e.origin !== location.origin || !e.data) return;
+      if (e.data.plume) window.ISPPlume.set(cv, e.data.plume);
+      if ('boost' in e.data) window.ISPPlume.boost(cv, e.data.boost);
+    });
+  }
   if (still) return;
   let last = performance.now();
   const loop = now => {
