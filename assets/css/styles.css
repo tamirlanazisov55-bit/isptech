@@ -623,7 +623,7 @@ html.has-sat-cursor,html.has-sat-cursor *{cursor:none!important}
 /* 03 Solutions: three cards by spacecraft class (ref: EnduroSat "Your fleet"); hover = card grows, craft comes closer */
 .sol-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s8)}
 .sol{position:relative;display:flex;flex-direction:column;border:var(--hairline) solid var(--white-32);border-radius:var(--r-card);background:rgba(0,0,0,.72);overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s ease;z-index:0}
-.sol:hover{border-color:rgba(255,255,255,.5)}
+.sol:hover{border-color:rgba(255,255,255,.16)}
 .sol__visual{position:relative;height:280px;overflow:hidden;margin:var(--s8) var(--s8) var(--s16);border-radius:var(--r-container);background:#000}
 .sol__visual img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .sol:hover .sol__visual img{transform:scale(1.08) translate(1.5%,-1.5%)}
