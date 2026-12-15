@@ -23,6 +23,7 @@ canvas.drag{cursor:grabbing}canvas.hov{cursor:pointer}
 .mcard{position:absolute;left:0;top:0;width:248px;overflow:hidden;transition:height .8s cubic-bezier(.65,0,.35,1);border-radius:10px;padding:4px;display:flex;flex-direction:column;z-index:2;pointer-events:auto}
 .mcard__img{position:relative;height:180px;border-radius:6px;overflow:hidden;background:#000}
 .mcard__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mcard__img.is-blur img{filter:blur(12px) brightness(.8);transform:scale(1.12)}
 .mcard__img i{position:absolute;left:12px;bottom:10px;font:400 11px/1 "Suisse Intl","Helvetica Neue",Arial,sans-serif;font-style:normal;color:rgba(255,255,255,.35)}
 .mcard__in{display:flex;flex-direction:column;gap:12px;padding:12px 10px 10px;transition:opacity .35s,filter .35s,transform .35s}
 .mcard.is-swap .mcard__in,.mcard.is-swap .mcard__img{opacity:0;transition:opacity .45s ease}
@@ -131,7 +132,7 @@ const M=[
  {tab:"Phoenix 2.2",img:"../assets/img/mission-phoenix.webp",label:"Reentry capsule",sv:"capsule",logo:"../assets/logos/atmos.svg",orb:{r:1.56,tilt:.28,rot:-PI/4+.5},yaw:.3,fx:"reentry",st:"Contracted"},
  {tab:"Prospector I",img:"../assets/img/mission-prospector.webp",label:"Precursor to moon orbiters",sv:"probe",orb:{r:1.42,tilt:.3,rot:PI/4},yaw:1.6,fx:"moon",st:"Contracted"},
  {tab:"START2MOVE",img:"../assets/img/mission-start2move.webp",label:"ISPTech satellite mission with two propulsion systems and active ACDS control loop",sv:"smallsat",orb:{r:1.38,tilt:.42,rot:-.25},yaw:.6,fx:"maneuver",st:"Contracted"},
- {tab:"Undisclosed",label:"Undisclosed customer satellites",hidden:1,sv:"probe",orb:{r:1.66,tilt:.22,rot:.12},multi:[{r:1.66,tilt:.22,rot:.12},{r:1.3,tilt:.5,rot:PI/2-.15},{r:1.5,tilt:.35,rot:-PI/3}],yaw:3,fx:"secret",st:"Contracted"}
+ {tab:"Undisclosed",img:"../assets/img/mission-cubesat.webp",label:"Undisclosed customer satellites",hidden:1,sv:"probe",orb:{r:1.66,tilt:.22,rot:.12},multi:[{r:1.66,tilt:.22,rot:.12},{r:1.3,tilt:.5,rot:PI/2-.15},{r:1.5,tilt:.35,rot:-PI/3}],yaw:3,fx:"secret",st:"Contracted"}
 ];
 // ---------- canvas ----------
 const media=document.getElementById("media"),cv=document.getElementById("c"),ctx=cv.getContext("2d");
@@ -191,7 +192,7 @@ const smoke=(()=>{const c=document.getElementById("mFx"),gl=c&&c.getContext("web
 })();
 function select(i){if(i===sel&&switchT)return;sel=i;switchT=performance.now()/1e3;[...tabs.children].forEach((b,j)=>b.setAttribute("aria-selected",j===i));
  const mc=document.getElementById("mcard"),fx=smoke.on&&!!select.ready;select.ready=1;if(fx)smoke.play();mc.classList.remove("is-in");mc.classList.add("is-swap");const h0=mc.offsetHeight;mc.style.height=h0+"px";setTimeout(()=>{const m=M[i];
-  document.getElementById("mImg").innerHTML=m.img?`<img src="${m.img}" alt="${m.tab}">`:`<i>Render</i>`;
+  document.getElementById("mImg").innerHTML=m.img?`<img src="${m.img}" alt="${m.tab}">`:`<i>Render</i>`;document.getElementById("mImg").classList.toggle("is-blur",!!m.hidden);
   document.getElementById("mT").textContent=m.hidden?"Undisclosed":m.tab;document.getElementById("mD").textContent=m.label;
   const lp=document.getElementById("mP");lp.hidden=!(m.logo||m.hidden);document.getElementById("mL").innerHTML=m.logo?`<img src="${m.logo}" alt="">`:m.hidden?'<i class="hidden-logo" aria-label="Logos not disclosed"></i><i class="hidden-logo" aria-hidden="true"></i>':"";
     mc.style.height="auto";const h1=mc.offsetHeight;mc.style.height=h0+"px";void mc.offsetHeight;mc.style.height=h1+"px";
