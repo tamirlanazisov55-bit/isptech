@@ -25,13 +25,9 @@ canvas.drag{cursor:grabbing}canvas.hov{cursor:pointer}
 .mcard__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mcard__img i{position:absolute;left:12px;bottom:10px;font:400 11px/1 "Suisse Intl","Helvetica Neue",Arial,sans-serif;font-style:normal;color:rgba(255,255,255,.35)}
 .mcard__in{display:flex;flex-direction:column;gap:12px;padding:12px 10px 10px;transition:opacity .35s,filter .35s,transform .35s}
-.mcard.is-swap .mcard__in,.mcard.is-swap .mcard__img{opacity:.25;filter:blur(14px)}
-.mcard.is-swap .mcard__in,.mcard.is-hide .mcard__in{text-shadow:-3px 0 rgba(122,230,191,.65),3px 0 rgba(92,117,235,.65)}
-.mcard.is-in .mcard__in{text-shadow:0 0 rgba(122,230,191,0),0 0 rgba(92,117,235,0);transition:opacity .9s ease,filter .9s ease,text-shadow 1s ease}
-.mcard.is-hide .mcard__in,.mcard.is-hide .mcard__img{opacity:0;filter:blur(10px);transition:none}
+.mcard.is-swap .mcard__in,.mcard.is-swap .mcard__img{opacity:0;transition:opacity .45s ease}
+.mcard.is-in .mcard__in,.mcard.is-in .mcard__img{transition:opacity .6s ease}
 .mcard__fx{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;border-radius:inherit}
-.mcard.is-swap .mcard__in,.mcard.is-swap .mcard__img{transition:opacity .7s ease,filter .7s ease,text-shadow .7s ease}
-.mcard.is-in .mcard__img{transition:opacity .9s ease,filter .9s ease}
 .mcard__img{transition:opacity .35s,filter .35s,transform .35s}
 .mcard h3{margin:0;font:500 16px/1.2 "Suisse Intl","Helvetica Neue",Arial,sans-serif;color:#fff}
 .mcard p{margin:0;font:400 13px/1.4 "Suisse Intl","Helvetica Neue",Arial,sans-serif;color:rgba(255,255,255,.8)}
@@ -171,48 +167,37 @@ M.forEach((m,i)=>{const b=document.createElement("button");b.setAttribute("role"
 // Mission card transition: a cloud of smoke in the brand glow colours rolls in, then blows away; new content fades in after it
 const smoke=(()=>{const c=document.getElementById("mFx"),gl=c&&c.getContext("webgl",{premultipliedAlpha:true,alpha:true}),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
  if(!gl||still)return{on:false,play(){}};
- const FS=`precision mediump float;uniform vec2 R;uniform float T,S;
- // same palette and saturation as the button / table glow (glow.js)
+ // same inner contour glow as the contact CTA (assets/js/glow.js); uGain fades it 0 -> 1 -> 0
+ const FS=`precision highp float;uniform vec2 uRes;uniform float uTime,uK,uSeed,uGain,uSat;const float PI=3.14159265;
  vec3 pal(float s){s=fract(s);vec3 c0=vec3(.48,.90,.75),c1=vec3(.10,.62,.45),c2=vec3(.08,.70,.66),c3=vec3(.20,.58,.86),c4=vec3(.36,.46,.92);float x=s*5.;
-  vec3 c=x<1.?mix(c0,c1,x):x<2.?mix(c1,c2,x-1.):x<3.?mix(c2,c3,x-2.):x<4.?mix(c3,c4,x-3.):mix(c4,c0,x-4.);float L=dot(c,vec3(.299,.587,.114));return clamp(mix(vec3(L),c,1.35),0.,1.);}
- void main(){vec2 uv=gl_FragCoord.xy/R;float asp=R.x/R.y;
-  float rise=smoothstep(0.,.45,T),fall=smoothstep(.5,1.,T);
-  float front=rise*1.5-.25;
-  // milky haze: rolls up from the bottom with a soft wavy front, then parts from the centre to the sides
-  float fr=front+.05*sin(uv.x*5.+T*3.+S)+.03*sin(uv.x*9.-T*4.);
-  float dx=sqrt((uv.x-.5)*(uv.x-.5)*4.+.04);float clr=smoothstep(fall*1.6-.55,fall*1.6,dx);
-  float veil=smoothstep(fr,fr-.3,uv.y)*clr;
-  veil*=.78+.22*sin(uv.x*3.1+uv.y*2.3+T*2.+S)*sin(uv.y*2.7-T*1.5+S*.5);
-  vec2 c=(uv-.5)*vec2(asp,1.);float ang=atan(c.y,c.x)/6.2832+.5;
-  vec2 q=min(uv,1.-uv)*vec2(asp,1.);float e=-log(exp(-q.x*12.)+exp(-q.y*12.))/12.+.06;
-  float wob=.025*sin(ang*6.2832*2.+T*5.+S)+.02*sin(ang*6.2832*3.-T*4.);
-  float reach=.04+.2*max(rise*(1.-fall*.85),veil*.7)+wob*.7;
-  float rim=smoothstep(reach,0.,e);rim=rim*rim*(3.-2.*rim);
-  rim*=(1.-fall*fall)*max(step(.5,T),smoothstep(front+.5,front-.05,uv.y));
-  vec3 col=pal(ang*2.-T*.6+S*.1)*.8;
-  vec3 hz=mix(pal(uv.x*.5+uv.y*.35-T*.3+S*.1),vec3(.85,.92,.94),.5)*.85;
-  // soft inner shadow just inside the glow, so the light sits on a dark falloff
-  float sh=smoothstep(reach*2.2,reach*.7,e)*(1.-fall*fall)*max(step(.5,T),smoothstep(front+.5,front-.05,uv.y));
-  float ga=rim*.55,ha=min(veil*.85,.82),sa=clamp(sh-rim-veil,0.,1.)*.45;
-  vec3 rgb=col*ga+hz*ha*(1.-ga);float a=clamp(ga+ha*(1.-ga)+sa*(1.-ga-ha),0.,.92);
-  gl_FragColor=vec4(rgb,a);}`;
+  if(x<1.)return mix(c0,c1,x);if(x<2.)return mix(c1,c2,x-1.);if(x<3.)return mix(c2,c3,x-2.);if(x<4.)return mix(c3,c4,x-3.);return mix(c4,c0,x-4.);}
+ void main(){vec2 p=gl_FragCoord.xy;vec2 R=uRes;vec4 D=vec4(p.x,R.x-p.x,p.y,R.y-p.y);
+  vec2 c=p-R*.5;float s=atan(c.y*R.x/R.y,c.x)/(2.*PI)+.5;
+  float I=.3+.7*pow(.5+.5*sin((s+uSeed)*2.*PI*2.-uTime*1.3),1.6)*(.8+.2*sin(uTime*.9+s*6.*PI));
+  vec4 E=exp(-D/uK)*.7+exp(-D/(uK*2.5))*.06;float g=(E.x+E.y+E.z+E.w)*.75;g*=I*uGain;
+  vec3 col=pal(s*2.-uTime*.12+uSeed);float Lm=dot(col,vec3(.299,.587,.114));col=clamp(mix(vec3(Lm),col,uSat),0.,1.);
+  float a=clamp(g,0.,1.);gl_FragColor=vec4(col*a,a);}`;
  const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o},pr=gl.createProgram();
- gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+ gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
+ if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return{on:false,play(){}};gl.useProgram(pr);
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
- const uR=gl.getUniformLocation(pr,"R"),uT=gl.getUniformLocation(pr,"T"),uS=gl.getUniformLocation(pr,"S");let t0=0,raf=0;const D=1800;
- const frame=now=>{const t=Math.min(1,(now-t0)/D);const W=Math.round(c.clientWidth),H=Math.round(c.clientHeight);if(c.width!==W||c.height!==H){c.width=W;c.height=H;gl.viewport(0,0,W,H)}
-  gl.uniform2f(uR,W,H);gl.uniform1f(uT,t);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3);raf=t<1?requestAnimationFrame(frame):0;if(t>=1){gl.clear(gl.COLOR_BUFFER_BIT)}};
- return{on:true,play(){gl.uniform1f(uS,Math.random()*50);t0=performance.now();if(!raf)raf=requestAnimationFrame(frame)},seek(t){t0=performance.now()-t*D;cancelAnimationFrame(raf);raf=0;const W=c.width||1;frame(performance.now());cancelAnimationFrame(raf);raf=0}};
+ const u=n=>gl.getUniformLocation(pr,n),dpr=Math.min(2,devicePixelRatio||1);let t0=0,raf=0;const D=1500;
+ // envelope: content fades out (0-.3), glow fades in (.15-.45), holds, fades out (.55-.95) while the next content fades in
+ const env=t=>{const a=Math.min(1,Math.max(0,(t-.15)/.3)),b=Math.min(1,Math.max(0,(t-.55)/.4)),e=x=>x*x*(3-2*x);return e(a)*(1-e(b))};
+ const frame=now=>{const t=Math.min(1,(now-t0)/D);const W=Math.round(c.clientWidth*dpr),H=Math.round(c.clientHeight*dpr);if(c.width!==W||c.height!==H){c.width=W;c.height=H;gl.viewport(0,0,W,H)}
+  gl.uniform2f(u("uRes"),W,H);gl.uniform1f(u("uTime"),now/1e3);gl.uniform1f(u("uK"),11*dpr);gl.uniform1f(u("uGain"),env(t));gl.uniform1f(u("uSat"),1.);
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3);raf=t<1?requestAnimationFrame(frame):0;if(t>=1)gl.clear(gl.COLOR_BUFFER_BIT)};
+ return{on:true,play(){gl.uniform1f(u("uSeed"),Math.random());t0=performance.now();if(!raf)raf=requestAnimationFrame(frame)},seek(t){t0=performance.now()-t*D;cancelAnimationFrame(raf);raf=0;frame(performance.now());cancelAnimationFrame(raf);raf=0}};
 })();
 function select(i){if(i===sel&&switchT)return;sel=i;switchT=performance.now()/1e3;[...tabs.children].forEach((b,j)=>b.setAttribute("aria-selected",j===i));
- const mc=document.getElementById("mcard"),fx=smoke.on&&!!select.ready;select.ready=1;if(fx)smoke.play();mc.classList.remove("is-in","is-hide");mc.classList.add("is-swap");const h0=mc.offsetHeight;mc.style.height=h0+"px";setTimeout(()=>{const m=M[i];mc.classList.add("is-hide");
+ const mc=document.getElementById("mcard"),fx=smoke.on&&!!select.ready;select.ready=1;if(fx)smoke.play();mc.classList.remove("is-in");mc.classList.add("is-swap");const h0=mc.offsetHeight;mc.style.height=h0+"px";setTimeout(()=>{const m=M[i];
   document.getElementById("mImg").innerHTML=m.img?`<img src="${m.img}" alt="${m.tab}">`:`<i>Render</i>`;
   document.getElementById("mT").textContent=m.hidden?"Undisclosed":m.tab;document.getElementById("mD").textContent=m.label;
   const lp=document.getElementById("mP");lp.hidden=!(m.logo||m.hidden);document.getElementById("mL").innerHTML=m.logo?`<img src="${m.logo}" alt="">`:m.hidden?'<i class="hidden-logo" aria-label="Logos not disclosed"></i><i class="hidden-logo" aria-hidden="true"></i>':"";
     mc.style.height="auto";const h1=mc.offsetHeight;mc.style.height=h0+"px";void mc.offsetHeight;mc.style.height=h1+"px";
   clearTimeout(mc._ht);mc._ht=setTimeout(()=>{mc.style.height=""},fx?900:0);
-  },fx?820:0);
- setTimeout(()=>{mc.classList.add("is-in");mc.classList.remove("is-swap","is-hide")},fx?1000:20);
+  },fx?560:0);
+ setTimeout(()=>{mc.classList.add("is-in");mc.classList.remove("is-swap")},fx?820:20);
  pill.style.opacity=0;setTimeout(()=>{const m=M[i];pillT.textContent=m.label;pillL.innerHTML=m.logo?`<img src="${m.logo}" alt="">`:"";pillPos=null},250)}
 select(0);
 const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*dpr,(e.clientY-r.top)*dpr]};
