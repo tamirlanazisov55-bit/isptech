@@ -667,3 +667,6 @@ html.is-scrolled body::before{opacity:1}
 .icon-btn .btn__arrow{width:16px;height:16px}
 .icon-btn--prev .btn__arrow{transform:scaleX(-1)}
 .post__go .btn__arrow{width:14px;height:14px}.icon-btn{color:var(--white)}
+/* Light button arrow: recolour while it is blurred out (like the letters), not before */
+.btn--light.has-glow .btn__arrow{background-color:#000;transition:background-color .45s ease}
+.btn--light.has-glow:hover .btn__arrow{background-color:#fff;transition:background-color 0s linear calc(var(--tb,0s) + .3s)}
