@@ -299,34 +299,3 @@ document.querySelectorAll('.hero__logo-link img, .footer__brand img').forEach(as
   } catch (e) { /* keep the <img> */ }
 });
 
-// Custom cursor: the ISP Tech satellite (logo arrowhead), grows slightly over clickable things
-(() => {
-  if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-  const c = document.createElement('div'); c.className = 'sat-cursor'; c.setAttribute('aria-hidden', 'true');
-  c.innerHTML = '<svg viewBox="0 0 16 20" width="18" height="22" overflow="visible"><path stroke="#fff" stroke-width="2.4" stroke-linejoin="round" d="M1.44836 8.15575C1.34789 7.80465 1.51967 7.4312 1.85031 7.28187L13.4482 2.04399C13.9552 1.81502 14.5147 2.22501 14.4574 2.78349L13.0191 16.7961C12.9774 17.2025 12.6151 17.4971 12.2148 17.45L4.29997 16.5203C4.01257 16.4865 3.77371 16.282 3.69323 16.0007L1.44836 8.15575Z" fill="#fff"/></svg>';
-  document.body.append(c); document.documentElement.classList.add('has-sat-cursor');
-  const CLICK = 'a,button,[role=tab],label,select,summary,.post,[data-orb],.tab,input[type=submit]';
-  let x = -100, y = -100, raf = 0;
-  const put = () => { raf = 0; c.style.transform = `translate3d(${x}px,${y}px,0)`; };
-  addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; c.classList.add('is-on'); c.classList.toggle('is-link', !!e.target.closest(CLICK)); raf ||= requestAnimationFrame(put); }, { passive: true });
-  document.addEventListener('mouseleave', () => c.classList.remove('is-on'));
-  addEventListener('blur', () => c.classList.remove('is-on'));
-  addEventListener('mousedown', () => c.classList.add('is-down')); addEventListener('mouseup', () => c.classList.remove('is-down'));
-  // same-origin iframes (globe) are part of the page: drive the same cursor from inside them
-  const hook = f => { try {
-    const d = f.contentDocument; if (!d || d.__satHooked) return; d.__satHooked = true;
-    const st = d.createElement('style'); st.textContent = '*{cursor:none!important}'; d.head.append(st);
-    d.addEventListener('mousemove', e => { const r = f.getBoundingClientRect(), k = r.width / (d.documentElement.clientWidth || r.width); x = r.left + e.clientX * k; y = r.top + e.clientY * k; c.classList.add('is-on'); c.classList.toggle('is-link', !!(e.target.closest && (e.target.closest(CLICK) || e.target.closest('.hov')))); raf ||= requestAnimationFrame(put); }, { passive: true });
-    d.addEventListener('mousedown', () => c.classList.add('is-down')); d.addEventListener('mouseup', () => c.classList.remove('is-down'));
-  } catch (e) {} };
-  document.querySelectorAll('iframe').forEach(f => { f.addEventListener('load', () => hook(f)); hook(f); });
-})();
-
-// Solutions: hovering a card makes the background plume flare up
-(() => {
-  const bg = document.querySelector('.products__gl');
-  document.querySelectorAll('.sol').forEach(c => {
-    c.addEventListener('mouseenter', () => bg && window.ISPPlume && window.ISPPlume.boost(bg, 1));
-    c.addEventListener('mouseleave', () => bg && window.ISPPlume && window.ISPPlume.boost(bg, 0));
-  });
-})();
