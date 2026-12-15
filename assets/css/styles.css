@@ -655,10 +655,10 @@ html.has-sat-cursor,html.has-sat-cursor *{cursor:none!important}
 .number__sign{margin-right:.12em}
 /* Sticky header: logo and nav stay on top while scrolling, logo shrinks */
 .hero__logo,.nav{position:fixed;z-index:50}
-.hero__logo{transition:width .5s cubic-bezier(.22,1,.36,1),height .5s cubic-bezier(.22,1,.36,1),top .5s cubic-bezier(.22,1,.36,1)}
-.nav{transition:top .5s cubic-bezier(.22,1,.36,1)}
-html.is-scrolled .hero__logo{width:89px;height:64px;top:20px}
-html.is-scrolled .nav{top:20px}
-@media (max-width:767px){html.is-scrolled .hero__logo{width:64px;height:46px;top:16px}html.is-scrolled .nav{top:16px}}
+.hero__logo{transform-origin:0 0;transition:transform .7s cubic-bezier(.65,0,.35,1);will-change:transform}
+.nav{transition:transform .7s cubic-bezier(.65,0,.35,1)}
+html.is-scrolled .hero__logo{transform:translateY(-15px) scale(.553)}
+html.is-scrolled .nav{transform:translateY(-10px)}
+@media (max-width:767px){html.is-scrolled .hero__logo{transform:translateY(-4px) scale(.64)}html.is-scrolled .nav{transform:translateY(-4px)}}
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:120px;z-index:49;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.75),rgba(0,0,0,0));opacity:0;transition:opacity .5s ease}
 html.is-scrolled body::before{opacity:1}
