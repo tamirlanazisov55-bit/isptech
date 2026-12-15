@@ -274,7 +274,7 @@ document.querySelectorAll('.tabs').forEach(l => { const a = l.querySelector('.ta
   // Count-up for stat numbers
   const cio = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; cio.unobserve(e.target);
-    const el = e.target, src = el.textContent, m = src.match(/(\d[\d.]*)/); if (!m) return;
+    const tn = [...e.target.childNodes].find(n => n.nodeType === 3 && /\d/.test(n.textContent)); if (!tn) return; const el = tn, src = el.textContent, m = src.match(/(\d[\d.]*)/); if (!m) return;
     const raw = m[1], n = parseInt(raw.replace(/\./g, ''), 10); if (n >= 1900 && n <= 2100) return;
     const fmt = v => raw.includes('.') ? Math.round(v).toLocaleString('de-DE') : String(Math.round(v));
     const t0 = performance.now(), D = 1600;
@@ -299,3 +299,5 @@ document.querySelectorAll('.hero__logo-link img, .footer__brand img').forEach(as
   } catch (e) { /* keep the <img> */ }
 });
 
+// Sticky header: shrink the logo once the page is scrolled
+(() => { const r = document.documentElement, on = () => r.classList.toggle('is-scrolled', scrollY > 40); addEventListener('scroll', on, { passive: true }); on(); })();

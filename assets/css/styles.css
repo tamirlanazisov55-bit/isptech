@@ -582,7 +582,7 @@ html.has-sat-cursor,html.has-sat-cursor *{cursor:none!important}
 .btn--light.has-glow:hover{background-color:rgba(0,0,0,.2);color:#fff;box-shadow:var(--glass-btn-edge)}
 .btn--light.has-glow svg.dots [fill="black"]{transition:fill .45s ease}
 .btn--light.has-glow:hover svg.dots [fill="black"]{fill:#fff}
-.btn--light.has-glow:hover img[src*="arrow-right-dots"]{filter:invert(1)}
+.btn--light.has-glow img[src*="arrow-right-dots"]{transition:filter .2s ease}.btn--light.has-glow:hover img[src*="arrow-right-dots"]{filter:invert(1)}
 
 /* Client edits 15.12 */
 .tag,.tab,.btn,.nav__group a{letter-spacing:.02em}
@@ -629,10 +629,6 @@ html.has-sat-cursor,html.has-sat-cursor *{cursor:none!important}
 .sol:hover .sol__visual img{transform:scale(1.08) translate(1.5%,-1.5%)}
 .sol[data-sol="0"] .sol__visual img{object-fit:contain}
 .sol__body{display:flex;flex-direction:column;gap:var(--s16);padding:0 var(--s32) var(--s32);flex:1}
-.sol__top{display:flex;flex-direction:column;gap:var(--s8);padding-bottom:var(--s16);border-bottom:var(--hairline) solid var(--white-32)}
-.sol__cat{font-size:14px;line-height:1.4;color:var(--white-80)}
-.sol__range{font-weight:400;font-size:36px;line-height:1;letter-spacing:-.02em}
-.sol__unit{font-size:14px;color:var(--white-50)}
 .sol__list{list-style:none;display:flex;flex-direction:column;gap:var(--s8);flex:1}
 .sol__list li{position:relative}
 .sol__cta{align-self:flex-start;margin-top:var(--s8)}
@@ -646,5 +642,22 @@ html.has-sat-cursor,html.has-sat-cursor *{cursor:none!important}
 /* Arrow-only buttons: same glow as the main buttons; arrows slide out and back in on hover */
 .icon-btn.has-glow{position:relative;isolation:isolate;overflow:hidden}
 .icon-btn.has-glow>:not(.btn-glow){position:relative;z-index:1}
-.btn.is-anim>img,.icon-btn.is-anim>img,.post.is-anim .post__go>img{animation:arrowswap .9s cubic-bezier(.22,1,.36,1) both}
-@keyframes arrowswap{0%{opacity:1;translate:0;filter:blur(0)}33%{opacity:0;translate:8px 0;filter:blur(3px)}34%{opacity:0;translate:-8px 0;filter:blur(3px)}100%{opacity:1;translate:0;filter:blur(0)}}
+.btn.is-anim>img,.icon-btn.is-anim>img,.post.is-anim .post__go>img{animation:arrowswap .55s cubic-bezier(.4,0,.2,1) both}
+@keyframes arrowswap{0%{opacity:1;translate:0}40%{opacity:0;translate:8px 0}41%{opacity:0;translate:-8px 0}100%{opacity:1;translate:0}}
+/* Solutions card hierarchy: 1 spacecraft type, 2 thrust range (both over the photo), 3 product */
+.sol__visual::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.6),rgba(0,0,0,0) 35%,rgba(0,0,0,0) 70%,rgba(0,0,0,.6))}
+.sol__cat{position:absolute;left:var(--s24);top:var(--s24);right:var(--s24);z-index:1;font-size:24px;line-height:1.2}
+.sol__range{position:absolute;left:var(--s24);bottom:var(--s24);z-index:1;font-size:20px;line-height:1;font-weight:400;letter-spacing:-.01em}
+.sol__unit{font-size:14px;color:var(--white-50);margin-left:4px}
+.sol__name{font-weight:500}
+@media (max-width:767px){.sol__cat{font-size:20px;left:var(--s16);top:var(--s16)}.sol__range{left:var(--s16);bottom:var(--s16)}}
+.number__sign{margin-right:.12em}
+/* Sticky header: logo and nav stay on top while scrolling, logo shrinks */
+.hero__logo,.nav{position:fixed;z-index:50}
+.hero__logo{transition:width .5s cubic-bezier(.22,1,.36,1),height .5s cubic-bezier(.22,1,.36,1),top .5s cubic-bezier(.22,1,.36,1)}
+.nav{transition:top .5s cubic-bezier(.22,1,.36,1)}
+html.is-scrolled .hero__logo{width:89px;height:64px;top:20px}
+html.is-scrolled .nav{top:20px}
+@media (max-width:767px){html.is-scrolled .hero__logo{width:64px;height:46px;top:16px}html.is-scrolled .nav{top:16px}}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:120px;z-index:49;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.75),rgba(0,0,0,0));opacity:0;transition:opacity .5s ease}
+html.is-scrolled body::before{opacity:1}
