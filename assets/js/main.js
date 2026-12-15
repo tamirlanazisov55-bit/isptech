@@ -141,7 +141,8 @@ function scroller(root, sc, items, onActive) {
 }
 document.querySelectorAll('[data-carousel]').forEach(root => {
   const sc = root.querySelector('.carousel');
-  scroller(root, sc, [...sc.querySelector('[data-track]').children]);
+  const items = [...sc.querySelector('[data-track]').children];
+  scroller(root, sc, items, root.classList.contains('hardware') ? i => items.forEach((it, j) => it.classList.toggle('is-active', j === i)) : null);
 });
 
 // Dotted icons: inline the SVG so each dot can pulse (diagonal wave)

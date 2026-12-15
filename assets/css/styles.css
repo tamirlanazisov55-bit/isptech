@@ -260,7 +260,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .quote blockquote{min-height:200px;font-weight:500;font-size:24px;line-height:1.2;letter-spacing:-.12px}
 .person{display:flex;align-items:center;gap:var(--s16)}
 .person img{width:56px;height:56px}
-.person>img:first-child{width:96px;height:96px;border-radius:var(--r-button);object-fit:cover}
+.person>img:first-child{width:72px;height:72px;border-radius:var(--r-button);object-fit:cover}
 .quote__icon{width:40px;height:40px;opacity:.7}
 .person>div{display:flex;flex-direction:column;gap:var(--s8)}
 .person .name{font-weight:500;font-size:20px;line-height:1.4}
@@ -589,15 +589,9 @@ html.has-sat-cursor,html.has-sat-cursor *{cursor:none!important}
 /* Client edits 15.12 */
 .tag,.tab,.btn,.nav__group a{letter-spacing:.02em}
 .kpis>.gas,.kpis__hl{display:none}
-#team{padding-left:var(--s10);padding-right:var(--s10)}
-.team__media{height:auto;aspect-ratio:16/9;max-height:calc(100vh - 20px);min-height:560px;overflow:hidden;border-radius:var(--r-card)}
-.team__media>img{left:0;top:0;width:100%;height:100%;transform:none;border-radius:0}
-.team__bar{padding:var(--s32) calc(var(--px,120px) - 10px) 48px;align-items:flex-end}
-.whyus__panel{min-height:0}
 .whyus__copy>div{padding-right:0}
 .whyus__panel .text{font-size:20px;line-height:1.45}
-@media (max-width:1199px){.team__bar{padding:var(--s32)}.team__media{aspect-ratio:auto}}
-@media (max-width:767px){.whyus__panel .text{font-size:16px}.person>img:first-child{width:72px;height:72px}.team__bar{padding:0 16px 16px}}
+@media (max-width:767px){.whyus__panel .text{font-size:16px}.person>img:first-child{width:64px;height:64px}}
 /* 05 Hardware carousel: one large photo, the next one peeks from the right; title only */
 .hardware .head__copy{display:flex;flex-direction:column;gap:var(--s24);max-width:520px}
 .hardware .benefits__head .h2{width:auto}
@@ -609,3 +603,22 @@ html.has-sat-cursor,html.has-sat-cursor *{cursor:none!important}
 .hw figcaption{position:absolute;left:var(--s32);bottom:var(--s32);z-index:1}
 .hw:hover img{transform:scale(1.03)}
 @media (max-width:767px){.hw{width:calc(100vw - 2 * var(--gx) - 40px);aspect-ratio:4/5}.hw figcaption{left:var(--s16);bottom:var(--s16)}}
+
+/* Fixes after review 15.12 */
+.btn,.tab,.nav__group a{text-transform:none;letter-spacing:0}
+/* quotes: photo on top, name + logo underneath */
+.person{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;row-gap:var(--s16)}
+.person>img:first-child{grid-column:1/-1}
+/* hardware: cards snap to the grid, the rest dimmed and blurred */
+.hw{width:min(792px, calc(100vw - 2 * var(--gx) - 40px));aspect-ratio:16/10}
+.hardware .carousel__track{padding-right:calc(min(1200px, 100vw - 2 * var(--gx)) - min(792px, 100vw - 2 * var(--gx) - 40px))}
+.hw{transition:filter .6s ease,opacity .6s ease}
+.hw:not(.is-active){filter:brightness(.45) blur(3px)}
+/* agility: one fixed frame height for every tab */
+.whyus__body{display:grid;grid-template-columns:294px 1fr;gap:var(--s8)}
+.whyus__body>.tabs{grid-column:1;grid-row:1}
+.whyus__body>.whyus__panel{grid-column:2;grid-row:1;min-height:420px}
+.whyus__panel[hidden]{display:flex;visibility:hidden;opacity:0}
+@media (max-width:1199px){.whyus__body{grid-template-columns:1fr}.whyus__body>.tabs{grid-row:1}.whyus__body>.whyus__panel{grid-column:1;grid-row:2;min-height:0}}
+@media (max-width:767px){.hw{aspect-ratio:4/5}.hardware .carousel__track{padding-right:40px}}
+@media (max-width:767px){.person{grid-template-columns:1fr}}
