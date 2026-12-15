@@ -152,7 +152,7 @@ document.getElementById('rndBtn').onclick=rnd;
 
 const inputs={};
 function build(){
-  let h='<h3>Colour grade</h3><div class="sw" id="sw"></div><p class="hint">Top row: globe · bottom row: planets</p><h3>Colours</h3><div class="cols">';
+  let h='<div class="acts" style="margin:0 0 20px"><button class="btn w" id="rnd2">⟳ Random plume</button></div><h3>Colour grade</h3><div class="sw" id="sw"></div><p class="hint">Top row: globe · bottom row: planets</p><h3>Colours</h3><div class="cols">';
   for(const [k,l] of COLORS)h+=`<label class="col">${l}<input type="color" data-k="${k}"></label>`;
   h+=`</div><div class="acts"><button class="btn g" id="mirror">Mirror</button></div>`;
   for(const [g,list] of PARAMS){h+=`<h3>${g}</h3>`;for(const [k,l,mi,ma,st] of list)h+=`<div class="row"><label title="${l}">${l}</label><input type="range" min="${mi}" max="${ma}" step="${st}" data-k="${k}"><output data-o="${k}"></output></div>`}
@@ -165,6 +165,7 @@ function build(){
   const pn=document.getElementById('panel');pn.innerHTML=h;
   pn.querySelectorAll('[data-k]').forEach(el=>{inputs[el.dataset.k]=el;el.addEventListener('input',()=>{state.p[el.dataset.k]=el.type==='color'?el.value:+el.value;state.pick=null;out(el.dataset.k);apply()})});
   const $=id=>document.getElementById(id);
+  $('rnd2').onclick=rnd;
   GRADES.forEach((g,i)=>{const b=document.createElement('button');b.title=g.n;b.style.background=`radial-gradient(circle at 30% 30%,${g.s[3]},${g.s[2]} 30%,${g.s[1]} 60%,${g.s[0]})`;
     b.onclick=()=>{state.grade=i;grade(state.p,i,state.p.amb>0);state.pick=null;sync()};$('sw').appendChild(b)});
   $('mirror').onclick=()=>{state.p.mirror=state.p.mirror?0:1;state.pick=null;sync()};
