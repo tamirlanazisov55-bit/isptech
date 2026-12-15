@@ -1,118 +1,162 @@
-// Gas-plume / beam backgrounds. One shader, two combinable layers:
-//  - cloud: soft swirling plume on a dark-turquoise gradient (Solutions, Agility, CTA);
-//  - beam:  glowing jet through the frame centre with shock nodes; styles horizon/meet/nozzle/ribbon (editor: /plume/).
-// Markup: <canvas data-plume="solutions"> — preset name from PRESETS, or inline JSON
-// data-plume='{"beam":1,"bang":10}', or empty + legacy data-cx/cy/ang/len.
+// Gas-plume backgrounds and jets. One shader, two combinable layers:
+//  - cloud: soft swirling plume on a dark-turquoise gradient (current Solutions, Agility, CTA);
+//  - jet:   planets-style plume — simplex flow texture, colour ramp, veins, particles, shock nodes;
+//           works as a lone jet (amb 0) or as a full background (amb > 0). Editor: /plume/.
+// Markup: <canvas data-plume="solutions"> — preset name from PRESETS, or inline JSON data-plume='{"jet":1,...}'.
 // Overrides saved in the editor ("Apply on site") live in localStorage 'isp-plume-live' {name: params}.
 (() => {
   const DEFAULTS = {
-    speed: 1, bright: 1, grain: 1,
+    speed: 1, grain: 1,
+    // cloud layer
+    cloud: 1, cx: .5, cy: 1, ang: 90, len: 1, haze: 1,
     bg0: '#010506', bg1: '#031313', c1: '#1a8c85', c2: '#8cf2db', c3: '#ebfff7',
-    haze: 1,
-    // cloud
-    cloud: 1, cx: .5, cy: 1, ang: 90, len: 1, swirl: 1, cwidth: 1, cshock: 1,
-    // beam: through the frame centre; pos = share of the length before the centre; mirror = two jets meeting
-    beam: 0, bang: 0, blen: 1.35, pos: .55, mirror: 0, b1: '#1d7a55', b2: '#13806a', b3: '#19f0c0',
-    bw0: .12, bw1: .006, taper: .8, tip: .25, stripes: 6, stripeAmt: .6, hollow: .5, turb: .25, core: .5, tail: .5,
-    fan: .6, fanW: 2.6, head: 0, shocks: 2, sStart: .71, sGap: .16, sSize: .045, sBright: 1.3, sDecay: .55, chev: 0, flicker: .25
+    // jet layer: passes through the frame centre; jpos = share of the length before the centre
+    jet: 0, jang: 0, jlen: 1.35, jpos: .55, mirror: 0,
+    w0: .09, spread: -.85, soft: 1.6, tip: .3, head: 0, chev: 0, halo: .35, core: .5,
+    scale: 1.2, warp: 1.2, detail: 4, contrast: .6, stretch: 6,
+    lineFreq: 14, lineSharp: 8, accAmt: .25,
+    nodes: 1, nodeN: 2, nodePos: .72, nodeGap: .14,
+    specks: .12, speckSize: 1, speckAmt: .6,
+    expo: .65, gamma: 1.25, glow: .35, amb: 0, flow: 1,
+    k0: '#c8fff0', k1: '#19f0c0', k2: '#0d6a4c', k3: '#000000', acc: '#8ff7da'
   };
+  const JET = { cloud: 0, jet: 1 };
   const PRESETS = {
     solutions: { cx: -.12, cy: .95, ang: 18, len: 1.7 },
     agility: { cx: 1.1, cy: 1.05, ang: 155, len: 1.6 },
     cta: { cx: .5, cy: -.1, ang: -90, len: .9 },
-    // beam styles (refs from Tamirlan, 15.12)
-    horizon: { cloud: 0, beam: 1, haze: 0, bg0: '#000000', bg1: '#03120c', bright: .8 },
-    meet: { cloud: 0, beam: 1, haze: 0, bg0: '#000000', bg1: '#020c08', bright: .8, mirror: 1, blen: .62, pos: 1.1, bw0: .1, bw1: .005,
-      b1: '#2a8c63', b2: '#1f8a6a', b3: '#5fd8b0', sStart: .72, sGap: .15, sSize: .05, sBright: .7, fan: .9, fanW: 2.2, hollow: .3 },
-    nozzle: { cloud: 0, beam: 1, haze: 0, bg0: '#000000', bg1: '#010409', bright: .55, blen: .9, pos: .47, bw0: .28, bw1: .006, taper: .5,
-      b1: '#46b8b8', b2: '#2a5c9c', b3: '#7ab8ff', head: .8, chev: .6, sStart: .7, sGap: .14, sSize: .03, sBright: .7, sDecay: .6,
-      stripes: 2, stripeAmt: .3, hollow: 0, fan: .4, fanW: 1.4, core: .8, turb: .15 },
-    ribbon: { cloud: 0, beam: 1, haze: 0, bg0: '#000000', bg1: '#02080a', bright: .6, bang: 18, blen: 1.7, pos: .55, bw0: .035, bw1: .012, taper: 1,
-      b1: '#1e6b4a', b2: '#5a9cff', b3: '#4fd38f', shocks: 0, stripes: 3, stripeAmt: .5, hollow: 0, fan: .9, fanW: 4.5, core: .6, tip: .35, turb: .1, tail: 0 }
+    // jet styles (refs from Tamirlan, 15.12)
+    horizon: { ...JET },
+    meet: { ...JET, mirror: 1, jlen: .62, jpos: 1.1, w0: .1, nodePos: .74, k1: '#5fe0b4', k2: '#1a6e50', accAmt: .2 },
+    nozzle: { ...JET, jlen: .9, jpos: .47, w0: .16, spread: -.9, head: .7, chev: .35, expo: .5, nodePos: .7, nodeGap: .14, soft: 1.6,
+      k0: '#d8ecff', k1: '#6fb0ff', k2: '#1d4a86', acc: '#9fd0ff', contrast: .4, accAmt: .15, specks: .05 },
+    ribbon: { ...JET, jang: 18, jlen: 1.7, w0: .04, expo: .55, halo: .6, gamma: 1, spread: -.5, nodes: 0, k0: '#d6f5ff', k1: '#5a9cff', k2: '#1e6b4a', acc: '#7fe0b0',
+      stretch: 5, lineFreq: 20, accAmt: .35, glow: .25 },
+    smoke: { ...JET, jang: 25, jlen: 1.8, jpos: .62, w0: .1, spread: .8, soft: 1.4, nodes: 0, amb: .6, head: .3,
+      k0: '#bff7e6', k1: '#3fb8a0', k2: '#0b4a44', k3: '#020a0a', acc: '#8cf2db', scale: .8, warp: 2, contrast: .9, expo: .6,
+      lineFreq: 9, accAmt: .2, specks: .08, flow: .6 }
   };
-  const NUM = Object.keys(DEFAULTS).filter(k => typeof DEFAULTS[k] === 'number');
+  const COLS = Object.keys(DEFAULTS).filter(k => typeof DEFAULTS[k] === 'string');
+  const NUMS = Object.keys(DEFAULTS).filter(k => typeof DEFAULTS[k] === 'number');
   const hex = h => { const n = parseInt(String(h).replace('#', ''), 16) || 0; return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
   const live = () => { try { return JSON.parse(localStorage.getItem('isp-plume-live') || '{}'); } catch (e) { return {}; } };
-  const resolve = (v, d = {}) => {
+  const resolve = v => {
     let p = {};
     if (v && v.trim().startsWith('{')) { try { p = JSON.parse(v); } catch (e) {} }
     else if (v) p = { ...(PRESETS[v] || {}), ...(live()[v] || {}) };
-    ['cx', 'cy', 'ang', 'len'].forEach(k => { if (d[k] != null && !(v && v.trim().startsWith('{'))) p[k] = +d[k]; });
     return { ...DEFAULTS, ...p };
   };
 
   const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   const FS = `precision highp float;
-uniform vec2 uR;uniform float uT,uBoost,uBright,uGrain,uHaze;
-uniform vec3 uBg0,uBg1,uC1,uC2,uC3;
-uniform float uCloud,uLen,uSwirl,uCW,uCShock;uniform vec2 uSrc,uDir;
-uniform float uBeam,uBLen,uW0,uW1,uTaper,uTip,uStripes,uStripeAmt,uHollow,uTurb,uCore,uTail,uFan,uFanW;
-uniform float uShocks,uSStart,uSGap,uSSize,uSBright,uSDecay,uFlicker,uPos,uMirror,uHead,uChev;uniform vec2 uBDir;uniform vec3 uB1,uB2,uB3;
+uniform vec2 uR,u_dir,u_jdir;uniform float uT,uBoost;
+uniform float ${NUMS.map(k => 'u_' + k).join(',')};
+uniform vec3 ${COLS.map(k => 'u_' + k).join(',')};
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-float fbm(vec2 p){float s=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int k=0;k<5;k++){s+=a*n(p);p=m*p;a*=.5;}return s;}
+float fbm2(vec2 p){float s=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int k=0;k<5;k++){s+=a*n(p);p=m*p;a*=.5;}return s;}
+vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}
+vec4 mod289(vec4 x){return x-floor(x*(1./289.))*289.;}
+vec4 perm(vec4 x){return mod289(((x*34.)+1.)*x);}
+vec4 tis(vec4 r){return 1.79284291400159-.85373472095314*r;}
+float snoise(vec3 v){
+ const vec2 C=vec2(1./6.,1./3.);const vec4 D=vec4(0.,.5,1.,2.);
+ vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);
+ vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.-g;vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);
+ vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;
+ i=mod289(i);
+ vec4 p=perm(perm(perm(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));
+ float n_=.142857142857;vec3 ns=n_*D.wyz-D.xzx;
+ vec4 j=p-49.*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.*x_);
+ vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 hh=1.-abs(x)-abs(y);
+ vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);
+ vec4 s0=floor(b0)*2.+1.;vec4 s1=floor(b1)*2.+1.;vec4 sh=-step(hh,vec4(0.));
+ vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+ vec3 p0=vec3(a0.xy,hh.x);vec3 p1=vec3(a0.zw,hh.y);vec3 p2=vec3(a1.xy,hh.z);vec3 p3=vec3(a1.zw,hh.w);
+ vec4 nr=tis(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));p0*=nr.x;p1*=nr.y;p2*=nr.z;p3*=nr.w;
+ vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.);m=m*m;
+ return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
+}
+float fbm(vec3 p,float oct){
+ float s=0.,a=.5,nn=0.;
+ for(int i=0;i<7;i++){if(float(i)>=oct)break;s+=a*snoise(p);nn+=a;p=p*2.03+vec3(1.7,9.2,3.1);a*=.5;}
+ return s/nn;
+}
+vec3 ramp(float t){
+ vec3 c=mix(u_k3,u_k2,smoothstep(0.,.4,t));
+ c=mix(c,u_k1,smoothstep(.4,.72,t));
+ return mix(c,u_k0,smoothstep(.72,1.,t));
+}
 void main(){
  vec2 uv=gl_FragCoord.xy/uR;float asp=uR.x/uR.y;
  float t=uT*.045;
- vec2 q=(uv-uSrc)*vec2(asp,1.);
- vec3 c=mix(uBg0,uBg1,smoothstep(1.2,-.2,length(q)));
- vec3 L=vec3(0.);
- if(uCloud>0.){
-  vec2 d=normalize(uDir),nrm=vec2(-d.y,d.x);
-  float along=dot(q,d)/uLen,across=dot(q,nrm)/uLen;
+ vec3 c=vec3(0.);
+ if(u_cloud>0.){
+  vec2 q=(uv-vec2(u_cx,1.-u_cy))*vec2(asp,1.);
+  vec2 d=normalize(u_dir),nrm=vec2(-d.y,d.x);
+  float along=dot(q,d)/u_len,across=dot(q,nrm)/u_len;
   vec2 pc=vec2(across*2.2,along*1.6-t*1.4);
-  vec2 w=vec2(fbm(pc*1.3+vec2(0.,t)),fbm(pc*1.3+vec2(5.2,1.3-t)))*uSwirl;
-  float sm=fbm(pc*1.1+2.4*w+vec2(t*.3,0.));
-  float sw=fbm(pc*2.6+3.2*w-vec2(0.,t*1.6));
-  float width=(.10+.55*max(along,0.))*uCW;
+  vec2 w=vec2(fbm2(pc*1.3+vec2(0.,t)),fbm2(pc*1.3+vec2(5.2,1.3-t)));
+  float sm=fbm2(pc*1.1+2.4*w+vec2(t*.3,0.));
+  float sw=fbm2(pc*2.6+3.2*w-vec2(0.,t*1.6));
+  float width=.10+.55*max(along,0.);
   float cone=exp(-pow(across/width,2.))*smoothstep(-.06,.12,along)*exp(-max(along,0.)*.75);
   float body=cone*(.35+1.1*sm*sm)+.18*cone*sw;
-  float core=exp(-pow(across/((.03+.12*max(along,0.))*uCW),2.))*exp(-max(along,0.)*3.)*smoothstep(-.03,.05,along);
-  float haze=fbm(q*1.4+vec2(t*.6,-t*.4)+1.7*w);
-  c+=uC1*haze*haze*.16*uHaze*uCloud;
-  vec3 l=uC1*body*(.75+.5*uBoost)+uC2*pow(body,2.2)*(.55+.6*uBoost)+uC3*core*(.45+.5*uBoost);
-  l+=uC2*pow(.5+.5*cos(along*38.-t*2.),6.)*core*.6*uCShock;
-  L+=l*uCloud;
+  float core=exp(-pow(across/(.03+.12*max(along,0.)),2.))*exp(-max(along,0.)*3.)*smoothstep(-.03,.05,along);
+  float haze=fbm2(q*1.4+vec2(t*.6,-t*.4)+1.7*w);
+  vec3 l=mix(u_bg0,u_bg1,smoothstep(1.2,-.2,length(q)))+u_c1*haze*haze*.16*u_haze;
+  l+=u_c1*body*(.75+.5*uBoost)+u_c2*pow(body,2.2)*(.55+.6*uBoost)+u_c3*core*(.45+.5*uBoost);
+  l+=u_c2*pow(.5+.5*cos(along*38.-t*2.),6.)*core*.6;
+  c+=l*u_cloud;
  }
- if(uBeam>0.){
+ if(u_jet>0.){
+  float tt=t*u_flow*4.;
   vec2 bq=(uv-.5)*vec2(asp,1.);
-  vec2 bd=normalize(uBDir),bn=vec2(-bd.y,bd.x);
-  float s=dot(bq,bd);if(uMirror>.5)s=-abs(s);
-  float a=(s+uBLen*uPos)/uBLen,cr=dot(bq,bn),ac=clamp(a,0.,1.);
-  vec3 col=ac<.5?mix(uB1,uB2,ac*2.):mix(uB2,uB3,ac*2.-1.);
-  float wA=max(mix(uW0,uW1,pow(clamp((a+.2)/1.2,0.,1.),uTaper)),.002)*(1.+.35*uBoost);
-  float wob=(fbm(vec2(a*2.5-t*3.,t*.7+cr*2.))-.5)*uTurb*wA*2.;
-  float cn=(cr+wob)/wA;
-  float env=smoothstep(-.2,.02,a)*(1.-smoothstep(1.-uTip,1.,a));
-  float st=fbm(vec2(cn*uStripes*.5,a*1.5-t*8.));
-  float body=exp(-cn*cn*1.5)*mix(1.,.3+1.4*st,uStripeAmt);
-  body*=1.-uHollow*exp(-cn*cn*10.)*(1.-ac);
-  float core=exp(-cn*cn*28.)*smoothstep(.15,.75,a)*uCore;
-  float tail=exp(-pow(cr/.0035,2.))*smoothstep(-.1,.2,a)*(1.-smoothstep(1.,1.12,a))*uTail;
-  float fw=uW0*uFanW*(1.-ac*.6)+.01;
-  float rays=n(vec2(cr/(abs(a)+.35)*9.,t*.8))*.6+.4;
-  float fan=exp(-pow(cr/fw,2.))*smoothstep(-.3,.05,a)*(1.-smoothstep(.1,1.,a))*rays*uFan;
-  float hd=uHead*exp(-pow((a-.06)/.12,2.)-pow((cr+wob*.5)/(uW0*.8),2.))*(.85+.15*n(vec2(t*6.,1.)));
-  float sh=0.,amp=1.;
-  for(int i=0;i<8;i++){
-   if(float(i)>=uShocks)break;
-   float p=uSStart+float(i)*uSGap;
-   float fl=1.+uFlicker*(n(vec2(t*40.+float(i)*7.3,float(i)))-.5)*2.;
-   float dx=(a-p+uChev*abs(cr)/uBLen*1.5)/uSSize,dy=cr/(wA*(.9+uChev)+.004);
-   sh+=amp*fl*exp(-dx*dx-dy*dy*2.);
-   amp*=uSDecay;
+  vec2 bd=normalize(u_jdir),bn=vec2(-bd.y,bd.x);
+  float s=dot(bq,bd);if(u_mirror>.5)s=-abs(s);
+  float a=(s+u_jlen*u_jpos)/u_jlen,cr=dot(bq,bn);
+  float sp=u_spread>0.?1.+u_spread*4.:1.+u_spread*.97;
+  float w=u_w0*mix(1.,sp,clamp((a+.1)/1.1,0.,1.2))*(1.+.3*uBoost);
+  // flow texture: coordinates follow the jet so streams stretch along it
+  vec3 tp=vec3(a*u_jlen*u_scale*6./u_stretch-tt*1.5,cr/max(w,.02)*u_scale*.35,tt*.25);
+  vec2 wv=vec2(fbm(tp,3.),fbm(tp+vec3(5.2,1.3,2.8),3.));
+  float f=fbm(tp+u_warp*vec3(wv,0.)*.8,u_detail);
+  float cn=cr/w+wv.y*u_warp*.18;
+  float body=exp(-pow(abs(cn),u_soft));
+  float env=smoothstep(-.12,.06,a)*(1.-smoothstep(1.-u_tip,1.,a));
+  float dd=body*env*max(0.,1.+u_contrast*f*1.4);
+  dd+=u_halo*exp(-pow(cr/(w*3.2+.02),2.))*env*.5;
+  dd+=u_core*exp(-cn*cn*14.)*smoothstep(-.05,.5,a)*env*(1.+.4*f);
+  dd+=u_head*exp(-pow((a-.05)/.11,2.)-cn*cn*.5)*(1.+.3*f);
+  float amp=1.;
+  for(int i=0;i<6;i++){
+   if(float(i)>=u_nodeN)break;
+   float p=u_nodePos+float(i)*u_nodeGap;
+   float dx=(a-p+u_chev*abs(cr)/u_jlen*1.5)/.04,dy=cr/(w*(.8+u_chev)+.004);
+   dd+=u_nodes*amp*exp(-dx*dx-dy*dy*1.5)*(.9+.2*snoise(vec3(tt*3.,float(i),0.)));
+   amp*=.6;
   }
-  sh*=uSBright*(1.+.6*uBoost);
-  vec3 hot=mix(mix(col,uB3,.6),vec3(1.),.15);
-  vec3 l=col*(fan*.35+body*.55)*(1.-smoothstep(.85,1.05,a)*.5);
-  l+=col*pow(body,1.6)*.75+hot*(core+sh)+col*tail*.6;
-  l=l*env+mix(uB1,uB2,.35)*hd*.45;
-  L+=l*uBeam+col*fan*.3*uBeam;
+  float amb=u_amb*(.55+.45*fbm(vec3(bq*1.1+vec2(-tt*.2,0.),tt*.1),3.))*smoothstep(1.6,.0,length(bq-bd*u_jlen*(.3-u_jpos)));
+  float v=1.-exp(-(dd+amb*.45)*u_expo*(1.+.4*uBoost));
+  float tv=pow(v,u_gamma);
+  vec3 col=ramp(tv);
+  float ln=pow(.5+.5*sin((f+.5*wv.x)*u_lineFreq+cn*.6),u_lineSharp);
+  col=mix(col,u_acc,clamp(ln*u_accAmt*smoothstep(.05,.6,v),0.,1.));
+  if(u_specks>0.){
+   vec2 g=vec2(a*u_jlen-tt*.35,cr)*28./max(u_speckSize,.2);
+   vec2 id=floor(g),fr=fract(g)-.5;
+   if(h(id+17.)<u_specks){
+    vec2 o=(vec2(h(id+3.),h(id+9.))-.5)*.5;
+    float rr=.06+.12*h(id+5.);
+    col+=u_k0*smoothstep(rr,rr*.2,length(fr-o))*u_speckAmt*smoothstep(.05,.5,v)*(.4+.6*h(id+1.));
+   }
+  }
+  col+=u_k0*pow(v,4.)*u_glow;
+  c=u_cloud>0.?c+col-u_k3:col;
  }
- c+=L*uBright;
- c+=(h(gl_FragCoord.xy+fract(uT))-.5)/255.*3.*uGrain;
- gl_FragColor=vec4(c,1.);
+ c+=(h(gl_FragCoord.xy+fract(uT))-.5)/255.*3.*u_grain;
+ gl_FragColor=vec4(max(c,0.),1.);
 }`;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const items = [];
@@ -122,15 +166,9 @@ void main(){
     p = it.p;
     const dir = d => { const a = d * Math.PI / 180; return [Math.cos(a), Math.sin(a)]; };
     gl.useProgram(it.pr);
-    gl.uniform2f(U('uSrc'), p.cx, 1 - p.cy); gl.uniform2f(U('uDir'), ...dir(p.ang));
-    gl.uniform2f(U('uBDir'), ...dir(p.bang));
-    ['bg0', 'bg1', 'c1', 'c2', 'c3', 'b1', 'b2', 'b3'].forEach(k => gl.uniform3f(U('u' + k[0].toUpperCase() + k.slice(1)), ...hex(p[k])));
-    const map = { bright: 'uBright', grain: 'uGrain', haze: 'uHaze', cloud: 'uCloud', len: 'uLen', swirl: 'uSwirl', cwidth: 'uCW', cshock: 'uCShock',
-      beam: 'uBeam', blen: 'uBLen', bw0: 'uW0', bw1: 'uW1', taper: 'uTaper', tip: 'uTip', stripes: 'uStripes', stripeAmt: 'uStripeAmt', hollow: 'uHollow',
-      turb: 'uTurb', core: 'uCore', tail: 'uTail', fan: 'uFan', fanW: 'uFanW', shocks: 'uShocks', sStart: 'uSStart', sGap: 'uSGap', sSize: 'uSSize',
-      sBright: 'uSBright', sDecay: 'uSDecay', flicker: 'uFlicker', pos: 'uPos', mirror: 'uMirror', head: 'uHead', chev: 'uChev' };
-    for (const k in map) gl.uniform1f(U(map[k]), +p[k]);
-    if (still || !it.loop) it.dirty = true;
+    gl.uniform2f(U('u_dir'), ...dir(p.ang)); gl.uniform2f(U('u_jdir'), ...dir(p.jang));
+    COLS.forEach(k => gl.uniform3f(U('u_' + k), ...hex(p[k])));
+    NUMS.forEach(k => gl.uniform1f(U('u_' + k), +p[k]));
   };
   const attach = (c, p, o = {}) => {
     const gl = c.getContext('webgl', { antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: !!o.preserve });
@@ -140,10 +178,10 @@ void main(){
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const cache = {}, U = k => cache[k] ?? (cache[k] = gl.getUniformLocation(pr, k));
-    const it = { c, gl, pr, U, vis: !!o.always, always: !!o.always, res: o.res || .5, boost: 0, target: 0, time: Math.random() * 40, paused: false, loop: true };
+    const it = { c, gl, pr, U, vis: !!o.always, res: o.res || .5, boost: 0, target: 0, time: Math.random() * 40, paused: false };
     setP(it, p);
     items.push(it);
-    if (!it.always) io.observe(c);
+    if (!o.always) io.observe(c);
     if (still) draw(it);
     return it;
   };
@@ -156,14 +194,15 @@ void main(){
   addEventListener('resize', () => items.forEach(it => it.vis && draw(it)));
   const find = c => items.find(i => i.c === c);
   window.ISPPlume = {
-    DEFAULTS, PRESETS, NUM, resolve, attach,
+    DEFAULTS, PRESETS, resolve, attach,
     boost(c, v) { const it = find(c); if (it) it.target = v; },
     set(c, p) { const it = find(c); if (it) { setP(it, p); if (still || it.paused) draw(it); } },
+    res(c, r) { const it = find(c); if (it) { it.res = r; draw(it); } },
     pause(c, v) { const it = find(c); if (it) it.paused = v; },
     seek(c, t) { const it = find(c); if (it) { it.time = t; draw(it); } },
     draw(c) { const it = find(c); if (it) draw(it); }
   };
-  document.querySelectorAll('canvas[data-plume]').forEach(c => attach(c, resolve(c.dataset.plume, c.dataset)));
+  document.querySelectorAll('canvas[data-plume]').forEach(c => attach(c, resolve(c.dataset.plume)));
   if (still) return;
   let last = performance.now();
   const loop = now => {

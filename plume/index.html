@@ -44,6 +44,7 @@ select option{background:#111}
 .pr{display:flex;align-items:center;gap:4px}
 .pr .btn{padding:6px 8px}
 .pr .nm{flex:1;text-align:left;color:rgba(255,255,255,.8);text-transform:none;font-family:inherit;font-size:13px}
+.chk{display:flex;gap:6px;align-items:center}
 .hint{color:rgba(255,255,255,.5);font-size:12px;margin-top:6px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#000;padding:8px 12px;border-radius:6px;opacity:0;transition:opacity .3s;pointer-events:none;font:500 12px "JetBrains Mono",monospace;text-transform:uppercase;z-index:9}
 @media (max-width:700px){#panel{left:16px;width:auto;top:auto;height:55%}}
@@ -62,32 +63,37 @@ select option{background:#111}
   <div id="panel"></div>
 </div>
 <div id="toast"></div>
-<script src="../assets/js/plume.js?v=20261215i"></script>
+<script src="../assets/js/plume.js?v=20261215j"></script>
 <script>
 const P=window.ISPPlume,D=P.DEFAULTS;
 // built-in presets: the beam from the reference, the three site blocks, and a combo
-// styles from the refs; hidden shader params come from the style, the panel shows only the main ones
-const STYLES={horizon:'Горизонт',meet:'Встречные',nozzle:'Сопло',ribbon:'Лента'};
-const BUILT=Object.fromEntries(Object.entries(STYLES).map(([k,v])=>[v,{...P.PRESETS[k],ref:k}]));
+// styles: the four refs + a background variant; every slider works on top of any style
+const STYLES={horizon:'Горизонт',meet:'Встречные',nozzle:'Сопло',ribbon:'Лента',smoke:'Фон-дым'};
+const BUILT=Object.fromEntries(Object.entries(STYLES).map(([k,v])=>[v,{...P.PRESETS[k],ref:k==='smoke'?'':k}]));
 const SITE={solutions:'Solutions',agility:'Agility',cta:'CTA'};
 const FRAMES={'Экран':0,'Solutions':1200/860,'Agility':1200/720,'CTA':1200/520};
-const COLORS=[['b1','Начало'],['b2','Середина'],['b3','Конец'],['bg0','Фон']];
+const COLORS=[['k0','Блик'],['k1','Свет'],['k2','Середина'],['k3','Фон'],['acc','Прожилки']];
 const PARAMS=[
- ['Форма',[['bang','Направление °',-180,180,1],['blen','Длина',.3,2.5,.01],['bw0','Ширина',.01,.4,.001],['head','Свечение у сопла',0,3,.01],['fan','Веер',0,2,.01]]],
- ['Движение и свет',[['speed','Скорость',0,4,.01],['turb','Завихрения',0,1.5,.01],['sBright','Яркие узлы',0,4,.01],['bright','Яркость',0,3,.01]]]
+ ['Форма',[['jang','Направление °',-180,180,1],['jlen','Длина',.3,2.5,.01],['jpos','Старт',0,1.3,.01],['w0','Ширина',.01,.5,.001],['spread','Раскрытие',-1,1,.01],['soft','Жёсткость края',.6,4,.01],['tip','Затухание конца',.02,1,.01],['core','Ядро',0,3,.01],['halo','Ореол',0,2,.01],['head','Свечение у сопла',0,3,.01]]],
+ ['Текстура',[['scale','Масштаб',.2,4,.01],['warp','Завихрения',0,4,.01],['detail','Детали',1,7,1],['contrast','Контраст',0,1.5,.01],['stretch','Вытянутость',.5,10,.01]]],
+ ['Прожилки',[['lineFreq','Частота',0,60,.1],['lineSharp','Тонкость',1,40,.1],['accAmt','Яркость',0,1,.01]]],
+ ['Узлы',[['nodes','Яркость',0,3,.01],['nodeN','Количество',0,6,1],['nodePos','Положение',0,1.2,.005],['nodeGap','Шаг',.03,.4,.005],['chev','Стрелка',0,2,.01]]],
+ ['Частицы',[['specks','Плотность',0,.6,.005],['speckSize','Размер',.3,3,.01],['speckAmt','Яркость',0,2,.01]]],
+ ['Свет',[['expo','Экспозиция',.2,5,.01],['gamma','Баланс',.3,3,.01],['glow','Свечение',0,2,.01],['amb','Заполнение фона',0,2,.01],['grain','Зерно',0,3,.01]]],
+ ['Анимация',[['speed','Скорость',0,4,.01],['flow','Течение',0,3,.01]]]
 ];
 const LS='isp-plume-editor',LSP='isp-plume-presets',LSL='isp-plume-live';
 const clean=o=>{const r={};for(const k in D)if(o[k]!=null)r[k]=typeof D[k]==='number'?+o[k]:String(o[k]);return{...D,...r}};
 const diff=o=>{const r={};for(const k in D)if(o[k]!==D[k])r[k]=o[k];return r};
 let state;try{state=JSON.parse(localStorage.getItem(LS))}catch(e){}
-state=state&&state.p&&state.v===2?{...state,p:clean(state.p)}:{v:2,p:clean(BUILT['Горизонт']),pick:'Горизонт',ref:'horizon',frame:'Экран'};
+state=state&&state.p&&state.v===3?{...state,p:clean(state.p)}:{v:3,p:clean(BUILT['Горизонт']),pick:'Горизонт',ref:'horizon',frame:'Экран'};
 let userP;try{userP=JSON.parse(localStorage.getItem(LSP))||[]}catch(e){userP=[]}
 const save=()=>localStorage.setItem(LS,JSON.stringify(state));
 const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.opacity=0,1400)};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 const cv=document.getElementById('gl'),box=document.getElementById('box');
-P.attach(cv,state.p,{always:true,res:1,preserve:true});
+P.attach(cv,state.p,{always:true,res:.75,preserve:true});
 
 function layout(){
   const r=FRAMES[state.frame],W=innerWidth,H=innerHeight;
@@ -104,15 +110,16 @@ frames.innerHTML=Object.keys(FRAMES).map(k=>`<button class="btn" data-frame="${e
 picks.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const k=b.dataset.pick;state.p=clean(BUILT[k]);state.pick=k;state.ref=BUILT[k].ref;state.frame='Экран';sync()});
 frames.querySelectorAll('[data-frame]').forEach(b=>b.onclick=()=>{state.frame=b.dataset.frame;sync()});
 let refOn=false,hover=false,playing=true;
-document.getElementById('refBtn').onclick=e=>{refOn=!refOn;e.target.classList.toggle('on',refOn);document.getElementById('ref').style.display=refOn?'block':'none'};
+document.getElementById('refBtn').onclick=e=>{refOn=!refOn;e.target.classList.toggle('on',refOn);sync()};
 document.getElementById('hoverBtn').onclick=e=>{hover=!hover;e.target.classList.toggle('on',hover);P.boost(cv,hover?1:0)};
 document.getElementById('playBtn').onclick=e=>{playing=!playing;e.target.classList.toggle('on',!playing);P.pause(cv,!playing)};
 document.getElementById('panelBtn').onclick=e=>{document.getElementById('panel').classList.toggle('off');e.target.classList.toggle('on');layout()};
 document.getElementById('rndBtn').onclick=()=>{
   const r=(a,b)=>a+Math.random()*(b-a),p=state.p;
   const hue=r(140,230),hsl=(h,s,l)=>{const f=n=>{const k=(n+h/30)%12,a=s*Math.min(l,1-l);return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1))))};return'#'+[f(0),f(8),f(4)].map(x=>x.toString(16).padStart(2,'0')).join('')};
-  Object.assign(p,{b1:hsl(hue,.6,r(.25,.4)),b2:hsl(hue+r(-30,40),.6,r(.3,.45)),b3:hsl(hue+r(-20,20),.85,r(.55,.75)),
-    bang:Math.round(r(-25,25)),blen:r(.9,1.8),bw0:r(.05,.22),head:Math.random()<.4?r(.5,1.5):0,fan:r(.2,1.2),turb:r(0,.5),sBright:r(.6,2)});
+  Object.assign(p,{k0:hsl(hue,.7,r(.8,.92)),k1:hsl(hue+r(-15,15),.75,r(.45,.6)),k2:hsl(hue+r(-25,25),.7,r(.15,.28)),acc:hsl(hue,.8,r(.7,.85)),
+    scale:r(.5,2.5),warp:r(.3,2.5),contrast:r(.2,1.1),stretch:r(1.5,7),lineFreq:r(4,30),lineSharp:r(3,20),accAmt:r(0,.5),
+    specks:r(0,.25),w0:r(.05,.25),spread:r(-.95,.6),soft:r(1.2,3),glow:r(.1,.8)});
   state.pick=null;sync();
 };
 
@@ -123,15 +130,16 @@ function build(){
   h+=`</div><div class="acts"><button class="btn g" id="mirror">Зеркально</button></div>`;
   for(const [g,list] of PARAMS){h+=`<h3>${g}</h3>`;for(const [k,l,mi,ma,st] of list)h+=`<div class="row"><label title="${l}">${l}</label><input type="range" min="${mi}" max="${ma}" step="${st}" data-k="${k}"><output data-o="${k}"></output></div>`}
   h+=`<h3>На сайт</h3><div class="save"><select id="block">${Object.entries(SITE).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><button class="btn w" id="apply">Применить</button></div>
+  <label class="hint chk"><input type="checkbox" id="over"> поверх текущего фона блока</label>
   <div class="acts"><button class="btn g" id="openSite">Открыть сайт</button><button class="btn g" id="unapply">Сбросить блок</button><button class="btn g" id="unapplyAll">Сбросить все</button></div>
-  <p class="hint">Добавляет шлейф поверх фона блока, только в этом браузере — для примерки. Закрепить на сайте: «Копировать JSON» и прислать в чат.</p>
+  <p class="hint">Только в этом браузере — для примерки. Закрепить на сайте: «Копировать JSON» и прислать в чат.</p>
   <h3>Мои пресеты</h3><div class="save"><input id="pname" placeholder="Название" maxlength="40"><button class="btn w" id="psave">Сохранить</button></div><div class="presets" id="plist"></div>
   <div class="acts"><button class="btn g" id="copy">Копировать JSON</button><button class="btn g" id="copyAttr">Копировать для HTML</button><button class="btn g" id="paste">Вставить JSON</button><button class="btn w" id="png">PNG 2×</button></div>`;
   const pn=document.getElementById('panel');pn.innerHTML=h;
   pn.querySelectorAll('[data-k]').forEach(el=>{inputs[el.dataset.k]=el;el.addEventListener('input',()=>{state.p[el.dataset.k]=el.type==='color'?el.value:+el.value;state.pick=null;out(el.dataset.k);apply()})});
   const $=id=>document.getElementById(id);
   $('mirror').onclick=()=>{state.p.mirror=state.p.mirror?0:1;state.pick=null;sync()};
-  $('apply').onclick=()=>{const b=$('block').value,l=JSON.parse(localStorage.getItem(LSL)||'{}');const d=diff(state.p);['cloud','haze','bg0','bg1'].forEach(k=>delete d[k]);l[b]=d;localStorage.setItem(LSL,JSON.stringify(l));toast('Применено: '+SITE[b])};
+  $('apply').onclick=()=>{const b=$('block').value,l=JSON.parse(localStorage.getItem(LSL)||'{}');const d=diff(state.p);if($('over').checked){delete d.cloud}l[b]=d;localStorage.setItem(LSL,JSON.stringify(l));toast('Применено: '+SITE[b])};
   $('unapply').onclick=()=>{const b=$('block').value,l=JSON.parse(localStorage.getItem(LSL)||'{}');delete l[b];localStorage.setItem(LSL,JSON.stringify(l));toast('Сброшено: '+SITE[b])};
   $('unapplyAll').onclick=()=>{localStorage.removeItem(LSL);toast('Все блоки сброшены')};
   $('openSite').onclick=()=>{const b=$('block').value;open(b==='solutions'?'../#products':'../','_blank')};
@@ -159,7 +167,7 @@ function sync(){
   for(const k in inputs){inputs[k].value=state.p[k];out(k)}
   picks.querySelectorAll('[data-pick]').forEach(b=>b.classList.toggle('on',b.dataset.pick===state.pick));
   document.getElementById('mirror').classList.toggle('on',!!state.p.mirror);
-  document.getElementById('ref').src='ref/'+(state.ref||'horizon')+'.jpg';
+  const ri=document.getElementById('ref');if(state.ref)ri.src='ref/'+state.ref+'.jpg';ri.style.display=refOn&&state.ref?'block':'none';
   frames.querySelectorAll('[data-frame]').forEach(b=>b.classList.toggle('on',b.dataset.frame===state.frame));
   apply();layout();
 }
