@@ -41,13 +41,19 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) document.querySelect
   const it = { el: b, c, x: c.getContext('2d'), seed: .13 + i * .29, vis: false, gain: 0, tg: 0, btn: true };
   b.addEventListener('mouseenter', () => it.tg = 1); b.addEventListener('mouseleave', () => it.tg = 0); items.push(it);
 });
+// Solutions cards: the CTA contour glow, thinner and softer, only on hover
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) document.querySelectorAll('.sol').forEach((b, i) => {
+  const c = document.createElement('canvas'); c.className = 'glow-fill sol-glow'; c.setAttribute('aria-hidden', 'true'); b.prepend(c);
+  const it = { el: b, c, x: c.getContext('2d'), seed: .21 + i * .37, vis: false, gain: 0, tg: 0, btn: true, soft: true };
+  b.addEventListener('mouseenter', () => it.tg = 1); b.addEventListener('mouseleave', () => it.tg = 0); items.push(it);
+});
 if (!items.length) return;
 const draw = (it, t) => {
   const z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z')) || 1, sc = z * .75;
   const W = Math.max(1, Math.round(it.el.offsetWidth * sc)), H = Math.max(1, Math.round(it.el.offsetHeight * sc));
   if (it.c.width !== W || it.c.height !== H) { it.c.width = W; it.c.height = H; }
   if (glc.width !== W || glc.height !== H) { glc.width = W; glc.height = H; }
-  gl.viewport(0, 0, W, H); gl.uniform2f(un('uRes'), W, H); gl.uniform1f(un('uTime'), t); if (it.btn) { gl.uniform1f(un('uK'), 7 * sc); gl.uniform1f(un('uGain'), it.gain * 1.5); gl.uniform1f(un('uSat'), 1.35); } else { gl.uniform1f(un('uK'), 11 * sc * (1 + (it.gain - 1) * .7)); gl.uniform1f(un('uGain'), it.gain); gl.uniform1f(un('uSat'), 1 + (it.gain - 1) * 1.5); } gl.uniform1f(un('uSeed'), it.seed);
+  gl.viewport(0, 0, W, H); gl.uniform2f(un('uRes'), W, H); gl.uniform1f(un('uTime'), t); if (it.soft) { gl.uniform1f(un('uK'), 6 * sc); gl.uniform1f(un('uGain'), it.gain * .7); gl.uniform1f(un('uSat'), 1.2); } else if (it.btn) { gl.uniform1f(un('uK'), 7 * sc); gl.uniform1f(un('uGain'), it.gain * 1.5); gl.uniform1f(un('uSat'), 1.35); } else { gl.uniform1f(un('uK'), 11 * sc * (1 + (it.gain - 1) * .7)); gl.uniform1f(un('uGain'), it.gain); gl.uniform1f(un('uSat'), 1 + (it.gain - 1) * 1.5); } gl.uniform1f(un('uSeed'), it.seed);
   gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   it.x.clearRect(0, 0, W, H); it.x.drawImage(glc, 0, 0); it.drawn = true;
 };
