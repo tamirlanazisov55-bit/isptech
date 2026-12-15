@@ -23,8 +23,8 @@
   const PRESETS = {
     // Solutions: Tamirlan's look from the editor (15.12)
     solutions: { cx: -.12, cy: .95, ang: 18, len: 1.7, ...{"speed":0.23,"grain":0,"cloud":0,"jet":1,"jang":46,"jlen":1,"jpos":0.62,"anchor":1,"edge":0.395,"w0":0.1,"spread":0.8,"soft":1.14,"head":0.3,"core":0.48,"scale":0.69,"warp":2,"contrast":1,"stretch":2.5,"lineFreq":11.9,"accAmt":0.05,"nodes":0,"nodePos":0.42,"expo":0.42,"glow":0,"sat":1.58,"amb":0.83,"flow":1.32,"k0":"#a8cff5","k1":"#4f80b3","k2":"#16283a","k3":"#010304","acc":"#c0dcf8"} },
-    agility: { cx: 1.1, cy: 1.05, ang: 155, len: 1.6, cloud: .55 },
-    cta: { cx: .5, cy: -.1, ang: -90, len: .9, cloud: .55 },
+    agility: { cx: 1.1, cy: 1.05, ang: 155, len: 1.6, ...{"speed":0.45,"grain":0,"cloud":0,"jet":1,"jang":46,"jlen":1,"jpos":0.62,"anchor":1,"edge":0.395,"w0":0.1,"spread":0.8,"soft":1.14,"head":0.3,"core":0.48,"scale":0.69,"warp":2,"contrast":1,"stretch":2.5,"lineFreq":1,"accAmt":0.05,"nodes":0,"nodePos":0.42,"expo":0.6,"glow":0,"sat":1.58,"amb":0.75,"flow":0.6,"k0":"#a2dcd3","k1":"#3c8a82","k2":"#08403b","k3":"#000605","acc":"#b5e6de"} },
+    cta: { cx: .5, cy: -.1, ang: -90, len: .9, ...{"speed":0.66,"grain":0,"cloud":0,"jet":1,"jlen":0.78,"jpos":1.1,"mirror":1,"anchor":1,"inset":0,"edge":-0.5,"w0":0.147,"soft":3.43,"tip":1,"head":1.08,"halo":0.26,"scale":2.13,"warp":0,"contrast":0,"stretch":16.32,"lineFreq":7.1,"lineSharp":1,"accAmt":0.18,"nodes":3,"nodePos":0.74,"gamma":1.34,"glow":0,"sat":1.32,"amb":0.01,"flow":2.07,"k1":"#5fe0b4","k2":"#1a6e50"} },
     // jet styles (refs from Tamirlan, 15.12)
     horizon: { ...JET },
     meet: { ...JET, mirror: 1, jlen: .62, jpos: 1.1, w0: .1, nodePos: .74, k1: '#5fe0b4', k2: '#1a6e50', accAmt: .2 },
