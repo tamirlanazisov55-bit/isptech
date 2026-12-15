@@ -321,3 +321,9 @@ document.querySelectorAll('.hero__logo-link img, .footer__brand img').forEach(as
   } catch (e) {} };
   document.querySelectorAll('iframe').forEach(f => { f.addEventListener('load', () => hook(f)); hook(f); });
 })();
+
+// Solutions: hovering a card morphs the section background to that product's sphere
+(() => {
+  const bg = document.querySelector('.products__gl');
+  document.querySelectorAll('.sol').forEach((c, i) => c.addEventListener('mouseenter', () => { if (bg && window.ISPSpheres) window.ISPSpheres.morph(bg, [1, 0, 8][i]); }));
+})();

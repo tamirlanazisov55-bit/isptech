@@ -34,7 +34,7 @@ const U = {}; const un = n => U[n] || (U[n] = gl.getUniformLocation(prog, n));
 const hex = h => [1,3,5].map(i => parseInt(h.substr(i, 2), 16) / 255);
 host.append(cv); host.classList.add('is-gl');
 const label = document.createElement('span'); label.className = 'orbs-label'; host.append(label);
-const NAMES = ['HyNOx', 'HIPer', 'HIPION'], PM = [1, 0, 8];
+const NAMES = ['HyNOx', 'HIP', 'Multi-Mode'], PM = [1, 0, 8];
 const S0 = P(PRESETS[0]);
 // shared surface params
 const setShared = () => {
