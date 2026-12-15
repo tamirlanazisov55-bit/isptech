@@ -175,7 +175,7 @@ void main(){
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const cache = {}, U = k => cache[k] ?? (cache[k] = gl.getUniformLocation(pr, k));
-    const it = { c, gl, pr, U, vis: !!o.always, res: o.res || .5, boost: 0, target: 0, time: Math.random() * 40, paused: false };
+    const it = { c, gl, pr, U, vis: !!o.always, res: o.res || .5, every: o.fps ? 1000 / o.fps : 0, lastDraw: 0, boost: 0, target: 0, time: Math.random() * 40, paused: false };
     setP(it, p);
     items.push(it);
     if (!o.always) io.observe(c);
@@ -199,7 +199,8 @@ void main(){
     seek(c, t) { const it = find(c); if (it) { it.time = t; draw(it); } },
     draw(c) { const it = find(c); if (it) draw(it); }
   };
-  document.querySelectorAll('canvas[data-plume]').forEach(c => attach(c, resolve(c.dataset.plume)));
+  // on the site: soft backgrounds don't need full resolution or 60 fps — keeps scrolling and hovers smooth
+  document.querySelectorAll('canvas[data-plume]').forEach(c => attach(c, resolve(c.dataset.plume), { res: .3, fps: 30 }));
   if (still) return;
   let last = performance.now();
   const loop = now => {
@@ -208,7 +209,8 @@ void main(){
       if (!it.vis || it.paused) return;
       it.boost += (it.target - it.boost) * .06;
       it.time += dt * it.p.speed;
-      draw(it);
+      if (it.every && now - it.lastDraw < it.every - 2) return;
+      it.lastDraw = now; draw(it);
     });
     requestAnimationFrame(loop);
   };
