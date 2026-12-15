@@ -178,7 +178,11 @@ const smoke=(()=>{const c=document.getElementById("mFx"),gl=c&&c.getContext("web
  void main(){vec2 uv=gl_FragCoord.xy/R;float asp=R.x/R.y;
   float rise=smoothstep(0.,.45,T),fall=smoothstep(.5,1.,T);
   float front=rise*1.5-.25;
-  float veil=smoothstep(front,front-.5,uv.y)*(1.-fall);
+  // milky haze: rolls up from the bottom with a soft wavy front, then parts from the centre to the sides
+  float fr=front+.05*sin(uv.x*5.+T*3.+S)+.03*sin(uv.x*9.-T*4.);
+  float dx=sqrt((uv.x-.5)*(uv.x-.5)*4.+.04);float clr=smoothstep(fall*1.6-.55,fall*1.6,dx);
+  float veil=smoothstep(fr,fr-.4,uv.y)*clr*(1.-fall*fall*.6);
+  veil*=.78+.22*sin(uv.x*3.1+uv.y*2.3+T*2.+S)*sin(uv.y*2.7-T*1.5+S*.5);
   vec2 c=(uv-.5)*vec2(asp,1.);float ang=atan(c.y,c.x)/6.2832+.5;
   vec2 q=min(uv,1.-uv)*vec2(asp,1.);float e=-log(exp(-q.x*12.)+exp(-q.y*12.))/12.+.06;
   float wob=.025*sin(ang*6.2832*2.+T*5.+S)+.02*sin(ang*6.2832*3.-T*4.);
@@ -186,11 +190,12 @@ const smoke=(()=>{const c=document.getElementById("mFx"),gl=c&&c.getContext("web
   float rim=smoothstep(reach,0.,e);rim=rim*rim*(3.-2.*rim);
   rim*=(1.-fall*fall)*max(step(.5,T),smoothstep(front+.5,front-.05,uv.y));
   vec3 col=pal(ang*2.-T*.6+S*.1)*.8;
+  vec3 hz=mix(pal(uv.x*.5+uv.y*.35-T*.3+S*.1),vec3(.78,.85,.88),.45)*.6;
   // soft inner shadow just inside the glow, so the light sits on a dark falloff
   float sh=smoothstep(reach*2.2,reach*.7,e)*(1.-fall*fall)*max(step(.5,T),smoothstep(front+.5,front-.05,uv.y));
-  float ga=rim*.55,sa=clamp(sh-rim,0.,1.)*.55+veil*.25;
-  float a=clamp(ga+sa*(1.-ga),0.,.9);
-  gl_FragColor=vec4(col*ga,a);}`;
+  float ga=rim*.55,ha=veil*.5,sa=clamp(sh-rim-veil,0.,1.)*.45;
+  vec3 rgb=col*ga+hz*ha*(1.-ga);float a=clamp(ga+ha*(1.-ga)+sa*(1.-ga-ha),0.,.92);
+  gl_FragColor=vec4(rgb,a);}`;
  const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o},pr=gl.createProgram();
  gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
