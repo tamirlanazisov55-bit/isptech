@@ -201,7 +201,14 @@ document.querySelectorAll('.tabs[role=tablist]').forEach(list => {
 (() => {
   const n = document.querySelector('.nav'), d = document.querySelector('.hero__desc');
   if (!n || !d) return;
-  const fit = () => { d.style.width = innerWidth >= 1200 ? n.offsetWidth + 'px' : ''; };
+  const fit = () => {
+    if (innerWidth < 1200) { d.style.width = ''; return; }
+    // start at the nav width, widen until the text fits in 3 lines
+    let w = n.offsetWidth; const lh = parseFloat(getComputedStyle(d).lineHeight) || 22;
+    d.style.width = w + 'px';
+    while (d.offsetHeight > lh * 3.5 && w < 720) { w += 8; d.style.width = w + 'px'; }
+  };
+  window.ISPHeroFit = fit;
   fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit);
 })();
 
@@ -220,7 +227,7 @@ document.querySelectorAll('.tabs[role=tablist]').forEach(list => {
     .observe(document.body, { subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ['aria-selected'] });
 })();
 // keep hero text aligned when the nav changes size
-(() => { const n = document.querySelector('.nav'), d = document.querySelector('.hero__desc'); if (n && d && window.ResizeObserver) new ResizeObserver(() => { d.style.width = innerWidth >= 1200 ? n.offsetWidth + 'px' : ''; }).observe(n); })();
+(() => { const n = document.querySelector('.nav'), d = document.querySelector('.hero__desc'); if (n && d && window.ResizeObserver) new ResizeObserver(() => window.ISPHeroFit && window.ISPHeroFit()).observe(n); })();
 
 // active-tab text colour, read once per tab list
 document.querySelectorAll('.tabs').forEach(l => { const a = l.querySelector('.tab[aria-selected=true]'); if (a) { const c = getComputedStyle(a).color, i = l.querySelector('.tab:not([aria-selected=true])'), ci = i ? getComputedStyle(i).color : c; l.querySelectorAll('.tab').forEach(t => { t.style.setProperty('--c-act', c); t.style.setProperty('--c-in', ci); }); } });
