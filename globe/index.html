@@ -6,7 +6,6 @@
 <meta name="robots" content="noindex,nofollow">
 <title>ISPTech — Missions we power</title>
 <style>
-@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url(../assets/fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#000}
 .block{height:100vh;height:100svh;min-height:600px;background:#000;display:flex;flex-direction:column;gap:clamp(24px,5.3vh,55px);padding:clamp(24px,11.6vh,120px) var(--px,120px)}
@@ -21,25 +20,26 @@ canvas.drag{cursor:grabbing}canvas.hov{cursor:pointer}
 .glass{position:relative;isolation:isolate;background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 45%,rgba(255,255,255,.06));backdrop-filter:blur(10px) saturate(170%) brightness(1.05);-webkit-backdrop-filter:blur(10px) saturate(170%) brightness(1.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06),inset 1px 0 0 rgba(255,255,255,.08),inset -1px 0 0 rgba(255,255,255,.08),inset 0 0 18px rgba(255,255,255,.04),0 10px 30px rgba(0,0,0,.35)}
 .glass:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.05) 35%,rgba(255,255,255,0) 60%,rgba(255,255,255,.25));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:-1}
 .pill{position:absolute;left:0;top:0;display:flex;padding:12px;border-radius:6px;pointer-events:none;transition:opacity .3s;will-change:transform}
-.pill{flex-direction:column;gap:6px}.pill span{font:500 11px/1 "JetBrains Mono",monospace;color:#fff;white-space:nowrap;text-transform:uppercase}.pill b{align-self:flex-start;font:500 9px/1 "JetBrains Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:#ffc46b;border:1px solid rgba(255,196,107,.45);border-radius:3px;padding:3px 5px}.pill i{font:400 11px/1.2 "Suisse Intl","Helvetica Neue",Arial,sans-serif;font-style:normal;color:rgba(255,255,255,.6);white-space:nowrap}
+.pill{flex-direction:column;gap:6px}.pill span{font:500 13px/1.3 "Suisse Intl","Helvetica Neue",Arial,sans-serif;color:#fff;max-width:240px}.pill b{align-self:flex-start;font:500 9px/1 "Suisse Intl","Helvetica Neue",Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#ffc46b;border:1px solid rgba(255,196,107,.45);border-radius:3px;padding:3px 5px}.pill i{font:400 11px/1.2 "Suisse Intl","Helvetica Neue",Arial,sans-serif;font-style:normal;color:rgba(255,255,255,.6);white-space:nowrap}
+.pill__logo{height:18px;display:flex;align-items:center}.pill__logo:empty{display:none}.pill__logo img{height:100%;width:auto;filter:brightness(0) invert(1);opacity:.9}.pill__logo .hidden-logo{width:86px;height:12px;border-radius:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 14px,transparent 14px 18px);filter:blur(3.5px);opacity:.8}
 .tabs{display:flex;gap:4px;align-items:flex-end;width:100%;padding:4px;border-radius:10px}
-.tabs button{flex:1 0 0;min-width:1px;padding:16px;border:0;border-radius:6px;background:rgba(255,255,255,0);font:500 14px/1 "JetBrains Mono",monospace;text-transform:uppercase;text-align:center;white-space:nowrap;color:rgba(255,255,255,.64);cursor:pointer;transition:background .35s,color .35s,box-shadow .35s}
+.tabs button{flex:1 0 0;min-width:1px;padding:16px;border:0;border-radius:6px;background:rgba(255,255,255,0);font:500 14px/1 "Suisse Intl","Helvetica Neue",Arial,sans-serif;text-align:center;white-space:nowrap;color:rgba(255,255,255,.64);cursor:pointer;transition:background .35s,color .35s,box-shadow .35s}
 .tabs button:hover{color:#fff;background:rgba(255,255,255,.05)}
 .tabs button[aria-selected=true]{background:#fff;color:#000;box-shadow:inset 0 1px 0 #fff,0 4px 18px rgba(255,255,255,.12)}
 @media(max-width:600px){.tabs{flex-wrap:wrap;overflow:visible}.tabs button{flex:1 1 calc(50% - 2px)!important;white-space:normal;line-height:1.2}}@media(max-width:1000px){.block{padding:40px 20px}.head{flex-direction:column;gap:12px}.head h2,.head p{width:auto}.tabs{overflow-x:auto;scrollbar-width:none}.tabs button{flex:0 0 auto}}
 .panel{position:fixed;top:16px;right:16px;z-index:10;width:300px;border-radius:12px;color:#fff;font:400 12px/1.3 "Suisse Intl","Helvetica Neue",Arial,sans-serif}
-.panel .ph{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;cursor:pointer;font:500 11px/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.04em;user-select:none}
+.panel .ph{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;cursor:pointer;font:500 11px/1 "Suisse Intl","Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;user-select:none}
 .panel .ph b{font-weight:500;transition:transform .3s}.panel.closed .ph b{transform:rotate(-90deg)}
 .panel .pb{display:grid;gap:14px;padding:0 14px 14px;max-height:80vh;overflow:auto;transition:max-height .4s,padding .4s,opacity .3s}
 .panel.closed .pb{max-height:0;padding-bottom:0;opacity:0;overflow:hidden}
-.panel label{display:block;font:500 10px/1 "JetBrains Mono",monospace;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:8px}
+.panel label{display:block;font:500 10px/1 "Suisse Intl","Helvetica Neue",Arial,sans-serif;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:8px}
 .seg{display:flex;gap:2px;padding:3px;border-radius:8px;background:rgba(255,255,255,.05)}
-.seg button{flex:1;border:0;border-radius:6px;padding:8px 4px;background:transparent;color:rgba(255,255,255,.64);font:500 10px/1 "JetBrains Mono",monospace;text-transform:uppercase;cursor:pointer}
+.seg button{flex:1;border:0;border-radius:6px;padding:8px 4px;background:transparent;color:rgba(255,255,255,.64);font:500 10px/1 "Suisse Intl","Helvetica Neue",Arial,sans-serif;text-transform:uppercase;cursor:pointer}
 .seg button[aria-pressed=true]{background:#fff;color:#000}
 .sw{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
 .sw button{aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.15);cursor:pointer;padding:0}
 .sw button[aria-pressed=true]{outline:1.5px solid #fff;outline-offset:2px}
-.sl{display:grid;grid-template-columns:86px 1fr 30px;align-items:center;gap:8px;font:500 10px/1 "JetBrains Mono",monospace;text-transform:uppercase;color:rgba(255,255,255,.64)}
+.sl{display:grid;grid-template-columns:86px 1fr 30px;align-items:center;gap:8px;font:500 10px/1 "Suisse Intl","Helvetica Neue",Arial,sans-serif;text-transform:uppercase;color:rgba(255,255,255,.64)}
 .sl output{text-align:right;color:#fff}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:rgba(255,255,255,.2);border-radius:2px;outline:none}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#fff;cursor:pointer}
@@ -69,7 +69,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
   <div class="body">
     <div class="media" id="media">
       <canvas id="c"></canvas>
-      <div class="pill glass" id="pill"><span id="pillT"></span></div>
+      <div class="pill glass" id="pill"><div class="pill__logo" id="pillL"></div><span id="pillT"></span></div>
     </div>
     <div class="tabs glass" role="tablist" id="tabs"></div>
   </div>
@@ -92,16 +92,18 @@ function height(la,lo){const i=cell(la,lo);if(!land[i])return -1;
  const d=clamp(dist[i]/14,0,1),sm=d*d*(3-2*d);return sm*(.45+.55*vnoise(lo/16,la/16))}
 // ---------- missions ----------
 const M=[
- {tab:"Phoenix 2.1 and 2.2",label:"Reentry capsule",orb:{r:1.5,tilt:.34,rot:-PI/4},yaw:-.2,fx:"reentry",st:"Contracted"},
+ {tab:"Phoenix 2.1",label:"Reentry capsule",logo:"../assets/logos/atmos.svg",orb:{r:1.5,tilt:.34,rot:-PI/4},yaw:-.2,fx:"reentry",st:"Contracted"},
+ {tab:"Phoenix 2.2",label:"Reentry capsule",logo:"../assets/logos/atmos.svg",orb:{r:1.56,tilt:.28,rot:-PI/4+.5},yaw:.3,fx:"reentry",st:"Contracted"},
  {tab:"Prospector I",label:"Precursor to moon orbiters",orb:{r:1.42,tilt:.3,rot:PI/4},yaw:1.6,fx:"moon",st:"Contracted"},
- {tab:"START2MOVE",label:"Two ISPTech propulsion systems",orb:{r:1.38,tilt:.42,rot:-.25},yaw:.6,fx:"maneuver",st:"Contracted"},
- {tab:"Undisclosed satellite",label:"Orbit not disclosed",orb:{r:1.66,tilt:.22,rot:.12},band:[1.35,1.75],yaw:3,fx:"classified",st:"Contracted"},
- {tab:"Undisclosed satellite",label:"Orbit not disclosed",orb:{r:1.3,tilt:.5,rot:PI/2-.15},band:[1.12,1.4],yaw:-1.8,fx:"classified",st:"Contracted"}
+ {tab:"START2MOVE",label:"ISPTech satellite mission with two propulsion systems and active ACDS control loop",orb:{r:1.38,tilt:.42,rot:-.25},yaw:.6,fx:"maneuver",st:"Contracted"},
+ {tab:"Undisclosed",label:"Undisclosed customer satellite",hidden:1,orb:{r:1.66,tilt:.22,rot:.12},band:[1.35,1.75],yaw:3,fx:"classified",st:"Contracted"},
+ {tab:"Undisclosed",label:"Undisclosed customer satellite",hidden:1,orb:{r:1.3,tilt:.5,rot:PI/2-.15},band:[1.12,1.4],yaw:-1.8,fx:"classified",st:"Contracted"},
+ {tab:"Undisclosed",label:"Undisclosed customer satellite",hidden:1,orb:{r:1.5,tilt:.35,rot:-PI/3},band:[1.45,1.62],yaw:1,fx:"classified",st:"Contracted"}
 ];
 // ---------- canvas ----------
 const media=document.getElementById("media"),cv=document.getElementById("c"),ctx=cv.getContext("2d");
 const off=document.createElement("canvas"),octx=off.getContext("2d"),fld=document.createElement("canvas"),fctx=fld.getContext("2d");
-const pill=document.getElementById("pill"),pillT=document.getElementById("pillT"),pillP=document.getElementById("pillP"),pillS=document.getElementById("pillS");
+const pillL=document.getElementById("pillL"),pill=document.getElementById("pill"),pillT=document.getElementById("pillT"),pillP=document.getElementById("pillP"),pillS=document.getElementById("pillS");
 let W,H,dpr,R,cx,cy,dots,phase="";
 // Fibonacci sphere: even spacing, no hole at the poles
 let gridStep=0;
@@ -130,7 +132,7 @@ let hoverPick=-1,sel=0,yaw=M[0].yaw,pitch=.38,vy=0,drag=null,spin=0,switchT=0,mo
 const tabs=document.getElementById("tabs");
 M.forEach((m,i)=>{const b=document.createElement("button");b.setAttribute("role","tab");b.textContent=m.tab;b.onclick=()=>select(i);tabs.appendChild(b)});
 function select(i){if(i===sel&&switchT)return;sel=i;switchT=performance.now()/1e3;[...tabs.children].forEach((b,j)=>b.setAttribute("aria-selected",j===i));
- pill.style.opacity=0;setTimeout(()=>{pillT.textContent=M[i].label;pillPos=null},250)}
+ pill.style.opacity=0;setTimeout(()=>{const m=M[i];pillT.textContent=m.label;pillL.innerHTML=m.logo?`<img src="${m.logo}" alt="">`:m.hidden?'<i class="hidden-logo" aria-label="Logo not disclosed"></i>':"";pillPos=null},250)}
 select(0);
 const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*dpr,(e.clientY-r.top)*dpr]};
 let down=0;cv.addEventListener("pointerdown",()=>{down=1});
@@ -205,7 +207,7 @@ function drawHUD(t){const A=hudA;ctx.save();
  ctx.lineWidth=1.2*dpr;ctx.setLineDash([R*.05,R*.03]);ctx.globalAlpha=.55*A;ctx.beginPath();ctx.arc(cx,cy,r2,-t*.06,-t*.06+PI*1.2);ctx.stroke();
  ctx.setLineDash([2*dpr,6*dpr]);ctx.globalAlpha=.35*A;ctx.beginPath();ctx.arc(cx,cy,R*1.24,t*.04+2,t*.04+2+PI*.7);ctx.stroke();ctx.setLineDash([]);
  for(let k=0;k<5;k++){const a=-t*.06+k*PI*.3;ctx.globalAlpha=A;ctx.fillStyle="#ffc46b";ctx.beginPath();ctx.arc(cx+C(a)*r2,cy+S(a)*r2,1.6*dpr,0,TAU);ctx.fill()}
- ctx.font=`500 ${9*dpr}px "JetBrains Mono",monospace`;ctx.fillStyle="#fff";ctx.globalAlpha=.55*A;ctx.textAlign="center";ctx.textBaseline="middle";
+ ctx.font=`500 ${9*dpr}px "Suisse Intl","Helvetica Neue",Arial,sans-serif`;ctx.fillStyle="#fff";ctx.globalAlpha=.55*A;ctx.textAlign="center";ctx.textBaseline="middle";
  for(let k=0;k<12;k++){const a=k/12*TAU+t*.02,rr=R*1.3;const x=cx+C(a)*rr,y=cy+S(a)*rr;if(x<0||y<0||x>W||y>H)continue;ctx.fillText(String(k*30).padStart(3,"0"),x,y)}
  ctx.restore()}
 // ---------- per-mission scenes ----------
@@ -273,7 +275,7 @@ function frame(){const tn=performance.now()/1e3;if(window.__paused||tn-prev<1/61
  GA=1;ctx.globalAlpha=1;
  const s=satScreen[sel];
  if(s&&pres[sel]>.6){pillPos=pillPos?[lerp(pillPos[0],s[0],.25),lerp(pillPos[1],s[1],.25)]:s;pill.style.opacity=1;
-  const flip=pillPos[0]/dpr>media.clientWidth-220;pill.style.transform=`translate(${pillPos[0]/dpr+(flip?-16:16)}px,${pillPos[1]/dpr}px) translate(${flip?-100:0}%,-50%)`}else pill.style.opacity=0;
+  const flip=pillPos[0]/dpr>media.clientWidth-290;pill.style.transform=`translate(${pillPos[0]/dpr+(flip?-16:16)}px,${pillPos[1]/dpr}px) translate(${flip?-100:0}%,-50%)`}else pill.style.opacity=0;
  requestAnimationFrame(frame)}
 function seg(id,fn){const bs=[...document.querySelectorAll("#"+id+" button")];bs.forEach((b,i)=>b.onclick=()=>{bs.forEach((x,j)=>x.setAttribute("aria-pressed",j===i));fn(i)})}
 seg("segScale",i=>{prevMode=mode;mode=i;from={...lay};to=layout(i);modeT=0;Kfrom=Kcur;build(stepFor(to.R))});
