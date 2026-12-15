@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<title>ISPTech — Plume editor</title>
+<style>
+@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url(../assets/fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Suisse";src:local("Suisse Intl"),local("SuisseIntl-Regular")}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;color:#fff;font:14px/1.4 "Suisse","Suisse Intl",Inter,system-ui,sans-serif;overflow:hidden}
+#app{position:relative;height:100%}
+#box{position:absolute;overflow:hidden;border-radius:0}
+#box.framed{border-radius:16px;outline:.5px solid rgba(255,255,255,.12)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ref{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;display:none;clip-path:inset(0 0 0 50%)}
+#top{position:absolute;left:16px;right:16px;top:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;z-index:2}
+.seg{display:flex;gap:4px;padding:4px;border-radius:10px;background:rgba(255,255,255,.06);border:.5px solid rgba(255,255,255,.1);backdrop-filter:blur(12px)}
+.btn{font:500 12px "JetBrains Mono",monospace;text-transform:uppercase;color:rgba(255,255,255,.5);background:none;border:0;border-radius:6px;padding:8px 10px;cursor:pointer;transition:color .2s,background .2s}
+.btn:hover{color:#fff}
+.btn.on{color:#000;background:#fff}
+.btn.w{color:#000;background:#fff}
+.btn.g{color:#fff;background:rgba(255,255,255,.08)}
+#top .sp{flex:1}
+#panel{position:absolute;top:72px;right:16px;bottom:16px;width:340px;overflow-y:auto;padding:16px 16px 24px;border-radius:12px;background:rgba(8,10,12,.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:.5px solid rgba(255,255,255,.1);z-index:3;transition:opacity .3s,transform .3s}
+#panel.off{opacity:0;transform:translateX(16px);pointer-events:none}
+#panel h3{font:500 12px "JetBrains Mono",monospace;text-transform:uppercase;color:rgba(255,255,255,.5);margin:24px 0 10px}
+#panel h3:first-child{margin-top:0}
+.row{display:grid;grid-template-columns:118px 1fr 44px;gap:8px;align-items:center;margin:6px 0}
+.row label{color:rgba(255,255,255,.8);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row output{font:500 11px "JetBrains Mono",monospace;color:rgba(255,255,255,.5);text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:rgba(255,255,255,.2);border-radius:2px;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#fff;cursor:pointer}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#fff;cursor:pointer}
+.cols{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.col{display:flex;flex-direction:column;gap:4px;font-size:11px;color:rgba(255,255,255,.7)}
+input[type=color]{width:100%;height:28px;border:.5px solid rgba(255,255,255,.15);border-radius:6px;background:none;padding:2px;cursor:pointer}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.save{display:flex;gap:6px}
+.save input,select{flex:1;min-width:0;background:rgba(255,255,255,.06);border:.5px solid rgba(255,255,255,.15);border-radius:6px;color:#fff;padding:8px;font:13px inherit}
+select option{background:#111}
+.presets{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.pr{display:flex;align-items:center;gap:4px}
+.pr .btn{padding:6px 8px}
+.pr .nm{flex:1;text-align:left;color:rgba(255,255,255,.8);text-transform:none;font-family:inherit;font-size:13px}
+.hint{color:rgba(255,255,255,.5);font-size:12px;margin-top:6px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#000;padding:8px 12px;border-radius:6px;opacity:0;transition:opacity .3s;pointer-events:none;font:500 12px "JetBrains Mono",monospace;text-transform:uppercase;z-index:9}
+@media (max-width:700px){#panel{left:16px;width:auto;top:auto;height:55%}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="box"><canvas id="gl"></canvas><img id="ref" src="ref.jpg" alt=""></div>
+  <div id="top">
+    <div class="seg" id="picks"></div>
+    <div class="seg" id="frames"></div>
+    <div class="seg"><button class="btn" id="refBtn">Референс</button><button class="btn" id="hoverBtn">Ховер</button><button class="btn" id="playBtn">Пауза</button><button class="btn" id="rndBtn">Случайно</button></div>
+    <span class="sp"></span>
+    <div class="seg"><button class="btn on" id="panelBtn">Настройки</button></div>
+  </div>
+  <div id="panel"></div>
+</div>
+<div id="toast"></div>
+<script src="../assets/js/plume.js?v=20261215h"></script>
+<script>
+const P=window.ISPPlume,D=P.DEFAULTS;
+// built-in presets: the beam from the reference, the three site blocks, and a combo
+const BUILT={
+  'Луч':P.PRESETS.beam,
+  'Solutions':P.PRESETS.solutions,
+  'Agility':P.PRESETS.agility,
+  'CTA':P.PRESETS.cta,
+  'Луч + облако':{...P.PRESETS.beam,cloud:.6,haze:1,cx:-.1,cy:.55,ang:0,len:1.4,swirl:1.2,cwidth:.6,cshock:0,bright:1}
+};
+const SITE={solutions:'Solutions',agility:'Agility',cta:'CTA'};
+const FRAMES={'Экран':0,'Solutions':1200/860,'Agility':1200/720,'CTA':1200/520};
+const COLORS=[['bg0','Фон'],['bg1','Фон-центр'],['c1','Внешний'],['c2','Тело'],['c3','Ядро']];
+const PARAMS=[
+ ['Общее',[['speed','Скорость',0,4,.01],['bright','Яркость',0,3,.01],['haze','Дымка',0,3,.01],['grain','Зерно',0,3,.01]]],
+ ['Облако',[['cloud','Сила',0,2,.01],['cx','Источник X',-.5,1.5,.01],['cy','Источник Y',-.5,1.5,.01],['ang','Направление °',-180,180,1],['len','Длина',.2,3,.01],['cwidth','Ширина',.2,3,.01],['swirl','Завихрения',0,3,.01],['cshock','Пульс у сопла',0,3,.01]]],
+ ['Луч',[['beam','Сила',0,2,.01],['bx','Источник X',-.5,1.5,.01],['by','Источник Y',-.5,1.5,.01],['bang','Направление °',-180,180,1],['blen','Длина',.2,3,.01],['bw0','Ширина у сопла',.01,.5,.001],['bw1','Ширина у конца',.001,.2,.001],['taper','Сужение',.2,3,.01],['tip','Мягкость конца',.02,1,.01],['stripes','Полосы',0,20,.1],['stripeAmt','Контраст полос',0,1,.01],['hollow','Тёмный центр',0,1,.01],['turb','Турбулентность',0,1.5,.01],['core','Ядро',0,3,.01],['tail','Нить за концом',0,2,.01],['fan','Веер',0,2,.01],['fanW','Ширина веера',.5,6,.01]]],
+ ['Шок-диски',[['shocks','Количество',0,8,1],['sStart','Первый (0–1)',0,1.2,.005],['sGap','Шаг',0,.5,.005],['sSize','Размер',.01,.3,.001],['sBright','Яркость',0,5,.01],['sDecay','Затухание',0,1.5,.01],['flicker','Мерцание',0,1,.01]]]
+];
+const LS='isp-plume-editor',LSP='isp-plume-presets',LSL='isp-plume-live';
+const clean=o=>{const r={};for(const k in D)if(o[k]!=null)r[k]=typeof D[k]==='number'?+o[k]:String(o[k]);return{...D,...r}};
+const diff=o=>{const r={};for(const k in D)if(o[k]!==D[k])r[k]=o[k];return r};
+let state;try{state=JSON.parse(localStorage.getItem(LS))}catch(e){}
+state=state&&state.p?{...state,p:clean(state.p)}:{p:clean(BUILT['Луч']),pick:'Луч',frame:'Экран'};
+let userP;try{userP=JSON.parse(localStorage.getItem(LSP))||[]}catch(e){userP=[]}
+const save=()=>localStorage.setItem(LS,JSON.stringify(state));
+const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.opacity=0,1400)};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const cv=document.getElementById('gl'),box=document.getElementById('box');
+P.attach(cv,state.p,{always:true,res:1,preserve:true});
+
+function layout(){
+  const r=FRAMES[state.frame],W=innerWidth,H=innerHeight;
+  if(!r){Object.assign(box.style,{left:0,top:0,width:W+'px',height:H+'px'});box.classList.remove('framed')}
+  else{const pw=document.getElementById('panel').classList.contains('off')||W<700?0:356,aw=W-pw-48,ah=H-120;let w=aw,h=w/r;if(h>ah){h=ah;w=h*r}
+    Object.assign(box.style,{left:(24+(aw-w)/2)+'px',top:(88+(ah-h)/2)+'px',width:w+'px',height:h+'px'});box.classList.add('framed')}
+  P.draw(cv);
+}
+addEventListener('resize',layout);
+
+const picks=document.getElementById('picks'),frames=document.getElementById('frames');
+picks.innerHTML=Object.keys(BUILT).map(k=>`<button class="btn" data-pick="${esc(k)}">${esc(k)}</button>`).join('');
+frames.innerHTML=Object.keys(FRAMES).map(k=>`<button class="btn" data-frame="${esc(k)}">${k==='Экран'?'Экран':'▭ '+esc(k)}</button>`).join('');
+picks.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const k=b.dataset.pick;state.p=clean(BUILT[k]);state.pick=k;if(SITE[k.toLowerCase()]&&FRAMES[k])state.frame=k;sync()});
+frames.querySelectorAll('[data-frame]').forEach(b=>b.onclick=()=>{state.frame=b.dataset.frame;sync()});
+let refOn=false,hover=false,playing=true;
+document.getElementById('refBtn').onclick=e=>{refOn=!refOn;e.target.classList.toggle('on',refOn);document.getElementById('ref').style.display=refOn?'block':'none'};
+document.getElementById('hoverBtn').onclick=e=>{hover=!hover;e.target.classList.toggle('on',hover);P.boost(cv,hover?1:0)};
+document.getElementById('playBtn').onclick=e=>{playing=!playing;e.target.classList.toggle('on',!playing);P.pause(cv,!playing)};
+document.getElementById('panelBtn').onclick=e=>{document.getElementById('panel').classList.toggle('off');e.target.classList.toggle('on');layout()};
+document.getElementById('rndBtn').onclick=()=>{
+  const r=(a,b)=>a+Math.random()*(b-a),p=state.p;
+  const hue=r(140,190),hsl=(h,s,l)=>{const f=n=>{const k=(n+h/30)%12,a=s*Math.min(l,1-l);return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1))))};return'#'+[f(0),f(8),f(4)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+  Object.assign(p,{c1:hsl(hue,.8,r(.15,.3)),c2:hsl(hue+r(-15,15),.7,r(.4,.6)),c3:hsl(hue+r(-10,10),.9,r(.6,.85)),bg1:hsl(hue,.6,r(.02,.06)),
+    bw0:r(.06,.2),bw1:r(.002,.03),taper:r(.5,1.5),stripes:r(2,12),stripeAmt:r(.2,.9),hollow:r(0,.8),turb:r(0,.6),fan:r(.2,1.2),fanW:r(1.5,4),
+    shocks:Math.round(r(1,5)),sStart:r(.4,.8),sGap:r(.06,.18),sSize:r(.03,.1),sBright:r(.8,2.2),sDecay:r(.4,.9),swirl:r(.5,2),cwidth:r(.5,1.5)});
+  state.pick=null;sync();
+};
+
+const inputs={};
+function build(){
+  let h='<h3>Цвета</h3><div class="cols">';
+  for(const [k,l] of COLORS)h+=`<label class="col">${l}<input type="color" data-k="${k}"></label>`;
+  h+='</div>';
+  for(const [g,list] of PARAMS){h+=`<h3>${g}</h3>`;for(const [k,l,mi,ma,st] of list)h+=`<div class="row"><label title="${l}">${l}</label><input type="range" min="${mi}" max="${ma}" step="${st}" data-k="${k}"><output data-o="${k}"></output></div>`}
+  h+=`<h3>На сайт</h3><div class="save"><select id="block">${Object.entries(SITE).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><button class="btn w" id="apply">Применить</button></div>
+  <div class="acts"><button class="btn g" id="openSite">Открыть сайт</button><button class="btn g" id="unapply">Сбросить блок</button><button class="btn g" id="unapplyAll">Сбросить все</button></div>
+  <p class="hint">Применяется только в этом браузере (localStorage), чтобы посмотреть пресет в блоке. Чтобы закрепить на сайте — «Копировать JSON» и прислать в чат.</p>
+  <h3>Мои пресеты</h3><div class="save"><input id="pname" placeholder="Название" maxlength="40"><button class="btn w" id="psave">Сохранить</button></div><div class="presets" id="plist"></div>
+  <div class="acts"><button class="btn g" id="copy">Копировать JSON</button><button class="btn g" id="copyAttr">Копировать для HTML</button><button class="btn g" id="paste">Вставить JSON</button><button class="btn w" id="png">PNG 2×</button></div>`;
+  const pn=document.getElementById('panel');pn.innerHTML=h;
+  pn.querySelectorAll('[data-k]').forEach(el=>{inputs[el.dataset.k]=el;el.addEventListener('input',()=>{state.p[el.dataset.k]=el.type==='color'?el.value:+el.value;state.pick=null;out(el.dataset.k);apply()})});
+  const $=id=>document.getElementById(id);
+  $('apply').onclick=()=>{const b=$('block').value,l=JSON.parse(localStorage.getItem(LSL)||'{}');l[b]=diff(state.p);localStorage.setItem(LSL,JSON.stringify(l));toast('Применено: '+SITE[b])};
+  $('unapply').onclick=()=>{const b=$('block').value,l=JSON.parse(localStorage.getItem(LSL)||'{}');delete l[b];localStorage.setItem(LSL,JSON.stringify(l));toast('Сброшено: '+SITE[b])};
+  $('unapplyAll').onclick=()=>{localStorage.removeItem(LSL);toast('Все блоки сброшены')};
+  $('openSite').onclick=()=>{const b=$('block').value;open(b==='solutions'?'../#products':'../','_blank')};
+  $('copy').onclick=async()=>{await navigator.clipboard.writeText(JSON.stringify(diff(state.p)));toast('Скопировано')};
+  $('copyAttr').onclick=async()=>{await navigator.clipboard.writeText(`<canvas data-plume='${JSON.stringify(diff(state.p))}'></canvas>`);toast('Скопировано')};
+  $('paste').onclick=async()=>{try{state.p=clean(JSON.parse(await navigator.clipboard.readText()));state.pick=null;sync();toast('Готово')}catch(e){toast('Не JSON')}};
+  $('png').onclick=exportPNG;
+  $('psave').onclick=()=>{const i=$('pname'),n=i.value.trim()||('Пресет '+(userP.length+1)),ex=userP.findIndex(x=>x.name===n),it={name:n,p:diff(state.p)};
+    if(ex>=0)userP[ex]=it;else userP.push(it);i.value='';saveP();renderP();toast('Сохранено')};
+  $('pname').onkeydown=e=>{if(e.key==='Enter')$('psave').click()};
+  renderP();
+}
+const saveP=()=>localStorage.setItem(LSP,JSON.stringify(userP));
+function renderP(){
+  const l=document.getElementById('plist');
+  l.innerHTML=userP.length?userP.map((x,i)=>`<div class="pr"><button class="btn nm" data-load="${i}">${esc(x.name)}</button><button class="btn" data-up="${i}" title="Перезаписать текущими">↻</button><button class="btn" data-del="${i}" title="Удалить">✕</button></div>`).join(''):'<div class="hint">Пока нет</div>';
+  l.querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{state.p=clean(userP[+b.dataset.load].p);state.pick=null;sync()});
+  l.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{userP[+b.dataset.up].p=diff(state.p);saveP();toast('Обновлено')});
+  l.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(!confirm('Удалить «'+userP[+b.dataset.del].name+'»?'))return;userP.splice(+b.dataset.del,1);saveP();renderP()});
+}
+const fmt=v=>Math.abs(v)>=10?Math.round(v):(+v).toFixed(2);
+const out=k=>{const o=document.querySelector(`[data-o="${k}"]`);if(o)o.textContent=fmt(state.p[k])};
+const apply=()=>{P.set(cv,state.p);save()};
+function sync(){
+  for(const k in inputs){inputs[k].value=state.p[k];out(k)}
+  picks.querySelectorAll('[data-pick]').forEach(b=>b.classList.toggle('on',b.dataset.pick===state.pick));
+  frames.querySelectorAll('[data-frame]').forEach(b=>b.classList.toggle('on',b.dataset.frame===state.frame));
+  apply();layout();
+}
+function exportPNG(){
+  const w=box.clientWidth,h=box.clientHeight,c=document.createElement('canvas');c.style.cssText=`position:fixed;left:-99999px;width:${w}px;height:${h}px`;document.body.appendChild(c);
+  P.attach(c,state.p,{always:true,res:2/Math.min(devicePixelRatio||1,2),preserve:true});P.pause(c,true);P.seek(c,10);
+  c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='plume.png';a.click();c.remove()});
+}
+build();sync();
+</script>
+</body>
+</html>
