@@ -1,6 +1,6 @@
 // Gas-plume backgrounds and jets. One shader, two combinable layers:
 //  - cloud: soft swirling plume on a dark-turquoise gradient (current Solutions, Agility, CTA);
-//  - jet:   gaseous plume — soft billows + wisps advected along the flow, emissive colours, particles, shock nodes;
+//  - jet:   gaseous plume — soft billows + wisps advected along the flow, emissive colours, shock nodes;
 //           works as a lone jet (amb 0) or as a full background (amb > 0). Editor: /plume/.
 // Markup: <canvas data-plume="solutions"> — preset name from PRESETS, or inline JSON data-plume='{"jet":1,...}'.
 // Overrides saved in the editor ("Apply on site") live in localStorage 'isp-plume-live' {name: params}.
@@ -16,7 +16,6 @@
     scale: 1, warp: .8, detail: 5, contrast: .45, stretch: 8,
     lineFreq: 10, lineSharp: 6, accAmt: .5,
     nodes: 1, nodeN: 2, nodePos: .72, nodeGap: .14,
-    specks: .05, speckSize: 1, speckAmt: .6,
     expo: 1, gamma: 1.1, glow: .35, amb: 0, flow: 1,
     k0: '#c8fff0', k1: '#19f0c0', k2: '#0d6a4c', k3: '#000000', acc: '#8ff7da'
   };
@@ -29,12 +28,12 @@
     horizon: { ...JET },
     meet: { ...JET, mirror: 1, jlen: .62, jpos: 1.1, w0: .1, nodePos: .74, k1: '#5fe0b4', k2: '#1a6e50', accAmt: .2 },
     nozzle: { ...JET, jlen: .9, jpos: .47, w0: .16, spread: -.9, head: .7, chev: .35, expo: .5, nodePos: .7, nodeGap: .14, soft: 1.6,
-      k0: '#d8ecff', k1: '#6fb0ff', k2: '#1d4a86', acc: '#9fd0ff', contrast: .4, accAmt: .15, specks: .05 },
+      k0: '#d8ecff', k1: '#6fb0ff', k2: '#1d4a86', acc: '#9fd0ff', contrast: .4, accAmt: .15 },
     ribbon: { ...JET, jang: 18, jlen: 1.7, w0: .04, expo: .55, halo: .6, gamma: 1, spread: -.5, nodes: 0, k0: '#d6f5ff', k1: '#5a9cff', k2: '#1e6b4a', acc: '#7fe0b0',
       stretch: 5, lineFreq: 20, accAmt: .35, glow: .25 },
     smoke: { ...JET, jang: 25, jlen: 1.8, jpos: .62, w0: .1, spread: .8, soft: 1.4, nodes: 0, amb: .6, head: .3,
       k0: '#bff7e6', k1: '#3fb8a0', k2: '#0b4a44', k3: '#020a0a', acc: '#8cf2db', scale: .9, warp: 2, contrast: 1, expo: .6, stretch: 2.5,
-      lineFreq: 9, accAmt: .2, specks: .08, flow: .6 }
+      lineFreq: 9, accAmt: .2, flow: .6 }
   };
   const COLS = Object.keys(DEFAULTS).filter(k => typeof DEFAULTS[k] === 'string');
   const NUMS = Object.keys(DEFAULTS).filter(k => typeof DEFAULTS[k] === 'number');
@@ -148,15 +147,6 @@ void main(){
   // emissive gas: colours add up like light instead of a flat ramp
   vec3 em=u_k2*v*1.1+u_k1*v*v*1.3+u_k0*pow(v,4.)*(.6+u_glow)+u_acc*wsp*wm*u_accAmt*.35;
   vec3 col=u_k3+1.-exp(-em*1.3);
-  if(u_specks>0.){
-   vec2 g=vec2(a*u_jlen-tt*.35,cr)*28./max(u_speckSize,.2);
-   vec2 id=floor(g),fr=fract(g)-.5;
-   if(h(id+17.)<u_specks){
-    vec2 o=(vec2(h(id+3.),h(id+9.))-.5)*.5;
-    float rr=.06+.12*h(id+5.);
-    col+=u_k0*smoothstep(rr,rr*.2,length(fr-o))*u_speckAmt*smoothstep(.05,.5,v)*(.4+.6*h(id+1.));
-   }
-  }
   c=u_cloud>0.?c+col-u_k3:col;
  }
  c+=(h(gl_FragCoord.xy+fract(uT))-.5)/255.*3.*u_grain;
