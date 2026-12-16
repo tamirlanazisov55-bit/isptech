@@ -677,3 +677,8 @@ html.is-scrolled body::before{opacity:1}
 /* Light button arrow: recolour while it is blurred out (like the letters), not before */
 .btn--light.has-glow .btn__arrow{background-color:#000;transition:background-color .45s ease}
 .btn--light.has-glow:hover .btn__arrow{background-color:#fff;transition:background-color 0s linear calc(var(--tb,0s) + .3s)}
+
+/* Light button letters recolour while blurred out (like the arrow), not while visible */
+.btn--light.has-glow .btn__c{color:#000;transition:color .45s ease}
+.btn--light.has-glow:hover .btn__c{color:#fff;transition:color 0s linear calc(var(--k,0s) + .3s)}
+.footer__col a{transition:color .3s ease}
