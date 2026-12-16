@@ -107,7 +107,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* 02 Stats + logos */
 .stats{padding:var(--s120) var(--px,120px) 100px}
 .stats__grid{display:grid;grid-template-columns:repeat(3,1fr)}
-.stat{display:flex;flex-direction:column;justify-content:flex-start;gap:var(--s24);min-height:177px;padding:var(--s32);background:var(--black-20)}
+.stat{display:flex;flex-direction:column;justify-content:space-between;gap:var(--s24);min-height:177px;padding:var(--s32);background:var(--black-20)}
 .stat:nth-child(3n+2),.stat:nth-child(3n){border-left:var(--hairline) solid var(--white-32)}
 .stat:nth-child(n+4){border-top:var(--hairline) solid var(--white-32);min-height:155px}
 .stat .lead{max-width:300px}
