@@ -35,7 +35,7 @@ canvas.drag{cursor:grabbing}canvas.hov{cursor:pointer}
 .mcard__partners{padding-top:10px;border-top:.5px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:24px}
 .mcard__partners[hidden]{display:none}
 .mcard__partners span{font:400 12px/1 "Suisse Intl","Helvetica Neue",Arial,sans-serif;color:rgba(255,255,255,.5)}
-.mcard__logos{display:flex;gap:14px;align-items:center;height:16px}.mcard__logos img{height:100%;width:auto;filter:brightness(0) invert(1);opacity:.9}
+.mcard__logos{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;min-height:16px}.mcard__logos img{height:16px;max-width:100%;width:auto;filter:brightness(0) invert(1);opacity:.9}
 .mcard__logos .hidden-logo{width:70px;height:12px;border-radius:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 14px,transparent 14px 18px);filter:blur(3.5px);opacity:.8}
 @media(max-width:1000px){.mcard{position:relative;left:auto;top:auto;bottom:auto;transform:none;width:auto;margin:0 12px 12px;flex-direction:row;gap:12px}.mcard__img{width:40%;flex:none}.mcard__in{padding:8px 4px}}
 .pill{position:absolute;left:0;top:0;display:flex;padding:12px;border-radius:6px;pointer-events:none;transition:opacity .3s;will-change:transform}
@@ -48,7 +48,7 @@ canvas.drag{cursor:grabbing}canvas.hov{cursor:pointer}
 @keyframes sv-float{0%,100%{transform:translateY(-1px) rotate(-2deg)}50%{transform:translateY(1px) rotate(2deg)}}
 @keyframes sv-fire{0%,100%{opacity:.3}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.pill__port svg,.pill__port .fl{animation:none}}
-.pill__logo{height:18px;display:flex;align-items:center}.pill__logo:empty{display:none}.pill__logo img{height:100%;width:auto;filter:brightness(0) invert(1);opacity:.9}.pill__logo .hidden-logo{width:86px;height:12px;border-radius:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 14px,transparent 14px 18px);filter:blur(3.5px);opacity:.8}
+.pill__logo{min-height:18px;display:flex;align-items:center;gap:10px}.pill__logo:empty{display:none}.pill__logo img{height:18px;width:auto;filter:brightness(0) invert(1);opacity:.9}.pill__logo .hidden-logo{width:86px;height:12px;border-radius:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 14px,transparent 14px 18px);filter:blur(3.5px);opacity:.8}
 .tabs{display:flex;gap:4px;align-items:flex-end;width:100%;padding:4px;border-radius:10px}
 .tabs button{flex:1 0 0;min-width:1px;padding:16px;border:0;border-radius:6px;background:rgba(255,255,255,0);font:500 14px/1 "Suisse Intl","Helvetica Neue",Arial,sans-serif;text-align:center;white-space:nowrap;color:rgba(255,255,255,.64);cursor:pointer;transition:background .35s,color .35s,box-shadow .35s}
 .tabs button:hover{color:#fff;background:rgba(255,255,255,.05)}
@@ -136,14 +136,15 @@ function height(la,lo){const i=cell(la,lo);if(!land[i])return -1;
 const M=[
  {tab:"Phoenix 2.1",img:"../assets/img/mission-phoenix.webp",label:"Reentry capsule",sv:"capsule",logo:"../assets/logos/atmos.svg",orb:{r:1.5,tilt:.34,rot:-PI/4},yaw:-.2,fx:"reentry",st:"Contracted"},
  {tab:"Phoenix 2.2",img:"../assets/img/mission-phoenix.webp",label:"Reentry capsule",sv:"capsule",logo:"../assets/logos/atmos.svg",orb:{r:1.56,tilt:.28,rot:-PI/4+.5},yaw:.3,fx:"reentry",st:"Contracted"},
- {tab:"Prospector I",img:"../assets/img/mission-prospector.webp",label:"Precursor to moon orbiters",sv:"probe",orb:{r:1.42,tilt:.3,rot:PI/4},yaw:1.6,fx:"moon",st:"Contracted"},
- {tab:"START2MOVE",img:"../assets/img/mission-start2move.webp",label:"ISPTech satellite mission with two propulsion systems and active ACDS control loop",sv:"smallsat",orb:{r:1.38,tilt:.42,rot:-.25},yaw:.6,fx:"maneuver",st:"Contracted"},
+ {tab:"Prospector I",img:"../assets/img/mission-prospector.webp",logos:[["../assets/logos/binar.svg",14],["../assets/logos/curtin-mono.svg",18]],label:"Precursor to moon orbiters",sv:"probe",orb:{r:1.42,tilt:.3,rot:PI/4},yaw:1.6,fx:"moon",st:"Contracted"},
+ {tab:"START2MOVE",img:"../assets/img/mission-start2move.webp",logos:[["../assets/logos/endurosat.png",20],["../assets/logos/dlr.svg?v=2",28],["../assets/logos/exolaunch.png",11]],label:"ISPTech satellite mission with two propulsion systems and active ACDS control loop",sv:"smallsat",orb:{r:1.38,tilt:.42,rot:-.25},yaw:.6,fx:"maneuver",st:"Contracted"},
  {tab:"Undisclosed",img:"../assets/img/mission-cubesat.webp",label:"Undisclosed customer satellites",hidden:1,sv:"probe",orb:{r:1.66,tilt:.22,rot:.12},multi:[{r:1.66,tilt:.22,rot:.12},{r:1.3,tilt:.5,rot:PI/2-.15},{r:1.5,tilt:.35,rot:-PI/3}],yaw:3,fx:"secret",st:"Contracted"}
 ];
 // ---------- canvas ----------
 const media=document.getElementById("media"),cv=document.getElementById("c"),ctx=cv.getContext("2d");
 const off=document.createElement("canvas"),octx=off.getContext("2d"),fld=document.createElement("canvas"),fctx=fld.getContext("2d");
 const pillL=document.getElementById("pillL"),pill=document.getElementById("pill"),pillT=document.getElementById("pillT"),pillP=document.getElementById("pillP"),pillS=document.getElementById("pillS");
+const extraPills=[1,2].map(k=>{const el=pill.cloneNode(true);el.removeAttribute("id");el.querySelectorAll("[id]").forEach(n=>n.removeAttribute("id"));el.querySelector(".pill__logo").innerHTML="";el.style.opacity=0;pill.parentNode.appendChild(el);return{k,el,pos:null}});
 let W,H,dpr,R,cx,cy,dots,phase="";
 // Fibonacci sphere: even spacing, no hole at the poles
 let gridStep=0;
@@ -168,6 +169,7 @@ new ResizeObserver(resize).observe(media);resize();
 let from=lay,to=lay,modeT=1;
 
 // ---------- state ----------
+const secretPts=[];
 let hoverPick=-1,sel=0,yaw=M[0].yaw,pitch=.38,vy=0,drag=null,spin=0,switchT=0,mouse=null,canvasHov=-1,satScreen=[],hoverA=0,pres=M.map((_,i)=>i?0:1),pillPos=null;
 const tabs=document.getElementById("tabs");
 M.forEach((m,i)=>{const b=document.createElement("button");b.setAttribute("role","tab");b.textContent=m.tab;b.onclick=()=>select(i);tabs.appendChild(b)});
@@ -200,14 +202,14 @@ const smoke=(()=>{const c=document.getElementById("mFx"),gl=c&&c.getContext("web
 M.forEach(m=>{if(m.img)new Image().src=m.img});
 function fillCard(m){const im=document.getElementById("mImg");im.innerHTML=m.img?`<img src="${m.img}" alt="${m.tab}">`:`<i>Render</i>`;im.classList.toggle("is-blur",!!m.hidden);
  document.getElementById("mT").textContent=m.hidden?"Undisclosed":m.tab;document.getElementById("mD").textContent=m.label;
- const lp=document.getElementById("mP");lp.hidden=!(m.logo||m.hidden);document.getElementById("mL").innerHTML=m.logo?`<img src="${m.logo}" alt="">`:m.hidden?'<i class="hidden-logo" aria-label="Logos not disclosed"></i><i class="hidden-logo" aria-hidden="true"></i>':"";}
+ const lg=m.logos||(m.logo?[m.logo]:[]);const lp=document.getElementById("mP");lp.hidden=!(lg.length||m.hidden);document.getElementById("mL").innerHTML=lg.length?lg.map(u=>Array.isArray(u)?`<img src="${u[0]}" alt="" style="height:${u[1]}px">`:`<img src="${u}" alt="">`).join(""):m.hidden?'<i class="hidden-logo" aria-label="Logos not disclosed"></i><i class="hidden-logo" aria-hidden="true"></i>':"";}
 function select(i){if(i===sel&&switchT)return;sel=i;switchT=performance.now()/1e3;[...tabs.children].forEach((b,j)=>b.setAttribute("aria-selected",j===i));
  const mc=document.getElementById("mcard"),m=M[i];(mc._t||[]).forEach(clearTimeout);mc._t=[];
  if(!select.ready||!smoke.on){select.ready=1;fillCard(m);mc.classList.remove("is-out");mc.style.height=""}
  else{smoke.play();mc.style.height=mc.offsetHeight+"px";mc.classList.add("is-out");
   mc._t.push(setTimeout(()=>{const h0=mc.offsetHeight;fillCard(m);mc.style.height="auto";const h1=mc.offsetHeight;mc.style.height=h0+"px";void mc.offsetHeight;mc.style.height=h1+"px";mc.classList.remove("is-out");
    mc._t.push(setTimeout(()=>{mc.style.height=""},800))},560))}
- pill.style.opacity=0;setTimeout(()=>{pillT.textContent=m.label;pillL.innerHTML=m.logo?`<img src="${m.logo}" alt="">`:"";pillPos=null},250)}
+ pill.style.opacity=0;setTimeout(()=>{pillT.textContent=m.label;const lg=m.logos||(m.logo?[m.logo]:[]);pillL.innerHTML=lg.map(u=>Array.isArray(u)?`<img src="${u[0]}" alt="" style="height:${u[1]}px">`:`<img src="${u}" alt="">`).join("");extraPills.forEach(e=>{e.el.querySelector("span").textContent=m.label;e.pos=null});pillPos=null},250)}
 select(0);
 const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*dpr,(e.clientY-r.top)*dpr]};
 let down=0;cv.addEventListener("pointerdown",()=>{down=1});
@@ -327,7 +329,7 @@ const FX={
    o2={r:lerp(o.r,oN.r,q),tilt:lerp(o.tilt,oN.tilt,q),rot:lerp(o.rot,oN.rot,q)};
   if(act){orbitLine(o,ph<.2?.9:.3);orbitLine(oN,ph>=.7?.9:.3,{dash:ph>=.7?null:[3,5]});if(ph>=.2&&ph<.7)orbitLine(o2,.9)}
   const th=TH(t*.28);sat(i,orbitPt(act?o2:o,th),act);if(act&&ph>=.2&&ph<.7)burn(orbitPt(o2,th),orbitPt(o2,th+.03),t);if(act)phase=ph<.2?"Initial orbit":ph<.7?"Burn · 2 ISPTech propulsion systems":"New orbit reached"},
- secret(m,i,act,t){m.multi.forEach((o,k)=>{orbitLine(o,.18);const th=t*.06+k*2.1,v=orbitPt(o,th),p=P(v),p2=P(orbitPt(o,th+.02));if(!k)satScreen[i]=p;if(!occl(v)){GA*=.7;arrow(p[0],p[1],Math.atan2(p2[1]-p[1],p2[0]-p[0]),dpr,1);GA/=.7}});if(act)phase="Orbit not disclosed · ISPTech propulsion"},
+ secret(m,i,act,t){m.multi.forEach((o,k)=>{orbitLine(o,.18);const th=t*.06+k*2.1,v=orbitPt(o,th),p=P(v),p2=P(orbitPt(o,th+.02));if(!k)satScreen[i]=p;else secretPts[k]=occl(v)?null:p;if(!occl(v)){GA*=.7;arrow(p[0],p[1],Math.atan2(p2[1]-p[1],p2[0]-p[0]),dpr,1);GA/=.7}});if(act)phase="Orbit not disclosed · ISPTech propulsion"},
  classified(m,i,act,t){band(m,i,t);if(act)phase="Orbit not disclosed · ISPTech propulsion"}
 };
 // ---------- loop ----------
@@ -354,6 +356,7 @@ function frame(){const tn=performance.now()/1e3;if(window.__paused||tn-prev<1/61
  const s=satScreen[sel];
  if(s&&pres[sel]>.6){pillPos=pillPos?[lerp(pillPos[0],s[0],.25),lerp(pillPos[1],s[1],.25)]:s;pill.style.opacity=1;
   const flip=pillPos[0]/dpr>media.clientWidth-300;pill.style.transform=`translate(${pillPos[0]/dpr+(flip?-34:34)}px,${pillPos[1]/dpr}px) translate(${flip?-100:0}%,-50%)`}else pill.style.opacity=0;
+ extraPills.forEach(e=>{const q=M[sel].multi&&pres[sel]>.6&&secretPts[e.k];if(q){e.pos=e.pos?[lerp(e.pos[0],q[0],.25),lerp(e.pos[1],q[1],.25)]:q;e.el.style.opacity=1;const fl=e.pos[0]/dpr>media.clientWidth-300;e.el.style.transform=`translate(${e.pos[0]/dpr+(fl?-34:34)}px,${e.pos[1]/dpr}px) translate(${fl?-100:0}%,-50%)`}else e.el.style.opacity=0});
  requestAnimationFrame(frame)}
 function seg(id,fn){const bs=[...document.querySelectorAll("#"+id+" button")];bs.forEach((b,i)=>b.onclick=()=>{bs.forEach((x,j)=>x.setAttribute("aria-pressed",j===i));fn(i)})}
 seg("segScale",i=>{prevMode=mode;mode=i;from={...lay};to=layout(i);modeT=0;Kfrom=Kcur;build(stepFor(to.R))});
