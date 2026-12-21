@@ -68,11 +68,11 @@ select option{background:#111}
   <div id="panel"></div>
 </div>
 <div id="toast"></div>
-<script src="../assets/js/plume.js?v=20261215z3"></script>
+<script src="../assets/js/plume.js?v=20261221a"></script>
 <script>
 const P=window.ISPPlume,D=P.DEFAULTS;
 // styles: the four refs + a background variant; every slider works on top of any style
-const STYLES={horizon:'Horizon',meet:'Meeting',nozzle:'Nozzle',ribbon:'Ribbon',smoke:'Smoke bg'};
+const STYLES={horizon:'Horizon',meet:'Meeting',nozzle:'Nozzle',ribbon:'Ribbon',hotfire:'Hot fire',smoke:'Smoke bg'};
 const BUILT=Object.fromEntries(Object.entries(STYLES).map(([k,v])=>[v,{...P.PRESETS[k],ref:k==='smoke'?'':k}]));
 const SITE={solutions:'Solutions',agility:'Agility',cta:'CTA'};
 const FRAMES={'Full':0,'Solutions':1,'Agility':1,'CTA':1};
@@ -96,10 +96,11 @@ const GRADES=[
  {n:'Planet 08',s:['#010304','#16283a','#4f80b3','#a8cff5'],g:'#c0dcf8'}];
 const grade=(p,i,bg)=>{const G=GRADES[i];Object.assign(p,{k2:G.s[1],k1:G.s[2],k0:G.s[3],acc:G.g});if(bg)p.k3=p.amb>0?G.s[0]:'#000000'};
 const ANCHORS=['Centre','Left','Right','Bottom','Top'],ANG=[null,0,180,90,-90];
-const COLORS=[['k0','Highlight'],['k1','Light'],['k2','Mid'],['k3','Background'],['acc','Wisps']];
+const COLORS=[['k0','Highlight'],['k1','Light'],['k2','Mid'],['k3','Background'],['acc','Wisps'],['k4','Sheath']];
 const PARAMS=[
  ['Shape',[['jang','Direction °',-180,180,1],['jlen','Length',.3,2.5,.01],['jpos','Start (centre anchor)',0,1.3,.01],['w0','Width',.01,.5,.001],['spread','Spread',-1,1,.01],['soft','Edge hardness',.6,4,.01],['tip','Tail fade',.02,1,.01],['core','Core',0,3,.01],['halo','Halo',0,2,.01],['head','Nozzle glow',0,3,.01]]],
  ['Texture',[['scale','Scale',.2,4,.01],['warp','Swirl',0,3,.01],['detail','Detail',1,7,1],['contrast','Billows',0,1.5,.01],['stretch','Stretch',.5,20,.01]]],
+ ['Hot fire',[['coreW','Core width',.005,.08,.001],['cells','Shock cells',0,14,1],['cellLen','Cell length',.04,.3,.001],['cellDecay','Cell fade',0,4,.01],['distort','Heat distortion',0,4,.01],['sheath','Orange sheath',0,3,.01],['sheathLen','Sheath length',1,15,.1],['plume','Plume',0,3,.01]]],
  ['Wisps',[['accAmt','Brightness',0,2,.01],['lineFreq','Frequency',1,40,.1],['lineSharp','Thinness',1,30,.1]]],
  ['Shock nodes',[['nodes','Brightness',0,3,.01],['nodeN','Count',0,6,1],['nodePos','Position',0,1.2,.005],['nodeGap','Spacing',.03,.4,.005],['chev','Chevron',0,2,.01]]],
  ['Light',[['expo','Exposure',.2,5,.01],['gamma','Balance',.3,3,.01],['glow','Glow',0,2,.01],['sat','Saturation',0,2.5,.01],['amb','Background fill',0,2,.01],['grain','Grain',0,3,.01]]],
@@ -167,11 +168,11 @@ const inputs={};
 function build(){
   let h='<div class="acts" style="margin:0 0 20px"><button class="btn w" id="rnd2">⟳ Random plume</button></div><h3>Colour grade</h3><div class="sw" id="sw"></div><p class="hint">Top row: globe · bottom row: planets</p><h3>Colours</h3><div class="cols">';
   for(const [k,l] of COLORS)h+=`<label class="col">${l}<input type="color" data-k="${k}"></label>`;
-  h+=`</div><div class="acts"><button class="btn g" id="mirror">Mirror</button></div>
+  h+=`</div><div class="acts"><button class="btn g" id="mirror">Mirror</button><button class="btn g" id="hfBtn">Hot fire mode</button></div>
   <h3>Anchor</h3><div class="seg anc" id="anc">${ANCHORS.map((a,i)=>`<button class="btn" data-anc="${i}">${a}</button>`).join('')}</div>
   <div class="row"><label>Inset</label><input type="range" min="0" max=".4" step=".005" data-k="inset"><output data-o="inset"></output></div>
   <div class="row"><label>Edge position</label><input type="range" min="-.5" max=".5" step=".005" data-k="edge"><output data-o="edge"></output></div>`;
-  for(const [g,list] of PARAMS){h+=`<h3>${g}</h3>`;for(const [k,l,mi,ma,st] of list)h+=`<div class="row"><label title="${l}">${l}</label><input type="range" min="${mi}" max="${ma}" step="${st}" data-k="${k}"><output data-o="${k}"></output></div>`}
+  for(const [g,list] of PARAMS){h+=`<div data-grp="${g}"><h3>${g}</h3>`;for(const [k,l,mi,ma,st] of list)h+=`<div class="row"><label title="${l}">${l}</label><input type="range" min="${mi}" max="${ma}" step="${st}" data-k="${k}"><output data-o="${k}"></output></div>`;h+='</div>'}
   h+=`<h3>Try on site</h3><div class="save"><select id="block">${Object.entries(SITE).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><button class="btn w" id="apply">Apply</button></div>
   <label class="hint chk"><input type="checkbox" id="over" onchange="post()"> on top of the block background</label>
   <div class="acts"><button class="btn g" id="openSite">Open site</button><button class="btn g" id="unapply">Reset block</button><button class="btn g" id="unapplyAll">Reset all</button></div>
@@ -185,6 +186,7 @@ function build(){
   GRADES.forEach((g,i)=>{const b=document.createElement('button');b.title=g.n;b.style.background=`radial-gradient(circle at 30% 30%,${g.s[3]},${g.s[2]} 30%,${g.s[1]} 60%,${g.s[0]})`;
     b.onclick=()=>{state.grade=i;grade(state.p,i,state.p.amb>0);state.pick=null;sync()};$('sw').appendChild(b)});
   document.querySelectorAll('[data-anc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.anc;state.p.anchor=i;if(ANG[i]!=null){state.p.jang=ANG[i];state.p.jlen=Math.min(state.p.jlen,1)}state.pick=null;sync()});
+  $('hfBtn').onclick=()=>{state.p.mode=state.p.mode?0:1;state.pick=null;sync()};
   $('mirror').onclick=()=>{state.p.mirror=state.p.mirror?0:1;state.pick=null;sync()};
   $('apply').onclick=()=>{const b=$('block').value,l=JSON.parse(localStorage.getItem(LSL)||'{}');const d=diff(state.p);if($('over').checked){delete d.cloud}l[b]=d;localStorage.setItem(LSL,JSON.stringify(l));toast('Applied: '+SITE[b])};
   $('unapply').onclick=()=>{const b=$('block').value,l=JSON.parse(localStorage.getItem(LSL)||'{}');delete l[b];localStorage.setItem(LSL,JSON.stringify(l));toast('Reset: '+SITE[b])};
@@ -215,6 +217,8 @@ function sync(){
   for(const k in inputs){inputs[k].value=state.p[k];out(k)}
   picks.querySelectorAll('[data-pick]').forEach(b=>b.classList.toggle('on',b.dataset.pick===state.pick));
   document.getElementById('mirror').classList.toggle('on',!!state.p.mirror);
+  document.getElementById('hfBtn').classList.toggle('on',!!state.p.mode);
+  document.querySelectorAll('[data-grp]').forEach(g=>g.style.display=(g.dataset.grp==='Hot fire')===!!state.p.mode||!['Hot fire','Wisps'].includes(g.dataset.grp)?'':'none');
   document.querySelectorAll('[data-anc]').forEach(b=>b.classList.toggle('on',+b.dataset.anc===state.p.anchor));
   [...document.getElementById('sw').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===state.grade));
   const ri=document.getElementById('ref');if(state.ref)ri.src='ref/'+state.ref+'.jpg';ri.style.display=refOn&&state.ref?'block':'none';

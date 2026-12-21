@@ -11,13 +11,15 @@
     cloud: 1, cx: .5, cy: 1, ang: 90, len: 1, haze: 1,
     bg0: '#010506', bg1: '#031313', c1: '#1a8c85', c2: '#8cf2db', c3: '#ebfff7',
     // jet layer: passes through the frame centre; jpos = share of the length before the centre
-    jet: 0, jang: 0, jlen: 1.35, jpos: .55, mirror: 0, anchor: 0, inset: .04, edge: 0,
+    jet: 0, mode: 0, jang: 0, jlen: 1.35, jpos: .55, mirror: 0, anchor: 0, inset: .04, edge: 0,
     w0: .09, spread: -.85, soft: 1.6, tip: .3, head: 0, chev: 0, halo: .35, core: .5,
     scale: 1, warp: .8, detail: 5, contrast: .45, stretch: 8,
     lineFreq: 10, lineSharp: 6, accAmt: .5,
     nodes: 1, nodeN: 2, nodePos: .72, nodeGap: .14,
     expo: 1, gamma: 1.1, glow: .35, sat: 1.25, amb: 0, flow: 1,
-    k0: '#c8fff0', k1: '#19f0c0', k2: '#0d6a4c', k3: '#000000', acc: '#8ff7da'
+    k0: '#c8fff0', k1: '#19f0c0', k2: '#0d6a4c', k3: '#000000', acc: '#8ff7da', k4: '#ff9a3c',
+    // hot fire mode
+    coreW: .022, cells: 7, cellLen: .13, cellDecay: 1.4, distort: 1, sheath: 1, sheathLen: 5, plume: 1
   };
   const JET = { cloud: 0, jet: 1 };
   const PRESETS = {
@@ -32,6 +34,9 @@
       k0: '#d8ecff', k1: '#6fb0ff', k2: '#1d4a86', acc: '#9fd0ff', contrast: .4, accAmt: .15 },
     ribbon: { ...JET, jang: 18, jlen: 1.7, w0: .04, expo: .55, halo: .6, gamma: 1, spread: -.5, nodes: 0, k0: '#d6f5ff', k1: '#5a9cff', k2: '#1e6b4a', acc: '#7fe0b0',
       stretch: 5, lineFreq: 20, accAmt: .35, glow: .25 },
+    hotfire: { ...JET, mode: 1, jlen: 1.6, jpos: .31, w0: .17, spread: 0, soft: 1.8, tip: .2, core: 1, halo: .3, nodes: 1, expo: .9,
+      k0: '#b9b4ff', k1: '#465f30', k2: '#a39d4e', k4: '#e0a040', k3: '#020203', contrast: .6, scale: .7, warp: 1.2, stretch: 4, sat: 1, flow: 1.2,
+      plume: .55, sheath: .8, sheathLen: 6, distort: .45, nodes: .55 },
     smoke: { ...JET, jang: 25, jlen: 1.8, jpos: .62, w0: .1, spread: .8, soft: 1.4, nodes: 0, amb: .6, head: .3,
       k0: '#bff7e6', k1: '#3fb8a0', k2: '#0b4a44', k3: '#020a0a', acc: '#8cf2db', scale: .9, warp: 2, contrast: 1, expo: .6, stretch: 2.5,
       lineFreq: 9, accAmt: .2, flow: .6 }
@@ -159,6 +164,28 @@ void main(){
   float v=pow(1.-exp(-(dd+amb*.45)*u_expo*(1.+.4*uBoost)),u_gamma);
   // emissive gas: colours add up like light instead of a flat ramp
   vec3 em=u_k2*v*1.1+u_k1*v*v*1.3+u_k0*pow(v,4.)*(.6+u_glow)+u_acc*wsp*wm*u_accAmt*.35;
+  if(u_mode>.5){
+   // hot fire (static-fire photo): white-violet core with Mach diamonds, orange sheath at the nozzle,
+   // green plume widening downstream, the whole jet wobbling through heat haze
+   float aa=max(a,0.);
+   float hz=snoise(vec3(al*9.-tt*5.,cr*22.,tt*1.1))*.65+snoise(vec3(al*23.-tt*9.,cr*48.,tt*1.9))*.35;
+   float crd=cr+hz*u_distort*.006*(.3+aa*1.4);
+   float ad=a+hz*u_distort*.008;
+   float ex=smoothstep(-.004,.006,a);
+   float wc=u_coreW*(1.+aa*.6);
+   float P=u_cellLen,ph=ad/P;
+   float pinch=.5+.5*abs(cos(3.14159*ph));
+   float core=exp(-pow(crd/(wc*pinch),2.))*ex*exp(-aa*u_cellDecay*1.1)*(.55+.45*(1.-abs(cos(3.14159*ph))));
+   float fp=fract(ph),ci=floor(ph);
+   float kn=exp(-pow((fp-.5)/.26,2.)-pow(crd/(wc*(.4+.35*sin(fp*3.14159))),2.))*ex*exp(-ci*u_cellDecay*P*3.)*step(ci,u_cells-1.);
+   float nz=exp(-pow(a/.012,2.)-pow(cr/(wc*1.3),2.));
+   float shw=wc*(1.2+aa*4.5);
+   float sh=(exp(-pow((abs(crd)-shw)/(wc*.9+aa*.03),2.))+.1*exp(-pow(cr/(shw*1.3),2.)))*ex*exp(-aa*u_sheathLen)*u_sheath;
+   float wpl=u_w0*(.2+aa*1.4*(1.+u_spread*1.5));
+   float pl=exp(-pow(abs((cr+wv.y*u_warp*.05)/wpl),u_soft))*smoothstep(.0,.45,a)*(1.-smoothstep(1.-u_tip,1.25,a))*max(0.,1.+u_contrast*b*1.6)*u_plume;
+   float hzs=u_halo*.35*(.5+.5*b)*exp(-pow(cr/(wpl*2.5+.05),2.))*smoothstep(.1,.6,a);
+   em=(u_k1*(pl*.8+hzs)+u_k2*pl*pl*.6+u_k4*sh*1.2+u_k0*(core*u_core*.9+kn*u_nodes*2.+nz*.6)+u_k0*amb*.05)*u_expo*(1.+.4*uBoost);
+  }
   // hue-preserving tonemap: compress luminance only, so colours stay saturated instead of washing to white
   float lu=dot(em,vec3(.2126,.7152,.0722));
   vec3 col=em*(1.-exp(-lu*1.6))/max(lu,1e-4);
