@@ -630,24 +630,6 @@ html.has-sat-cursor,html.has-sat-cursor *{cursor:none!important}
 @media (max-width:767px){.hw{aspect-ratio:4/5}.hardware .carousel__track{padding-right:40px}}
 @media (max-width:767px){.person{grid-template-columns:1fr}}
 /* 03 Solutions: three cards by spacecraft class (ref: EnduroSat "Your fleet"); hover = card grows, craft comes closer */
-.sol-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s8)}
-.sol{position:relative;display:flex;flex-direction:column;border:var(--hairline) solid var(--white-32);border-radius:var(--r-card);background:rgba(0,0,0,.72);overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s ease;z-index:0}
-.sol:hover{border-color:rgba(255,255,255,.16)}
-.sol__visual{position:relative;height:200px;overflow:hidden;margin:0 var(--s8) var(--s8);border-radius:var(--r-container);background:#000}
-.sol__visual img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.sol:hover .sol__visual img{transform:scale(1.08) translate(1.5%,-1.5%)}
-.sol__visual img{object-fit:contain}
-.sol[data-sol="0"] .sol__visual img{position:absolute;left:8.75%;top:13.6%;width:83.3%;height:80%;object-fit:cover}
-.sol[data-sol="2"] .sol__visual img{object-fit:cover}
-.sol__visual::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(0,0,0,0) 35%,rgba(0,0,0,0) 70%,rgba(0,0,0,.6))}
-.sol__body{display:flex;flex-direction:column;gap:var(--s16);padding:var(--s8) var(--s24) var(--s24);flex:1}
-.sol__list{list-style:none;display:flex;flex-direction:column;gap:var(--s12);flex:1;margin-bottom:var(--s16)}
-.sol__list li{position:relative}
-.sol__cta{align-self:stretch;justify-content:space-between}
-.sol__cat{margin:0;padding:var(--s24) var(--s24) var(--s16);min-height:88px;font-size:20px;font-weight:500;line-height:1.2}
-.sol__range{color:var(--white-50);margin-left:2px}
-@media (max-width:1199px){.sol-grid{grid-template-columns:1fr}.sol{display:grid;grid-template-columns:300px 1fr;grid-template-rows:auto 1fr}.sol__visual{grid-column:1;grid-row:1/3;height:auto;min-height:280px;margin:var(--s8)}.sol__cat{grid-column:2;grid-row:1}.sol__body{grid-column:2;grid-row:2}}
-@media (max-width:767px){.sol{display:flex;flex-direction:column}.sol__visual{flex:none;height:220px;margin:0 var(--s8) var(--s8)}.sol__body{padding:var(--s8) var(--s16) var(--s24)}.sol__cat{padding:var(--s16);min-height:0}}
 /* hardware: peeking photos are dimmed, blur only in a soft band at the screen edges */
 .hw:not(.is-active){filter:brightness(.55)}
 .hardware .carousel-wrap::before,.hardware .carousel-wrap::after{content:"";position:absolute;top:0;bottom:0;z-index:2;pointer-events:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -661,7 +643,6 @@ html.has-sat-cursor,html.has-sat-cursor *{cursor:none!important}
 .post.is-anim .post__go>.btn__arrow{animation:softin .7s cubic-bezier(.22,1,.36,1) calc(var(--tb,0s) + .08s) both}
 @keyframes arrowswap{0%{opacity:1;translate:0}40%{opacity:0;translate:8px 0}41%{opacity:0;translate:-8px 0}100%{opacity:1;translate:0}}
 /* Solutions card hierarchy: 1 spacecraft type, 2 thrust range (both over the photo), 3 product */
-.sol__name{font-weight:500}
 .number__sign{margin-right:.12em}
 /* Sticky header: logo and nav stay on top while scrolling, logo shrinks */
 .hero__logo,.nav{position:fixed;z-index:50}
@@ -685,3 +666,23 @@ html.is-scrolled body::before{opacity:1}
 .btn--light.has-glow .btn__c{color:#000;transition:color .45s ease}
 .btn--light.has-glow:hover .btn__c{color:#fff;transition:color 0s linear calc(var(--k,0s) + .3s)}
 .footer__col a{transition:color .3s ease}
+
+/* Products — fleet layout (ref EnduroSat "Your fleet", Figma 2364:2742) */
+.fleet{display:flex;flex-direction:column;gap:var(--s56)}
+.fleet__item{display:flex;flex-direction:column;gap:var(--s32)}
+.fleet__item--feat{display:grid;grid-template-columns:445px 1fr;align-items:center;gap:var(--s8)}
+.fleet__item--feat .fleet__text{grid-column:1;grid-row:1}
+.fleet__item--feat .fleet__visual{grid-column:2;grid-row:1;height:520px}
+.fleet__row{display:grid;grid-template-columns:1fr 1fr;gap:var(--s8)}
+.fleet__visual{position:relative;height:380px;display:flex;align-items:center;justify-content:center}
+.fleet__visual img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;mix-blend-mode:lighten;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.fleet__item:hover .fleet__visual img{transform:scale(1.04)}
+.fleet__text{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s24)}
+.fleet__title{display:flex;flex-direction:column;gap:var(--s8)}
+.fleet__cat{margin:0;font-size:16px;font-weight:500;line-height:1.2;color:var(--white-50)}
+.fleet__name{margin:0;font-size:42px;font-weight:500;line-height:1.4}
+.fleet__range{color:var(--white-50);white-space:nowrap}
+.fleet__list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s12)}
+@media (max-width:1199px){.fleet__item--feat{grid-template-columns:1fr;gap:var(--s32)}.fleet__item--feat .fleet__visual{grid-column:1;grid-row:1;height:420px}.fleet__item--feat .fleet__text{grid-row:2}.fleet__name{font-size:34px}}
+@media (max-width:767px){.fleet__row{grid-template-columns:1fr;gap:var(--s56)}.fleet__visual,.fleet__item--feat .fleet__visual{height:260px}.fleet__name{font-size:28px}}
+@media (prefers-reduced-motion:reduce){.fleet__visual img{transition:none}.fleet__item:hover .fleet__visual img{transform:none}}
