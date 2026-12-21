@@ -277,7 +277,7 @@ document.querySelectorAll('.tabs').forEach(l => { const a = l.querySelector('.ta
   }
 
   // Sections
-  const CARDS = '.stat,.logos__viewport,.products .stage,.fleet__visual img,.fleet__text,.kpi,.compare,.hardware .carousel-wrap,.benefit,.carousel-wrap,.quotes__body,.team__media,.missions iframe,.whyus .tabs,.whyus__panel,.news__grid > *,.footer__brand,.footer__col,.footer__bottom';
+  const CARDS = '.stat,.logos__viewport,.products .stage,.fleet__visual img,.fleet__text,.kpi,.compare,.hardware .carousel-wrap,.benefit,.carousel-wrap,.quotes__body,.team__photo,.missions iframe,.whyus .tabs,.whyus__panel,.news__grid > *,.footer__brand,.footer__col,.footer__bottom';
   const TEXT = '.label:not(.post__go),.lead:not(.whyus .lead),.products__head p,.head p,.whyus__head p,.tabs:not(.whyus .tabs):not(.built .tabs),.cta .btn,.benefits__head .icon-btn,.news__head .btn,.whyus__head .btn,.benefits > .btn';
   const secs = [...document.querySelectorAll('main > section:not(.hero), body > section:not(.hero), .page > section:not(.hero), footer')];
   const seen = new Set();
