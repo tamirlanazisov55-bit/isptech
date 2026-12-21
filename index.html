@@ -7,7 +7,7 @@
 <meta name="googlebot" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>ISPTech — Preview</title>
-<link rel="stylesheet" href="assets/css/styles.css?v=20261216dx">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261221r">
 <script>if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0);addEventListener('pageshow',function(){scrollTo(0,0)});(function(){var r=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('intro');function z(){var w=r.clientWidth||innerWidth,k=w>=1200?(w>1440?Math.min(1.25,1+(w-1440)/4480):w/1440):1;r.style.setProperty('--z',k);var hx=w>=1200?Math.round(w/k*120/1440):120;r.style.setProperty('--hx',hx+'px');r.style.setProperty('--px',(w>=1200?Math.max(hx,Math.round((w/k-1200)/2)):120)+'px');r.style.setProperty('--hh',Math.max(560,innerHeight/k-(w<768?16:20))+'px')}z();addEventListener('resize',z)})()</script>
 </head>
 <body>
@@ -218,15 +218,24 @@
 <section class="section stack-56 quotes">
   <h2 class="h2">From the teams we fly with</h2>
   <div class="quotes__body">
-    <div class="quotes__track">
-      <figure class="quote">
-        <blockquote>“Our contract with ISPTech is a testament to the short lead time, the great capabilities of their thrusters and propulsion systems, and the capable team behind them.”</blockquote>
-        <figcaption class="person"><img src="assets/img/avatar-klaus.png" alt=""><div><p class="name">Sebastian Klaus</p><p class="role">CEO and CO-Founder ATMOS</p></div><img class="quote__logo" src="assets/logos/atmos.svg" alt="ATMOS Space Cargo"></figcaption>
+    <span class="quotes__mark" aria-hidden="true">“</span>
+    <div class="quotes__stage">
+      <figure class="quote is-active" id="quote-0" role="tabpanel">
+        <blockquote>Our contract with ISPTech is a testament to the short lead time, the great capabilities of their thrusters and propulsion systems, and the capable team behind them.</blockquote>
+        <figcaption class="quote__author"><p class="name">Sebastian Klaus</p><p class="role">CEO and CO-Founder</p><p class="org">ATMOS Space Cargo</p></figcaption>
       </figure>
-      <figure class="quote">
-        <blockquote>“Significant deltaV in a short amount of time is critical to mission success. I believe the ISPTech system is not only world-class, it’s world-leading.”</blockquote>
-        <figcaption class="person"><img src="assets/img/avatar-bland.png" alt=""><div><p class="name">Phil Bland</p><p class="role">Director of the Space Science and Technology Centre</p></div><img class="quote__logo" src="assets/logos/curtin-mono.svg" alt="Curtin University"></figcaption>
+      <figure class="quote" id="quote-1" role="tabpanel" aria-hidden="true">
+        <blockquote>Significant deltaV in a short amount of time is critical to mission success. I believe the ISPTech system is not only world-class, it’s world-leading.</blockquote>
+        <figcaption class="quote__author"><p class="name">Phil Bland</p><p class="role">Director of the Space Science and Technology Centre</p><p class="org">Curtin University</p></figcaption>
       </figure>
+      <div class="arrows quotes__arrows">
+        <button class="icon-btn icon-btn--prev glass-btn" data-qprev aria-label="Previous quote"><img src="assets/icons/arrow-right-dots-sm.svg?v=2" alt=""></button>
+        <button class="icon-btn glass-btn" data-qnext aria-label="Next quote"><img src="assets/icons/arrow-right-dots-sm.svg?v=2" alt=""></button>
+      </div>
+    </div>
+    <div class="quotes__tabs" role="tablist" aria-label="Customer quotes">
+      <button class="quotes__tab is-active" role="tab" aria-selected="true" aria-controls="quote-0"><img src="assets/logos/atmos.svg" alt="ATMOS Space Cargo"></button>
+      <button class="quotes__tab" role="tab" aria-selected="false" aria-controls="quote-1"><img src="assets/logos/curtin-mono.svg" alt="Curtin University"></button>
     </div>
   </div>
 </section>
@@ -337,7 +346,7 @@
 </footer>
 
 </main>
-<script src="assets/js/main.js?v=20261216a" defer></script>
+<script src="assets/js/main.js?v=20261221q" defer></script>
 <script src="assets/js/spheres.js?v=20261215r" defer></script>
 <script src="assets/js/orbs-gl.js?v=20261215r" defer></script>
 <script src="assets/js/plume.js?v=20261221b" defer></script>
