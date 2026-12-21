@@ -77,6 +77,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .section{padding:var(--s120) var(--px,120px)}
 .section--inset{padding:var(--s10)}
 .card{position:relative;overflow:hidden;border-radius:var(--r-card)}
+.stats__head{display:flex;flex-direction:column;gap:var(--s12)}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s24)}
 .head .h2{max-width:620px}
 .head .lead{width:445px;flex:none}
