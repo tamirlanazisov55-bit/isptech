@@ -277,7 +277,7 @@ document.querySelectorAll('.tabs').forEach(l => { const a = l.querySelector('.ta
   }
 
   // Sections
-  const CARDS = '.stat,.logos__viewport,.products .stage,.fleet__visual img,.fleet__text,.kpi,.compare,.hardware .carousel-wrap,.benefit,.carousel-wrap,.quote,.team__media,.missions iframe,.whyus .tabs,.whyus__panel,.news__grid > *,.footer__brand,.footer__col,.footer__bottom';
+  const CARDS = '.stat,.logos__viewport,.products .stage,.fleet__visual img,.fleet__text,.kpi,.compare,.hardware .carousel-wrap,.benefit,.carousel-wrap,.quotes__body,.team__media,.missions iframe,.whyus .tabs,.whyus__panel,.news__grid > *,.footer__brand,.footer__col,.footer__bottom';
   const TEXT = '.label:not(.post__go),.lead:not(.whyus .lead),.products__head p,.head p,.whyus__head p,.tabs:not(.whyus .tabs):not(.built .tabs),.cta .btn,.benefits__head .icon-btn,.news__head .btn,.whyus__head .btn,.benefits > .btn';
   const secs = [...document.querySelectorAll('main > section:not(.hero), body > section:not(.hero), .page > section:not(.hero), footer')];
   const seen = new Set();
@@ -322,3 +322,18 @@ document.querySelectorAll('.hero__logo-link img, .footer__brand img').forEach(as
 
 // Sticky header: shrink the logo once the page is scrolled
 (() => { const r = document.documentElement, on = () => r.classList.toggle('is-scrolled', scrollY > 40); addEventListener('scroll', on, { passive: true }); on(); })();
+
+// 09 quotes: one quote at a time, logo tabs + arrows
+(() => {
+  const root = document.querySelector('.quotes'); if (!root) return;
+  const qs = [...root.querySelectorAll('.quote')], tabs = [...root.querySelectorAll('.quotes__tab')];
+  let cur = 0;
+  const go = i => {
+    cur = (i + qs.length) % qs.length;
+    qs.forEach((q, k) => { q.classList.toggle('is-active', k === cur); q.setAttribute('aria-hidden', k === cur ? 'false' : 'true'); });
+    tabs.forEach((t, k) => { t.classList.toggle('is-active', k === cur); t.setAttribute('aria-selected', k === cur ? 'true' : 'false'); });
+  };
+  tabs.forEach((t, k) => t.addEventListener('click', () => go(k)));
+  root.querySelector('[data-qprev]').addEventListener('click', () => go(cur - 1));
+  root.querySelector('[data-qnext]').addEventListener('click', () => go(cur + 1));
+})();
