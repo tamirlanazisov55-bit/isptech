@@ -99,8 +99,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nav__group{display:flex;border-radius:var(--r-button)}
 .nav__group a{padding:var(--s16);font-family:var(--mono);font-weight:500;font-size:16px;line-height:1;text-transform:uppercase;transition:opacity .2s}
 .nav__group a:hover{opacity:.6}
-.hero__bottom{position:absolute;left:max(30px,calc(var(--hx,120px) - 90px));right:max(30px,calc(var(--hx,120px) - 90px));bottom:max(30px,14vh);display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s24)}
-.hero__left{display:flex;flex-direction:column;gap:var(--s32);width:628px}
+.hero__bottom{position:absolute;left:max(30px,calc(var(--hx,120px) - 90px));right:max(30px,calc(var(--hx,120px) - 90px));bottom:max(30px,30vh);display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s24)}
+.hero__left{display:flex;flex-direction:column;gap:var(--s16);width:628px}
+.hero__ctas{margin-top:var(--s24)}
 .hero__left .display{max-width:441px}
 .hero__ctas{display:flex;gap:var(--s8)}
 .hero__desc{width:441px;font-size:16px;line-height:1.4;color:var(--white-80);text-wrap:balance}
@@ -388,7 +389,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .hero__logo{left:20px;top:20px;width:100px;height:72px}
   .nav{right:20px;top:20px}.nav__group{display:none}
   .hero__bottom{left:20px;right:20px;bottom:24px;gap:var(--s24)}
-  .hero__left{gap:var(--s24)}
+  .hero__left{gap:var(--s12)}
   .display{font-size:32px}
   .h2{font-size:24px}
   .hero__ctas{flex-wrap:wrap}
