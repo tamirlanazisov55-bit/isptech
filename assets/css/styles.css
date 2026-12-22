@@ -28,7 +28,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* Type */
 .display{font-weight:500;font-size:64px;line-height:1.05;letter-spacing:-.01em}
-.h2{font-weight:500;font-size:40px;line-height:1.1;letter-spacing:-.01em}
+.h2{font-weight:500;font-size:32px;line-height:1.15;letter-spacing:-.01em}
 .h3{font-weight:500;font-size:24px;line-height:1.2;letter-spacing:-.12px}
 .thesis{font-weight:500;font-size:24px;line-height:1.25;letter-spacing:-.12px}
 .lead{font-size:18px;line-height:1.4;color:var(--white-80)}
@@ -492,7 +492,7 @@ canvas.whyus__bg{display:block}
 @media (max-width:767px){
   .section,.stats{padding-top:88px;padding-bottom:88px}
   .display{font-size:44px;line-height:1;letter-spacing:-.02em}
-  .h2{font-size:34px;line-height:1.05;letter-spacing:-.02em}
+  .h2{font-size:28px;line-height:1.1;letter-spacing:-.01em}
   .lead{font-size:16px;line-height:1.4}
   .btn{padding:16px;min-height:48px}
   .hero__ctas{flex-wrap:nowrap;gap:var(--s8)}
@@ -667,7 +667,9 @@ html.is-scrolled body::before{opacity:1}
 .quote{grid-area:1/1;display:flex;flex-direction:column;gap:var(--s32);opacity:0;visibility:hidden;filter:blur(8px);transition:opacity .6s cubic-bezier(.65,0,.35,1),filter .6s cubic-bezier(.65,0,.35,1),visibility 0s .6s}
 .quote.is-active{opacity:1;visibility:visible;filter:none;transition-delay:0s}
 .quote blockquote{font-size:32px;line-height:1.25;letter-spacing:-.01em;max-width:1000px;text-indent:-.42em;text-wrap:pretty}
-.quote__author{display:flex;flex-direction:column;gap:4px;padding-right:140px}
+.quote__author{display:flex;align-items:center;gap:var(--s16);padding-right:140px}
+.quote__author>div{display:flex;flex-direction:column;gap:4px}
+.quote__avatar{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover}
 .quote__author .name{font-weight:500;font-size:16px;line-height:1.4}
 .quote__author .role{font-size:14px;line-height:1.4;color:var(--white-80)}
 .quote__author .org{font-size:14px;line-height:1.4;color:var(--white-50)}
@@ -683,7 +685,7 @@ html.is-scrolled body::before{opacity:1}
 @media (prefers-reduced-motion:reduce){.quote{transition:none}}
 @media (min-width:768px) and (max-width:1199px){.display{font-size:52px}}
 
-@media (min-width:768px) and (max-width:1199px){.h2{font-size:34px}.thesis{font-size:22px}}
+@media (min-width:768px) and (max-width:1199px){.h2{font-size:30px}.thesis{font-size:22px}}
 
 /* 08 benefits: 3×2 grid, rows aligned via subgrid (Miro 21.12) */
 .benefits__grid{display:grid;grid-template-columns:repeat(3,1fr);column-gap:var(--s32);row-gap:var(--s56)}
