@@ -7,7 +7,7 @@
 <meta name="googlebot" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>ISPTech — Preview</title>
-<link rel="stylesheet" href="assets/css/styles.css?v=20261222a">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261222c">
 <script>if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0);addEventListener('pageshow',function(){scrollTo(0,0)});(function(){var r=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('intro');function z(){var w=r.clientWidth||innerWidth,k=w>=1200?(w>1440?Math.min(1.25,1+(w-1440)/4480):w/1440):1;r.style.setProperty('--z',k);var hx=w>=1200?Math.round(w/k*120/1440):120;r.style.setProperty('--hx',hx+'px');r.style.setProperty('--px',(w>=1200?Math.max(hx,Math.round((w/k-1200)/2)):120)+'px');r.style.setProperty('--hh',Math.max(560,innerHeight/k-(w<768?16:20))+'px')}z();addEventListener('resize',z)})()</script>
 </head>
 <body>
@@ -173,9 +173,46 @@
   </div>
 </section>
 
-<!-- 06 Missions (globe, reused from isptech-missions-globe) -->
-<section class="missions">
-  <iframe src="globe/index.html?v=20261222a" title="Missions we power" loading="lazy"></iframe>
+<!-- 06 Missions — grid (Figma 2386:1244; client variant, replaces the globe) -->
+<section class="section stack-56 missions">
+  <div class="head">
+    <h2 class="h2">Missions we power</h2>
+    <p class="lead">All spacecraft currently contracted with ISPTech propulsion.</p>
+  </div>
+  <div class="missions__grid">
+    <div class="missions__row missions__row--4">
+      <article class="mission">
+        <div class="mission__visual"><img src="assets/img/mission-phoenix.webp" alt="Phoenix 2.1" loading="lazy"></div>
+        <div class="mission__text"><div class="mission__partners"><img src="assets/logos/atmos.svg" alt="ATMOS Space Cargo" style="--h:16px"></div><h3 class="h3">Phoenix 2.1</h3><p class="text">Reentry capsules for logistics, biotech and advanced materials</p></div>
+      </article>
+      <article class="mission">
+        <div class="mission__visual"><img src="assets/img/mission-prospector.webp" alt="Prospector I" loading="lazy"></div>
+        <div class="mission__text"><div class="mission__partners"><img src="assets/logos/binar.svg" alt="Binar Space Program" style="--h:14px"><img src="assets/logos/curtin-mono.svg" alt="Curtin University" style="--h:18px"></div><h3 class="h3">Prospector I</h3><p class="text">LEO mission as precursor to moon orbiters</p></div>
+      </article>
+      <article class="mission">
+        <div class="mission__visual"><img src="assets/img/mission-start2move.webp" alt="START2MOVE" loading="lazy"></div>
+        <div class="mission__text"><div class="mission__partners"><img src="assets/logos/endurosat.png" alt="EnduroSat" style="--h:20px"><img src="assets/logos/dlr.svg?v=2" alt="DLR" style="--h:28px"><img src="assets/logos/exolaunch.png" alt="Exolaunch" style="--h:11px"></div><h3 class="h3">START2MOVE</h3><p class="text">ISPTech satellite mission with two propulsion systems and active ACDS control loop</p></div>
+      </article>
+      <article class="mission is-blur">
+        <div class="mission__visual"><img src="assets/img/mission-phoenix.webp" alt="Phoenix 2.2" loading="lazy"></div>
+        <div class="mission__text"><div class="mission__partners"><img src="assets/logos/atmos.svg" alt="ATMOS Space Cargo" style="--h:16px"></div><h3 class="h3">Phoenix 2.2</h3><p class="text">Reentry capsules for logistics, biotech and advanced materials</p></div>
+      </article>
+    </div>
+    <div class="missions__row missions__row--3">
+      <article class="mission is-hidden">
+        <div class="mission__visual"><img src="assets/img/mission-cubesat.webp" alt="" loading="lazy"></div>
+        <div class="mission__text"><div class="mission__partners" aria-hidden="true"><span></span><span></span></div><h3 class="h3">Undisclosed</h3><p class="text">Undisclosed customer satellite</p></div>
+      </article>
+      <article class="mission is-hidden">
+        <div class="mission__visual"><img src="assets/img/mission-cubesat.webp" alt="" loading="lazy"></div>
+        <div class="mission__text"><div class="mission__partners" aria-hidden="true"><span></span><span></span></div><h3 class="h3">Undisclosed</h3><p class="text">Undisclosed customer satellite</p></div>
+      </article>
+      <article class="mission is-hidden">
+        <div class="mission__visual"><img src="assets/img/mission-cubesat.webp" alt="" loading="lazy"></div>
+        <div class="mission__text"><div class="mission__partners" aria-hidden="true"><span></span><span></span></div><h3 class="h3">Undisclosed</h3><p class="text">Undisclosed customer satellite</p></div>
+      </article>
+    </div>
+  </div>
 </section>
 
 <!-- 07 CTA — Partner -->
@@ -195,10 +232,10 @@
     <h2 class="h2">Enabling satellite builders to provide their customers</h2>
   </div>
   <div class="benefits__grid">
-    <article class="benefit"><img src="assets/icons/benefit-1.svg" alt=""><div class="benefit__text"><h3 class="thesis">Confidence in mission success</h3><div><p class="s16">Over 50,000 firings under relevant test conditions, independently validated at third-party test facilities.</p><p class="s16">Reliable deorbiting capabilities to support mission success and launch licensing requirements.</p></div></div></article>
+    <article class="benefit"><img src="assets/icons/benefit-1.svg" alt=""><div class="benefit__text"><h3 class="thesis">Confidence in<br>mission success</h3><div><p class="s16">Over 50,000 firings under relevant test conditions, independently validated at third-party test facilities.</p><p class="s16">Reliable deorbiting capabilities to support mission success and launch licensing requirements.</p></div></div></article>
     <article class="benefit"><img src="assets/icons/benefit-2.svg" alt=""><div class="benefit__text"><h3 class="thesis">Simplified operations &amp; maximum payload availability</h3><div><p class="s16">Low-power propulsion systems maximize power availability for payload operations.</p><p class="s16">Digital twins simplify system integration, simulation and mission planning.</p></div></div></article>
-    <article class="benefit"><img src="assets/icons/benefit-3.svg" alt=""><div class="benefit__text"><h3 class="thesis">Rapid availability</h3><div><p class="s16">Validated core hardware minimizes non-recurring engineering (NRE) and accelerates delivery.</p><p class="s16">Readily available propellants and additive manufacturing of critical components reduce supply-chain dependencies.</p></div></div></article>
     <article class="benefit"><img src="assets/icons/benefit-4.svg" alt=""><div class="benefit__text"><h3 class="thesis">Unrestricted performance on demand</h3><div><p class="s16">Direct ADCS interfaces and commanding enable precise pointing and momentum desaturation, particularly for CubeSats and SmallSats.</p><p class="s16">No preheating required, enabling immediate thruster availability and sustained steady-state operation for demanding manoeuvres.</p></div></div></article>
+    <article class="benefit"><img src="assets/icons/benefit-3.svg" alt=""><div class="benefit__text"><h3 class="thesis">Rapid availability</h3><div><p class="s16">Validated core hardware minimizes non-recurring engineering (NRE) and accelerates delivery.</p><p class="s16">Readily available propellants and additive manufacturing of critical components reduce supply-chain dependencies.</p></div></div></article>
     <article class="benefit"><img src="assets/icons/benefit-5.svg" alt=""><div class="benefit__text"><h3 class="thesis">Launch-ready integration</h3><div><p class="s16">Designed for compatibility with SpaceX rideshare requirements.</p><p class="s16">Simplified propellant handling and fueling infrastructure, with HyNOx and Cold Gas systems designed to remain integrated and pre-fueled well ahead of launch.</p></div></div></article>
     <article class="benefit"><img src="assets/icons/benefit-6.svg" alt=""><div class="benefit__text"><h3 class="thesis">Scalable by design</h3><div><p class="s16">Modular propulsion architectures adapt to available spacecraft envelopes, not the other way around.</p><p class="s16">In-house assembly and qualification enable responsive production from individual spacecraft to entire constellations.</p></div></div></article>
   </div>
@@ -335,7 +372,7 @@
 </footer>
 
 </main>
-<script src="assets/js/main.js?v=20261221u" defer></script>
+<script src="assets/js/main.js?v=20261222b" defer></script>
 <script src="assets/js/spheres.js?v=20261215r" defer></script>
 <script src="assets/js/orbs-gl.js?v=20261215r" defer></script>
 <script src="assets/js/plume.js?v=20261221b" defer></script>
