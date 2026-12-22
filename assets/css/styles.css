@@ -722,3 +722,13 @@ html.is-scrolled body::before{opacity:1}
 @media (max-width:1199px){.missions__row--4{grid-template-columns:repeat(2,1fr)}.missions .head{align-items:flex-start}.missions .head .lead{text-align:left}}
 @media (max-width:767px){.missions__row--4,.missions__row--3{grid-template-columns:1fr}.mission__visual,.missions__row--3 .mission__visual{height:220px}.missions .head{align-items:flex-start}.missions .head .lead{text-align:left}}
 @media (prefers-reduced-motion:reduce){.mission__visual img{transition:none}}
+
+/* Products: bigger, tilted featured craft; clearer hover zoom (client feedback 22.12) */
+.fleet{gap:var(--s120)}
+.fleet__item--feat .fleet__visual{height:640px}
+.fleet__item--feat .fleet__visual img{max-height:82%;transform:rotate(-35deg)}
+.fleet__item:hover .fleet__visual img{transform:scale(1.1)}
+.fleet__item--feat:hover .fleet__visual img{transform:rotate(-35deg) scale(1.1)}
+@media (max-width:1199px){.fleet{gap:var(--s56)}.fleet__item--feat .fleet__visual{height:480px}}
+@media (max-width:767px){.fleet__item--feat .fleet__visual{height:320px}}
+@media (prefers-reduced-motion:reduce){.fleet__item--feat:hover .fleet__visual img{transform:rotate(-35deg)}}
