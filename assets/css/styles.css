@@ -742,8 +742,8 @@ html.is-scrolled body::before{opacity:1}
   .products__gl,canvas.whyus__bg,.cta:not(.cta--contact) .cta__gl{left:0;right:auto;bottom:auto;height:auto;max-width:none;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
   .products__gl{width:200%;aspect-ratio:1420/1730}
   canvas.whyus__bg{width:200%;aspect-ratio:1420/800}
-  .cta:not(.cta--contact) .cta__gl{width:170%;aspect-ratio:1420/547;top:4%}
-  .cta:not(.cta--contact) .card{min-height:620px}
+  .cta:not(.cta--contact) .cta__gl{width:170%;aspect-ratio:1420/547;top:0}
+  .cta:not(.cta--contact) .card{min-height:620px;background:#000}
   .cta:not(.cta--contact) .card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(to bottom,rgba(0,0,0,0),#000 45%);pointer-events:none}
   .cta:not(.cta--contact) .cta__content{z-index:1}
   /* hero: video narrower on top, dark below for the text */
