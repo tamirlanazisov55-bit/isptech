@@ -332,7 +332,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .logos__row{--mg:56px;padding:24px 0}.logos__group{gap:56px}
   .footer{padding:96px 40px 40px}
   .head,.products__head,.whyus__head,.news__head,.team__bar{flex-direction:column;align-items:flex-start;gap:var(--s24)}
-  .head .h2,.head .lead,.products__head .h2,.products__head .lead,.whyus__head>div,.team__intro .lead,.outcomes .head .h2{width:100%;max-width:680px}
+  .head .h2,.head .lead,.products__head .h2,.products__head .lead,.whyus__head>div,.team__intro .lead,.outcomes .head .h2,.outcomes .head .lead{width:100%;max-width:680px}
   .products .card,.whyus .card{padding:72px 40px}
   .hero__video{object-position:30% 50%}
   .hero__shade-l{left:0;top:0;width:60%;height:100%}
@@ -710,7 +710,7 @@ html.is-scrolled body::before{opacity:1}
 .mission{display:flex;flex-direction:column;padding:4px;border-radius:12px;background:rgba(255,255,255,.03);border:var(--hairline) solid rgba(255,255,255,.1)}
 .mission__visual{height:260px;display:flex;align-items:center;justify-content:center;padding:20px;border-radius:10px;overflow:hidden}
 .missions__row--3 .mission__visual{height:200px}
-.mission__visual img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.mission__visual img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;mix-blend-mode:lighten;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .mission:not(.is-hidden):not(.is-blur):hover .mission__visual img{transform:scale(1.04)}
 .mission.is-blur .mission__visual img{filter:blur(14px)}
 .mission.is-hidden .mission__visual img{filter:blur(18px)}
@@ -734,3 +734,12 @@ html.is-scrolled body::before{opacity:1}
 .mission.is-hidden{position:relative}
 .mission.is-hidden .mission__text{position:absolute;inset:4px;justify-content:center;gap:8px}
 .mission.is-hidden .mission__text .h3{margin-bottom:0}
+
+/* Mobile fixes 22.12: plume backgrounds keep desktop proportions (no diagonal stripe), CTA graphic above text, balanced Agility copy */
+.whyus__head .h2,.whyus__head .lead{text-wrap:balance}
+@media (max-width:767px){
+  canvas.whyus__bg,.cta__gl{width:auto;max-width:none;left:50%;right:auto;translate:-50% 0}
+  canvas.whyus__bg{aspect-ratio:1420/800}
+  .cta:not(.cta--contact) .cta__gl{height:46%;aspect-ratio:1420/547;bottom:auto;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+  .cta:not(.cta--contact) .card{min-height:660px}
+}
