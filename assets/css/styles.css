@@ -714,11 +714,10 @@ html.is-scrolled body::before{opacity:1}
 .mission:not(.is-hidden):not(.is-blur):hover .mission__visual img{transform:scale(1.04)}
 .mission.is-blur .mission__visual img{filter:blur(14px)}
 .mission.is-hidden .mission__visual img{filter:blur(18px)}
-.mission__text{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:16px;padding:24px 20px 20px}
+.mission__text{flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:16px;padding:24px 20px 20px}
 .mission__text .h3{margin-bottom:-8px}
 .mission__partners{display:flex;align-items:center;gap:20px;height:28px}
 .mission__partners img{height:var(--h,16px);width:auto;opacity:.8}
-.mission__partners span{width:64px;height:14px;border-radius:3px;background:rgba(255,255,255,.35);filter:blur(5px)}
 @media (max-width:1199px){.missions__row--4{grid-template-columns:repeat(2,1fr)}.missions .head{align-items:flex-start}.missions .head .lead{text-align:left}}
 @media (max-width:767px){.missions__row--4,.missions__row--3{grid-template-columns:1fr}.mission__visual,.missions__row--3 .mission__visual{height:220px}.missions .head{align-items:flex-start}.missions .head .lead{text-align:left}}
 @media (prefers-reduced-motion:reduce){.mission__visual img{transition:none}}
@@ -732,3 +731,6 @@ html.is-scrolled body::before{opacity:1}
 @media (max-width:1199px){.fleet{gap:var(--s56)}.fleet__item--feat .fleet__visual{height:480px}}
 @media (max-width:767px){.fleet__item--feat .fleet__visual{height:320px}}
 @media (prefers-reduced-motion:reduce){.fleet__item--feat:hover .fleet__visual img{transform:rotate(-35deg)}}
+.mission.is-hidden{position:relative}
+.mission.is-hidden .mission__text{position:absolute;inset:4px;justify-content:center;gap:8px}
+.mission.is-hidden .mission__text .h3{margin-bottom:0}
