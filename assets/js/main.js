@@ -337,3 +337,20 @@ document.querySelectorAll('.hero__logo-link img, .footer__brand img').forEach(as
   root.querySelector('[data-qprev]').addEventListener('click', () => go(cur - 1));
   root.querySelector('[data-qnext]').addEventListener('click', () => go(cur + 1));
 })();
+
+// 07 hotfire: scroll drives ignition, counter and the partner copy (eased, only while on screen)
+(() => {
+  const sec = document.querySelector('.hotfire'); if (!sec || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const num = sec.querySelector('[data-hotfire-num]'), total = 50000;
+  const seg = (p, a, b) => { const t = Math.min(1, Math.max(0, (p - a) / (b - a))); return t * t * (3 - 2 * t); };
+  let cur = 0, raf = 0, on = false;
+  const target = () => { const r = sec.getBoundingClientRect(), d = r.height - innerHeight; return d > 0 ? Math.min(1, Math.max(0, -r.top / d)) : 1; };
+  const paint = () => {
+    sec.style.setProperty('--ign', seg(cur, .02, .55).toFixed(4));
+    sec.style.setProperty('--cta', seg(cur, .55, .78).toFixed(4));
+    num.textContent = (Math.round(total * seg(cur, .02, .65) / 10) * 10).toLocaleString('de-DE');
+  };
+  const tick = () => { const t = target(); cur += (t - cur) * .14; if (Math.abs(t - cur) < .0005) cur = t; paint(); raf = on ? requestAnimationFrame(tick) : 0; };
+  sec.classList.add('is-live'); paint();
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !raf) raf = requestAnimationFrame(tick); }).observe(sec);
+})();

@@ -7,7 +7,7 @@
 <meta name="googlebot" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>ISPTech — Preview</title>
-<link rel="stylesheet" href="assets/css/styles.css?v=20261223a">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261223b">
 <script>if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0);addEventListener('pageshow',function(){scrollTo(0,0)});(function(){var r=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('intro');function z(){var w=r.clientWidth||innerWidth,k=w>=1200?(w>1440?Math.min(1.25,1+(w-1440)/4480):w/1440):1;r.style.setProperty('--z',k);var hx=w>=1200?Math.round(w/k*120/1440):120;r.style.setProperty('--hx',hx+'px');r.style.setProperty('--px',(w>=1200?Math.max(hx,Math.round((w/k-1200)/2)):120)+'px');r.style.setProperty('--hh',Math.max(560,innerHeight/k-(w<768?16:20))+'px')}z();addEventListener('resize',z)})()</script>
 </head>
 <body>
@@ -80,15 +80,15 @@
   </div>
 </section>
 
-<!-- 03 Products — heading on black, then a blue card (HyNOx) and a green card (HIP, Multi-Mode) (Miro v3) -->
+<!-- 03 Products — a blue card (heading, HyNOx) and a green card (HIP, Multi-Mode) (Miro v3) -->
 <section class="products" id="products">
-  <div class="products__head head">
-    <h2 class="h2"><span class="dim">Cost-effective, quickly available, scalable and robust in-space </span>maneuverability solutions</h2>
-    <p class="lead">ISPTech makes high-agility spacecraft accessible: cost-effective propulsion, simple handling and uncompromised performance. Extensively validated for mission-critical reliability, and delivered fast.</p>
-  </div>
   <div class="products__cards">
     <div class="card">
       <div class="products__bgs" aria-hidden="true"><canvas class="products__gl" data-plume="solutions"></canvas></div>
+      <div class="products__head head">
+        <h2 class="h2"><span class="dim">Cost-effective, quickly available, scalable and robust in-space </span>maneuverability solutions</h2>
+        <p class="lead">ISPTech makes high-agility spacecraft accessible: cost-effective propulsion, simple handling and uncompromised performance. Extensively validated for mission-critical reliability, and delivered fast.</p>
+      </div>
       <div class="fleet">
         <article class="fleet__item fleet__item--feat">
           <div class="fleet__title"><h3 class="fleet__cat">CubeSats and small satellites</h3><p class="fleet__range">0.5 N – 200 N</p></div>
@@ -221,13 +221,21 @@
   </div>
 </section>
 
-<!-- 07 CTA — Partner -->
-<section class="cta">
-  <div class="card">
-    <canvas class="cta__gl" data-plume="cta"></canvas>
-    <div class="cta__content">
-      <h2 class="h2">Partner with ISPTech <span class="dim">for cost-effective, quickly available, scalable and robust in-space manoeuvrability.</span></h2>
-      <a class="btn btn--light" href="#contact">Become a partner <img src="assets/icons/arrow-right-dots.svg?v=2" alt=""></a>
+<!-- 07 Hotfire on scroll (replaces the Partner CTA card, its copy is the last step) (Miro v3). Photo: HyNOx-1A test -->
+<section class="hotfire">
+  <div class="hotfire__pin">
+    <div class="card hotfire__card">
+      <div class="hotfire__photo">
+        <img class="hotfire__cold" src="assets/img/hotfire-hynox.webp" alt="" loading="lazy">
+        <img class="hotfire__hot" src="assets/img/hotfire-hynox.webp" alt="HyNOx thruster during a hotfire test" loading="lazy">
+      </div>
+      <div class="hotfire__bar">
+        <div class="hotfire__count"><p class="hotfire__num"><span class="number__sign">&gt;</span><span data-hotfire-num>50.000</span></p><p class="lead">hotfires</p></div>
+        <div class="hotfire__cta">
+          <h2 class="h2">Partner with ISPTech <span class="dim">for cost-effective, quickly available, scalable and robust in-space manoeuvrability.</span></h2>
+          <a class="btn btn--light" href="#contact">Become a partner <img src="assets/icons/arrow-right-dots.svg?v=2" alt=""></a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -378,7 +386,7 @@
 </footer>
 
 </main>
-<script src="assets/js/main.js?v=20261222b" defer></script>
+<script src="assets/js/main.js?v=20261223b" defer></script>
 <script src="assets/js/spheres.js?v=20261215r" defer></script>
 <script src="assets/js/orbs-gl.js?v=20261215r" defer></script>
 <script src="assets/js/plume.js?v=20261223a" defer></script>
