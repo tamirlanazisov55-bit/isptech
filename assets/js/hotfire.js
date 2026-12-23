@@ -12,20 +12,24 @@ float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n2(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.1;a*=.5;}return s;}
 
-// nozzle, exit radius = 1, exit plane at x = 0, axis along x; the throat sits at x = -2.5
+// nozzle after the HyNOx thruster, exit radius = 1, exit plane at x = 0, axis along x; the throat sits at x = -2.73
 float prof(float x){
- float t=clamp((x+2.5)/2.5,0.,1.);
- return mix(.32,1.,1.-pow(1.-t,1.75))+.42*smoothstep(-2.5,-3.4,x);
+ float d=x+2.73;
+ if(d<0.)return .22+.29*smoothstep(0.,-.82,d)-.04*smoothstep(-1.,-1.8,d);
+ float t=clamp((sqrt(d*d+.007)-.084)/2.647,0.,1.);
+ return .22+.78*(1.-pow(1.-t,1.9));
+}
+// eight recessed panels between raised ribs: a sharp step behind the throat, running out towards the lip
+float panel(float x,float an){
+ float a=abs(fract(an*1.27324+.14)-.5);
+ return (1.-smoothstep(.325,.35,a))*smoothstep(-2.045,-2.02,x)*(1.-smoothstep(-1.7,-.25,x));
 }
 float map(vec3 q){
- float r=length(q.yz),x=q.x;
- float shell=abs(r-prof(x))-.028;
- float d=max(shell*.72,x);
- d=max(d,-(x+4.6));
- d=min(d,length(vec2(x+.03,r-1.015))-.045);                       // rolled lip
- d=min(d,length(vec2(x+1.25,r-prof(-1.25)-.03))-.05);             // stiffener
- vec2 f=abs(vec2(x+2.02,r-prof(-2.02)-.04))-vec2(.1,.13);         // manifold ring
- d=min(d,length(max(f,0.))+min(max(f.x,f.y),0.)-.025);
+ float r=length(q.yz),x=q.x,o=r-prof(x),cut=0.;
+ if(abs(o)<.12&&x<0.)cut=panel(x,atan(q.z,q.y))*.034;
+ float d=max(max(o-.03+cut,-.022-o),x+.012);
+ d=max(d*.74,-(x+4.8));
+ d=min(d,length(vec2(x+2.73,r-.235))-.03);                        // weld at the throat
  return d*.9;
 }
 vec3 nor(vec3 p){vec2 e=vec2(.004,0.);return normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));}
@@ -55,30 +59,36 @@ void main(){
    float r=length(q.yz),x=q.x;
    bool inside=dot(n.yz,q.yz)<0.&&x<-.03;
    float an=atan(q.z,q.y);
-   float brushed=n2(vec2(x*90.,an*3.))*.5+n2(vec2(x*34.,an*1.5))*.5;
+   float brushed=n2(vec2(x*2.2,an*46.))*.6+n2(vec2(x*5.,an*17.))*.4;   // lengthwise, as on the real bell
+   float stain=fbm(vec2(x*2.6+4.,an*2.2));
+   vec3 nw=vec3(n.x*cs+n.z*sn,n.y,-n.x*sn+n.z*cs),rw=vec3(rf.x*cs+rf.z*sn,rf.y,-rf.x*sn+rf.z*cs);
    float fr=pow(1.-max(dot(n,-rd),0.),3.);
-   // studio light: a long cool softbox above, a thin strip below, a teal rim
-   vec3 m=vec3(.012,.015,.017);
-   vec3 rw=normalize(vec3(rf.x*cs+rf.z*sn,rf.y,-rf.x*sn+rf.z*cs));
-   m+=vec3(.50,.60,.64)*box(rw.y,.38,.92,.34)*(.3+.6*brushed)*1.05;
-   m+=vec3(.16,.34,.33)*box(rw.y,-.80,-.50,.24)*(.5+.4*brushed)*.6;
-   m+=vec3(.22,.5,.46)*fr*.42;
-   m*=.8+.2*sin(x*46.)*smoothstep(-1.95,-1.8,x)*(1.-smoothstep(-.2,-.05,x));   // fine cooling channels
-   // heat: hottest just after the throat, fading towards the lip
-   float hz=exp(-pow((x+1.62)/.62,2.))*.80+.20*exp(-pow((x+.75)/.7,2.));
-   float ht=heat*hz*(.92+.16*fbm(vec2(x*2.5,an*2.)));
+   // bare metal: soot-brown at the throat, pale steel at the lip
+   float pale=smoothstep(-1.9,-.2,x+(stain-.5)*.7);
+   vec3 base=mix(vec3(.235,.178,.140),vec3(.45,.49,.51),pale);
+   base=mix(base,vec3(.085,.080,.076),smoothstep(-2.5,-2.95,x));
+   base*=.72+.38*brushed+.30*(stain-.5);
+   float pn=panel(x,an),edge=smoothstep(.05,.5,pn)*(1.-smoothstep(.5,.95,pn));
+   base*=1.-.16*pn-.5*edge;
+   float key=pow(clamp(dot(nw,normalize(vec3(.12,.80,.58)))*.62+.38,0.,1.),1.9);
+   vec3 m=base*(key*1.25+.03);
+   m+=mix(vec3(.30,.25,.21),vec3(.46,.54,.58),pale)*box(rw.y,.45,.95,.32)*(.25+.75*brushed)*.34;
+   m+=vec3(.10,.30,.27)*fr*(.14+.5*uI);
+   // heat: a dull glow around the throat, the lip stays metal
+   float hz=exp(-pow((x+2.55)/.55,2.))*.62+.20*exp(-pow((x+1.7)/.6,2.));
+   float ht=heat*hz*(.85+.3*stain);
    if(inside){
     float dp=clamp(-x/2.4,0.,1.);
     m*=.35;
     m+=hot(heat*(.28+dp*1.5))*heat*(.16+2.1*dp*dp)*flick;
-   }else m=m*(1.-.35*ht)+hot(ht)*ht*(.12+1.0*pow(max(dot(n,-rd),0.),1.3))*(.7+.45*brushed)*flick;
+   }else m+=hot(ht)*ht*(.10+.75*pow(max(dot(n,-rd),0.),1.3))*(.7+.45*brushed)*flick;
    // plume light on the lip
    m+=vec3(.35,.9,.75)*uI*.11*smoothstep(-.35,0.,x);
    col=m;cover=1.;
   }
  }
  // the rest of the engine stays in the dark
- col*=smoothstep(-2.35,-1.0,p.x);
+ col*=smoothstep(-3.08,-2.25,p.x);
 
  // ---- plume, along the projected axis
  float X=p.x/cs,Y=p.y;
@@ -120,7 +130,7 @@ void main(){
  // ---- soft light in the air
  float halo=exp(-pow(ay/2.1,1.35))*smoothstep(-2.5,3.,X)*exp(-max(X,0.)*.05)*go;
  col+=vec3(.010,.058,.048)*halo*(.7+.6*fbm(p*.5-vec2(T*.25,0.)));
- col+=vec3(.085,.026,.008)*heat*exp(-dot(p+vec2(.9,0.),p+vec2(.9,0.))*.42)*(1.-cover*.7)*smoothstep(-3.4,-1.,p.x);
+ col+=vec3(.085,.026,.008)*heat*exp(-dot(p+vec2(1.9,0.),p+vec2(1.9,0.))*.5)*(1.-cover*.7)*smoothstep(-4.,-1.6,p.x);
 
  col=1.-exp(-col*1.35);
  col+=(h1(gl_FragCoord.xy+fract(uT))-.5)/255.*2.5;
@@ -144,9 +154,9 @@ void main(){
     if (c.width !== W || c.height !== H) { c.width = W; c.height = H; gl.viewport(0, 0, W, H); }
     const narrow = w < 768, ign = seg(p, .03, .82);
     gl.uniform2f(U.uR, W, H); gl.uniform1f(U.uT, time); gl.uniform1f(U.uI, ign);
-    gl.uniform2f(U.uP, narrow ? .34 : .22, narrow ? .72 : .65); // exit centre, share of the card
-    gl.uniform1f(U.uS, narrow ? Math.min(.115, .24 * w / h) : Math.min(.165, .11 * w / h));
-    gl.uniform1f(U.uYaw, .62 - .24 * seg(p, 0, 1)); // the engine turns side-on while it fires
+    gl.uniform2f(U.uP, narrow ? .57 : .32, narrow ? .72 : .65); // exit centre, share of the card
+    gl.uniform1f(U.uS, narrow ? Math.min(.105, .195 * w / h) : Math.min(.165, .105 * w / h));
+    gl.uniform1f(U.uYaw, .56 - .22 * seg(p, 0, 1)); // the engine turns side-on while it fires
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
   const paint = p => {
