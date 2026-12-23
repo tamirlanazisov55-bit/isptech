@@ -815,31 +815,37 @@ html.is-scrolled body::before{opacity:1}
 }
 @media (prefers-reduced-motion:reduce){.fleet__item--feat:hover .fleet__visual :is(.fleet__capsule,.fleet__cube){transform:none}}
 
-/* 07 hotfire on scroll: the test photo ignites, the counter runs, the partner copy comes last. --p is set in main.js; without JS the final state shows */
-.hotfire{--p:1;--ign:1;--cta:1}
-.hotfire.is-live{height:calc(240vh / var(--z,1))}
+/* 07 hotfire on scroll: 3D nozzle + plume (hotfire.js). --fill drives the scale; without JS the final state shows */
+.hotfire{--fill:1}
+.hotfire.is-live{height:calc(260vh / var(--z,1))}
 .hotfire__pin{padding:var(--s10)}
 .hotfire.is-live .hotfire__pin{position:sticky;top:0}
-.hotfire__card{height:calc(100vh / var(--z,1) - 2 * var(--s10));min-height:560px;background:#000}
-.hotfire__photo{position:absolute;inset:0;transform:scale(calc(1.05 - .05 * var(--ign)));transform-origin:15% 40%}
-.hotfire__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 30%}
-.hotfire__cold{filter:grayscale(1) brightness(.22)}
-.hotfire__hot{filter:saturate(.85) brightness(1.12);opacity:min(1,calc(var(--ign) * 3));--x:calc(var(--ign) * 135%);-webkit-mask-image:linear-gradient(to right,#000 calc(var(--x) - 35%),transparent var(--x));mask-image:linear-gradient(to right,#000 calc(var(--x) - 35%),transparent var(--x))}
-.hotfire__card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(to bottom,rgba(0,0,0,0),#000 85%);pointer-events:none}
-.hotfire__bar{position:absolute;z-index:1;left:calc(var(--px,120px) - 10px);right:calc(var(--px,120px) - 10px);bottom:64px;display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s56)}
-.hotfire__num{font-size:64px;font-weight:500;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.hotfire__count{display:flex;flex-direction:column;gap:var(--s8)}
-.hotfire__cta{width:560px;display:flex;flex-direction:column;align-items:flex-start;gap:var(--s24);opacity:var(--cta);transform:translateY(calc((1 - var(--cta)) * 24px))}
-.hotfire__cta:focus-within{opacity:1}
-@media (max-width:1199px){.hotfire__bar{left:30px;right:30px;bottom:48px}.hotfire__cta{width:440px}}
+.hotfire__card{height:calc(100vh / var(--z,1) - 2 * var(--s10));min-height:600px;background:#000}
+.hotfire__gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hotfire__card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(to bottom,rgba(0,0,0,0),#000 80%);pointer-events:none}
+.hotfire__bar{position:absolute;z-index:1;left:calc(var(--px,120px) - 10px);right:calc(var(--px,120px) - 10px);bottom:48px;display:flex;flex-direction:column;gap:var(--s56)}
+.hotfire__cta{width:600px;max-width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:var(--s24)}
+.hotfire__scale{position:relative;display:flex;flex-direction:column;gap:var(--s16)}
+.hotfire__count{position:absolute;right:0;bottom:calc(100% + var(--s16));display:flex;align-items:baseline;gap:var(--s12);margin:0}
+.hotfire__num{font-size:36px;font-weight:500;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* ruler: a tick every 1/50 of the way (1.000 hotfires), brighter ones light up with the scroll */
+.hotfire__track{--tick:repeating-linear-gradient(to right,currentColor 0 1px,transparent 1px calc((100% - 1px) / 50));position:relative;height:16px;color:rgba(255,255,255,.22);background:var(--tick)}
+.hotfire__track i{position:absolute;inset:0;color:#a9f0da;background:var(--tick);clip-path:inset(0 calc((1 - var(--fill)) * 100%) 0 0)}
+.hotfire__track::after{content:"";position:absolute;top:-6px;bottom:-6px;width:2px;left:calc(var(--fill) * (100% - 2px));background:var(--white);box-shadow:0 0 14px 2px rgba(123,230,192,.55)}
+@media (max-width:1199px){.hotfire__bar{left:30px;right:30px}.hotfire__cta{width:520px}}
 @media (max-width:767px){
   .hotfire__pin{padding:var(--s8)}
-  .hotfire.is-live{height:210vh}
-  .hotfire__card{height:calc(100svh - 2 * var(--s8))}
-  .hotfire__photo{bottom:42%}
-  .hotfire__photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:35%;background:linear-gradient(to bottom,rgba(0,0,0,0),#000)}
-  .hotfire__bar{left:16px;right:16px;bottom:24px;flex-direction:column;align-items:flex-start;gap:var(--s32)}
-  .hotfire__cta{width:auto;gap:var(--s16)}
-  .hotfire__num{font-size:48px}
+  .hotfire.is-live{height:220vh}
+  .hotfire__card{height:calc(100svh - 2 * var(--s8));min-height:560px}
+  .hotfire__bar{left:16px;right:16px;bottom:24px;gap:var(--s32)}
   .hotfire__cta .h2{font-size:24px}
+  .hotfire__count{position:static}
 }
+
+/* comparison table: ISPTech and Electric are separate columns */
+.compare{grid-template-columns:1fr 8px 1fr 8px 1fr}
+.compare::after{grid-column:3/4}
+.compare>div:nth-child(3n+4){grid-column:5;border-left:0}
+.compare__hl{border-radius:var(--r-button)}
+.compare>div.compare__el{position:absolute;inset:0;z-index:2;padding:0;grid-column:5/6;grid-row:1/-1;border:var(--hairline) solid var(--white-32);border-radius:var(--r-button);pointer-events:none}
+@media (max-width:767px){.compare{grid-template-columns:1fr 4px 1fr 4px 1fr}}
