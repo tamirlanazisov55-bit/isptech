@@ -87,6 +87,7 @@ void main(){
     float dp=clamp(-x/2.4,0.,1.);
     m*=.35;
     m+=hot(heat*(.28+dp*1.5))*heat*(.16+2.1*dp*dp)*flick;
+    m+=vec3(.16,.62,.50)*smoothstep(.10,.30,uI)*(.55+.45*smoothstep(.16,.85,uI))*flick;   // lit by the jet
    }else{
     m*=1.-.75*clamp(ht*1.4,0.,1.);
     m+=vec3(2.5,.36,.045)*ht+vec3(2.6,1.55,.62)*pow(ht,2.6)*flick;
@@ -109,7 +110,8 @@ void main(){
  float ay=abs(y);
  float strk=fbm(vec2(X*.55-T*6.5,y*7.+T*.3));                      // fast lengthwise streaks
  float eddy=fbm(vec2(X*1.5-T*5.2,y*3.6-T*.4));                     // eddies on the edges
- float ex=smoothstep(-.05,.05,X+(1.-sqrt(max(0.,1.-min(y*y,1.))))*sn);
+ // the gas starts behind the near edge of the lip, so it fills the whole visible mouth of the bell
+ float ex=smoothstep(-.012,.012,X+sn/cs*.97*sqrt(max(0.,1.-min(Y*Y/.94,1.))));
  float size=mix(.42,1.,pw),fray=smoothstep(.5,11.,X);
  // core: a lens that closes at the shock and opens again
  float c1=cos(3.14159*X/6.4),wave=sqrt(c1*c1+.012);
@@ -137,7 +139,7 @@ void main(){
  pl+=vec3(.62,.22,.13)*env*(.25+1.1*eddy)*exp(-Xp*.42)*ex*puff*1.35;
  float fl=exp(-pow((uI-.17)/.045,2.));
  pl+=vec3(.9,1.5,1.3)*fl*exp(-dot(vec2(X-.35,y),vec2(X-.35,y))*1.5)*(1.-cover);
- col=col*(1.-clamp(core*mask*jet,0.,1.)*step(0.,X))+pl;
+ col=col*(1.-clamp(core*mask*jet,0.,1.))+pl;
 
  // ---- light in the air: the jet lights the room green, the chamber orange
  float lit=jet*(.35+.65*pw)*flick;
