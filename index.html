@@ -7,7 +7,7 @@
 <meta name="googlebot" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>ISPTech — Preview</title>
-<link rel="stylesheet" href="assets/css/styles.css?v=20261222g">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261223a">
 <script>if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0);addEventListener('pageshow',function(){scrollTo(0,0)});(function(){var r=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('intro');function z(){var w=r.clientWidth||innerWidth,k=w>=1200?(w>1440?Math.min(1.25,1+(w-1440)/4480):w/1440):1;r.style.setProperty('--z',k);var hx=w>=1200?Math.round(w/k*120/1440):120;r.style.setProperty('--hx',hx+'px');r.style.setProperty('--px',(w>=1200?Math.max(hx,Math.round((w/k-1200)/2)):120)+'px');r.style.setProperty('--hh',Math.max(560,innerHeight/k-(w<768?16:20))+'px')}z();addEventListener('resize',z)})()</script>
 </head>
 <body>
@@ -80,42 +80,48 @@
   </div>
 </section>
 
-<!-- 03 Products -->
-<section class="products section--inset" id="products">
-  <div class="card">
-    <div class="products__bgs" aria-hidden="true"><canvas class="products__gl" data-plume="solutions"></canvas></div>
-    <div class="products__inner">
-      <div class="products__head">
-        <h2 class="h2"><span class="dim">Cost-effective, quickly available, scalable and robust in-space </span>maneuverability solutions</h2>
-        <p class="lead">ISPTech makes high-agility spacecraft accessible: cost-effective propulsion, simple handling and uncompromised performance. Extensively validated for mission-critical reliability, and delivered fast.</p>
-      </div>
+<!-- 03 Products — heading on black, then a blue card (HyNOx) and a green card (HIP, Multi-Mode) (Miro v3) -->
+<section class="products" id="products">
+  <div class="products__head head">
+    <h2 class="h2"><span class="dim">Cost-effective, quickly available, scalable and robust in-space </span>maneuverability solutions</h2>
+    <p class="lead">ISPTech makes high-agility spacecraft accessible: cost-effective propulsion, simple handling and uncompromised performance. Extensively validated for mission-critical reliability, and delivered fast.</p>
+  </div>
+  <div class="products__cards">
+    <div class="card">
+      <div class="products__bgs" aria-hidden="true"><canvas class="products__gl" data-plume="solutions"></canvas></div>
       <div class="fleet">
         <article class="fleet__item fleet__item--feat">
-            <div class="fleet__visual"><img src="assets/img/sol-cubesat-a.webp" alt="Small satellite" loading="lazy"></div>
-            <div class="fleet__text">
-              <div class="fleet__title"><p class="fleet__cat">CubeSats and small satellites</p><h3 class="fleet__name">HyNOx <span class="fleet__range">0.5 N – 200 N</span></h3></div>
-              <ul class="fleet__list text"><li>Affordable, quickly available, high-thrust manoeuvres</li><li>Cost-driven and responsive CubeSats and SmallSats</li><li>High agility with robust, simple and affordable solutions</li></ul>
-              <a class="btn btn--glass glass-btn" href="#contact">Explore HyNOx <img src="assets/icons/arrow-right-dots.svg?v=2" alt=""></a>
-            </div>
-          </article>
-        <div class="fleet__row">
-          <article class="fleet__item">
-            <div class="fleet__visual"><img src="assets/img/sol-hip-a.webp" alt="Medium spacecraft firing its thruster" loading="lazy"></div>
-            <div class="fleet__text">
-              <div class="fleet__title"><p class="fleet__cat">Medium to large spacecraft</p><h3 class="fleet__name">HIP <span class="fleet__range">5 N – 5 kN</span></h3></div>
-              <ul class="fleet__list text"><li>Combine bipropellant performance with monopropellant precision.</li><li>Larger satellites, reentry capsules, landers and exploration vehicles</li><li>Hypergolic performance with simplified handling</li></ul>
-              <a class="btn btn--glass glass-btn" href="#contact">Explore HIP <img src="assets/icons/arrow-right-dots.svg?v=2" alt=""></a>
-            </div>
-          </article>
-          <article class="fleet__item">
-            <div class="fleet__visual"><img src="assets/img/sol-multimode-a.webp" alt="Two spacecraft docked in orbit" loading="lazy"></div>
-            <div class="fleet__text">
-              <div class="fleet__title"><p class="fleet__cat">Demanding missions &amp; new capabilities</p><h3 class="fleet__name">Multi-Mode <span class="fleet__range">0.3 mN – 5 kN</span></h3></div>
-              <ul class="fleet__list text"><li>Combine rapid response and efficient long-duration mobility</li><li>Defence, servicing, logistics and advanced spacecraft</li><li>Chemical high-thrust and electric efficiency in one architecture</li></ul>
-              <a class="btn btn--glass glass-btn" href="#contact">Explore Multi-Mode <img src="assets/icons/arrow-right-dots.svg?v=2" alt=""></a>
-            </div>
-          </article>
-        </div>
+          <div class="fleet__title"><h3 class="fleet__cat">CubeSats and small satellites</h3><p class="fleet__range">0.5 N – 200 N</p></div>
+          <div class="fleet__visual"><img class="fleet__sat" src="assets/img/sol-cubesat-a.webp" alt="Small satellite" loading="lazy"><img class="fleet__capsule" src="assets/img/sol-atmos-a.webp" alt="ATMOS reentry capsule with its heat shield deployed" loading="lazy"><img class="fleet__cube" src="assets/img/sol-cubesat-4u-a.webp" alt="CubeSat with deployed solar panels" loading="lazy"></div>
+          <div class="fleet__text">
+            <p class="fleet__name">HyNOx</p>
+            <ul class="fleet__list s16"><li>Affordable, quickly available, high-thrust manoeuvres</li><li>Cost-driven and responsive CubeSats and SmallSats</li><li>High agility with robust, simple and affordable solutions</li></ul>
+            <a class="btn btn--glass glass-btn" href="#contact">Explore HyNOx <img src="assets/icons/arrow-right-dots.svg?v=2" alt=""></a>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="card">
+      <div class="products__bgs" aria-hidden="true"><canvas class="products__gl" data-plume="solutionsGreen"></canvas></div>
+      <div class="fleet fleet__row">
+        <article class="fleet__item">
+          <div class="fleet__title"><h3 class="fleet__cat">Medium to large spacecraft</h3><p class="fleet__range">5 N – 5 kN</p></div>
+          <div class="fleet__visual"><img src="assets/img/sol-hip-a.webp" alt="Medium spacecraft firing its thruster" loading="lazy"></div>
+          <div class="fleet__text">
+            <p class="fleet__name">HIP</p>
+            <ul class="fleet__list s16"><li>Combine bipropellant performance with monopropellant precision.</li><li>Larger satellites, reentry capsules, landers and exploration vehicles</li><li>Hypergolic performance with simplified handling</li></ul>
+            <a class="btn btn--glass glass-btn" href="#contact">Explore HIP <img src="assets/icons/arrow-right-dots.svg?v=2" alt=""></a>
+          </div>
+        </article>
+        <article class="fleet__item">
+          <div class="fleet__title"><h3 class="fleet__cat">Demanding missions &amp; new capabilities</h3><p class="fleet__range">0.3 mN – 5 kN</p></div>
+          <div class="fleet__visual"><img src="assets/img/sol-multimode-a.webp" alt="Two spacecraft docked in orbit" loading="lazy"></div>
+          <div class="fleet__text">
+            <p class="fleet__name">Multi-Mode</p>
+            <ul class="fleet__list s16"><li>Combine rapid response and efficient long-duration mobility</li><li>Defence, servicing, logistics and advanced spacecraft</li><li>Chemical high-thrust and electric efficiency in one architecture</li></ul>
+            <a class="btn btn--glass glass-btn" href="#contact">Explore Multi-Mode <img src="assets/icons/arrow-right-dots.svg?v=2" alt=""></a>
+          </div>
+        </article>
       </div>
     </div>
   </div>
@@ -130,9 +136,9 @@
   <div class="outcomes__body">
     <div class="frame kpis">
       <div class="gas" aria-hidden="true"></div>
-      <div class="kpi"><p>Faster Orbit Deployment</p><p class="text">Reach your operational orbit in days instead of months, turning time spent maneuvering into additional revenue-generating mission life.</p></div>
-      <div class="kpi"><p>Rapid Collision Avoidance</p><p class="text">High-thrust propulsion enables collision avoidance maneuvers in minutes rather than days, allowing spacecraft to respond quickly to emerging threats.</p></div>
-      <div class="kpi"><p>Efficient or Controlled End-of-Life Deorbiting</p><p class="text">Minimize the Δv required for end-of-life disposal by lowering the spacecraft’s perigee, or ensure controlled reentry placement.</p></div>
+      <div class="kpi"><p class="kpi__title">Faster Orbit Deployment</p><p class="s16">Reach your operational orbit in days instead of months, turning time spent maneuvering into additional revenue-generating mission life.</p></div>
+      <div class="kpi"><p class="kpi__title">Rapid Collision Avoidance</p><p class="s16">High-thrust propulsion enables collision avoidance maneuvers in minutes rather than days, allowing spacecraft to respond quickly to emerging threats.</p></div>
+      <div class="kpi"><p class="kpi__title">Efficient or Controlled End-of-Life Deorbiting</p><p class="s16">Minimize the Δv required for end-of-life disposal by lowering the spacecraft’s perigee, or ensure controlled reentry placement.</p></div>
     </div>
     <div class="frame compare" role="table" aria-label="ISPTech Chemical vs Electric">
       <div class="compare__hl" aria-hidden="true"><div class="gas gas--col"></div></div>
@@ -276,7 +282,7 @@
       <a class="btn btn--light" href="#team">Meet the team <img src="assets/icons/arrow-right-dots.svg?v=2" alt=""></a>
     </div>
   </div>
-  <div class="frame team__photo"><img src="assets/img/team-2026.webp" alt="The ISPTech team" loading="lazy"></div>
+  <div class="team__photo"><img src="assets/img/team-2026.webp" alt="The ISPTech team" loading="lazy"></div>
 </section>
 
 <!-- 11 Why us — investors -->
@@ -375,7 +381,7 @@
 <script src="assets/js/main.js?v=20261222b" defer></script>
 <script src="assets/js/spheres.js?v=20261215r" defer></script>
 <script src="assets/js/orbs-gl.js?v=20261215r" defer></script>
-<script src="assets/js/plume.js?v=20261221b" defer></script>
+<script src="assets/js/plume.js?v=20261223a" defer></script>
 <script src="assets/js/glow.js?v=20261215t" defer></script>
 </body>
 </html>
