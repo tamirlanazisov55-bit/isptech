@@ -1,7 +1,7 @@
 // 07 Hotfire: a rocket nozzle modelled in the shader (ray-marched surface of revolution) with a live exhaust plume.
 // The firing follows the hotfire film that used to open the page: an orange start, a green jet, then full thrust
 // with a bright core and shock cells, while the chamber turns incandescent and the bell glows red.
-// The start itself runs in real time, about half a second, as soon as the scene is scrolled into; from there
+// The start itself runs in real time, about .8 s, as soon as the scene is scrolled into; from there
 // scroll drives the thrust (0..1) and the scale below fills to 50.000.
 (() => {
   const sec = document.querySelector('.hotfire'); if (!sec) return;
@@ -167,7 +167,7 @@ void main(){
     U = Object.fromEntries(['uR', 'uP', 'uT', 'uI', 'uS', 'uYaw', 'uG', 'uA'].map(k => [k, gl.getUniformLocation(pr, k)]));
   }
   const seg = (p, a, b) => { const t = Math.min(1, Math.max(0, (p - a) / (b - a))); return t * t * (3 - 2 * t); };
-  let gt = still ? 9 : 0, amp = still ? 1 : 0; // seconds since ignition, engine on (0..1)
+  let gt = still ? 9 : 0, amp = still ? 1 : 0; // ignition clock (runs at .6 of real time, the start takes about .8 s), engine on (0..1)
   let q = 1, time = 7; // q: render quality, drops on slow GPUs
   const draw = p => {
     if (!U) return;
@@ -196,7 +196,7 @@ void main(){
     const dt = Math.min(.1, (now - last) / 1000); last = now; time += dt;
     slow = dt > .03 ? slow + 1 : Math.max(0, slow - 1); if (slow > 20 && q > .6) { q -= .2; slow = 0; }
     const t = target(); cur += (t - cur) * (1 - Math.exp(-dt * 8)); if (Math.abs(t - cur) < .0004) cur = t;
-    if (cur > .05) { gt += dt; amp = Math.min(1, amp + dt * 14); } else { amp *= Math.exp(-dt * 9); if (amp < .01) amp = gt = 0; }
+    if (cur > .05) { gt += dt * .6; amp = Math.min(1, amp + dt * 14); } else { amp *= Math.exp(-dt * 9); if (amp < .01) amp = gt = 0; }
     paint(cur); raf = on ? requestAnimationFrame(tick) : 0;
   };
   window.ISPHotfire = { draw: (p, t, g = 9) => { time = t; gt = g; amp = p > .05 ? 1 : 0; q = 1; paint(p); } }; // for screenshots and tuning
