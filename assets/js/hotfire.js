@@ -1,5 +1,7 @@
 // 07 Hotfire: a rocket nozzle modelled in the shader (ray-marched surface of revolution) with a live exhaust plume.
-// Scroll drives ignition (0..1): the bell heats up, the plume runs out of it, the scale below fills to 50.000.
+// The firing follows the hotfire film that used to open the page: a rusty puff, a thin green jet, then full thrust
+// with a bright core and shock cells, while the chamber turns incandescent and the bell glows red.
+// Scroll drives it (0..1), the scale below fills to 50.000.
 (() => {
   const sec = document.querySelector('.hotfire'); if (!sec) return;
   const c = sec.querySelector('.hotfire__gl'), num = sec.querySelector('[data-hotfire-num]'), total = 50000;
@@ -15,7 +17,7 @@ float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n2(p);p=mat2(1.6,1.2
 // nozzle after the HyNOx thruster, exit radius = 1, exit plane at x = 0, axis along x; the throat sits at x = -2.73
 float prof(float x){
  float d=x+2.73;
- if(d<0.)return .22+.29*smoothstep(0.,-.82,d)-.04*smoothstep(-1.,-1.8,d);
+ if(d<0.)return .22+.29*smoothstep(0.,-.82,d)-.12*smoothstep(-.9,-1.9,d);
  float t=clamp((sqrt(d*d+.007)-.084)/2.647,0.,1.);
  return .22+.78*(1.-pow(1.-t,1.9));
 }
@@ -40,9 +42,9 @@ void main(){
  vec2 uv=gl_FragCoord.xy/uR;
  vec2 p=(gl_FragCoord.xy-uP*uR)/(uS*uR.y);                        // exit centre at 0, 1 = exit radius
  float cs=cos(uYaw),sn=sin(uYaw);
- float heat=smoothstep(0.,.45,uI);
+ float heat=smoothstep(.12,.95,uI);                               // soaks in slowly, behind the jet
  vec3 col=vec3(0.);
- float flick=.94+.06*n2(vec2(uT*9.,3.));
+ float flick=.93+.07*n2(vec2(uT*17.,3.))+.05*n2(vec2(uT*41.,9.));
 
  // ---- nozzle
  float cover=0.;
@@ -74,63 +76,76 @@ void main(){
    vec3 m=base*(key*1.25+.03);
    m+=mix(vec3(.30,.25,.21),vec3(.46,.54,.58),pale)*box(rw.y,.45,.95,.32)*(.25+.75*brushed)*.34;
    m+=vec3(.10,.30,.27)*fr*(.14+.5*uI);
-   // heat: a dull glow around the throat, the lip stays metal
-   float hz=exp(-pow((x+2.55)/.55,2.))*.62+.20*exp(-pow((x+1.7)/.6,2.));
-   float ht=heat*hz*(.85+.3*stain);
+   // heat: starts at the throat, climbs up the chamber in bright lengthwise streaks, reddens the panels of the bell
+   float back=-2.62-x,reach=mix(.12,1.75,smoothstep(.1,1.,heat));
+   float cham=smoothstep(-.06,.24,back)*(1.-smoothstep(reach-.55,reach,back));
+   float lobe=.5+.5*cos(an*7.+.9+1.1*(fbm(vec2(x*1.6-uT*.25,an*1.4))-.5));
+   float face=pow(max(dot(n,-rd),0.),.7);
+   float ht=heat*cham*(.42+.72*pow(lobe,1.4)*face+.40*(stain-.5));
+   float bell=heat*heat*(exp(-pow((x+2.62)/.34,2.))*.62+(.10+.42*pn)*smoothstep(-.35,-1.7,x)*smoothstep(-2.75,-2.3,x));
    if(inside){
     float dp=clamp(-x/2.4,0.,1.);
     m*=.35;
     m+=hot(heat*(.28+dp*1.5))*heat*(.16+2.1*dp*dp)*flick;
-   }else m+=hot(ht)*ht*(.10+.75*pow(max(dot(n,-rd),0.),1.3))*(.7+.45*brushed)*flick;
+   }else{
+    m*=1.-.75*clamp(ht*1.4,0.,1.);
+    m+=vec3(2.5,.36,.045)*ht+vec3(2.6,1.55,.62)*pow(ht,2.6)*flick;
+    m+=vec3(.95,.085,.022)*bell*(.75+.3*brushed);
+   }
    // plume light on the lip
-   m+=vec3(.35,.9,.75)*uI*.11*smoothstep(-.35,0.,x);
+   m+=vec3(.35,.9,.75)*smoothstep(.12,.6,uI)*.30*smoothstep(-.42,0.,x)*flick;
    col=m;cover=1.;
   }
  }
  // the rest of the engine stays in the dark
- col*=smoothstep(-3.08,-2.25,p.x);
+ col*=smoothstep(-4.25,-3.35,p.x);
 
  // ---- plume, along the projected axis
- float X=p.x/cs,Y=p.y;
- float T=uT;
- float go=smoothstep(.05,.92,uI);
- float front=mix(.5,19.,go*go*.45+go*.55);
- float wob=(fbm(vec2(X*.55-T*2.6,T*.35))-.47)*.10*smoothstep(.5,9.,X);
- float y=Y+wob;
- float ex=smoothstep(-.32,.22,X-.0+ (1.-sqrt(max(0.,1.-min(y*y,1.))))*sn*.9);
- float P=2.9;                                                     // shock cell length
- float ph=X/P,cell=fract(ph),ci=floor(ph);
- float dec=exp(-max(X,0.)*.13);
- float B=.90+.05*X*.55+.10*sin(3.14159*cell)*dec;                 // jet boundary
- float bil=fbm(vec2(X*.8-T*3.4,y*2.2+T*.2));
- float wsp=fbm(vec2(X*.42-T*2.4,y*5.5-T*.15));
+ float X=p.x/cs,Y=p.y,T=uT,Xp=max(X,0.);
+ float jet=smoothstep(.10,.30,uI),pw=smoothstep(.16,.85,uI);       // the jet lights up, then the thrust builds
+ float front=mix(.2,24.,jet*jet);
+ float roll=fbm(vec2(X*.5-T*3.2,T*.5))-.47;
+ float y=Y+roll*.16*smoothstep(1.5,12.,X);
  float ay=abs(y);
- float body=exp(-pow(ay/(B*.86),2.6));
- float shear=exp(-pow((ay-B*.9)/(.13+.028*X),2.));
- // oblique shocks: they cross on the axis at the end of every cell
- float arc=abs(cos(3.14159*ph));
- float dq=exp(-max(X,0.)*.19);
- float sh=exp(-pow((ay-arc*B*.66)/(.085+.07*arc+.02*X),2.))*dq;
- float kn=exp(-pow((cell-.5)*P/.62,2.)-pow(y/(.10+.012*X),2.))*dq*smoothstep(-.1,.4,X);
- float core=exp(-pow(y/(.26+.035*X),2.))*exp(-max(X,0.)*.12);
- float tail=exp(-max(X,0.)*.075);
- float mask=ex*(1.-smoothstep(front-3.2,front,X+bil*2.2))*smoothstep(.04,.24,uI);
- float soft=exp(-pow(ay/(B*.80),2.));
- float gas=smoothstep(.12,.85,bil);
+ float strk=fbm(vec2(X*.55-T*6.5,y*7.+T*.3));                      // fast lengthwise streaks
+ float eddy=fbm(vec2(X*1.5-T*5.2,y*3.6-T*.4));                     // eddies on the edges
+ float ex=smoothstep(-.05,.05,X+(1.-sqrt(max(0.,1.-min(y*y,1.))))*sn);
+ float size=mix(.42,1.,pw),fray=smoothstep(.5,11.,X);
+ // core: a lens that closes at the shock and opens again
+ float c1=cos(3.14159*X/6.4),wave=sqrt(c1*c1+.012);
+ float cr=(.13+.47*wave*exp(-Xp*.085)+.008*Xp)*size;
+ cr*=1.+(eddy-.5)*(.16+.8*fray);
+ float cw=.045+.022*Xp;
+ float core=1.-smoothstep(cr-cw,cr+cw*1.3,ay);
+ float heart=exp(-pow(ay/(cr*.75+.02),2.));
+ // envelope: expands out of the bell, then the air squeezes it
+ float er=(.74+.20*cos(6.28318*(X-1.5)/6.4)*exp(-Xp*.05)+.030*Xp)*mix(.52,1.,pw);
+ er*=1.+(eddy-.5)*(.10+.75*fray);
+ float ew=.07+.030*Xp;
+ float env=1.-smoothstep(er-ew*1.6,er+ew,ay);
+ float skin=exp(-pow((ay-er+.02)/(.10+.02*Xp),2.));
+ float tail=exp(-Xp*.055),knot=exp(-pow((mod(X,6.4)-3.9)/.95,2.))*step(0.,X)*exp(-Xp*.06);
+ float mask=ex*(1.-smoothstep(front-4.,front,X+eddy*2.5));
  vec3 pl=vec3(0.);
- pl+=vec3(.055,.34,.28)*mix(soft,body,.35)*(.18+1.25*gas)*.80*tail;
- pl+=vec3(.10,.50,.40)*shear*wsp*wsp*1.15*tail;
- pl+=vec3(.34,.74,.68)*sh*(.25+.9*gas)*.34;
- pl+=vec3(.50,.88,.82)*core*(.15+.7*gas)*.62;
- pl+=vec3(.90,1.,.97)*kn*(.75+.3*gas);
- pl+=vec3(1.,.42,.12)*exp(-max(X,0.)*1.3)*soft*.42;               // still glowing where it leaves the bell
- pl*=mask*flick;
- col=col*(1.-.45*clamp(body*mask,0.,1.)*step(.0,X+sn))+pl;
+ pl+=vec3(.27,.60,.54)*env*(.42+.95*strk)*tail*mix(.45,1.,pw);
+ pl+=vec3(.05,.36,.28)*skin*(.45+.9*eddy)*tail;
+ pl+=vec3(.95,2.05,1.68)*core*(.30+.85*strk)*(tail*.80+.70*knot)*mix(.62,1.,pw);
+ pl+=vec3(1.25,1.45,1.38)*heart*(exp(-Xp*.55)*.62+.62*knot)*pw;     // white hot at the exit and behind the shock
+ pl*=mask*jet*flick;
+ // ignition: unburnt propellant leaves as a short rusty puff, then the flash
+ float puff=smoothstep(.02,.07,uI)*(1.-smoothstep(.10,.17,uI));
+ pl+=vec3(.62,.22,.13)*env*(.25+1.1*eddy)*exp(-Xp*.42)*ex*puff*1.35;
+ float fl=exp(-pow((uI-.17)/.045,2.));
+ pl+=vec3(.9,1.5,1.3)*fl*exp(-dot(vec2(X-.35,y),vec2(X-.35,y))*1.5)*(1.-cover);
+ col=col*(1.-clamp(core*mask*jet,0.,1.)*step(0.,X))+pl;
 
- // ---- soft light in the air
- float halo=exp(-pow(ay/2.1,1.35))*smoothstep(-2.5,3.,X)*exp(-max(X,0.)*.05)*go;
- col+=vec3(.010,.058,.048)*halo*(.7+.6*fbm(p*.5-vec2(T*.25,0.)));
- col+=vec3(.085,.026,.008)*heat*exp(-dot(p+vec2(1.9,0.),p+vec2(1.9,0.))*.5)*(1.-cover*.7)*smoothstep(-4.,-1.6,p.x);
+ // ---- light in the air: the jet lights the room green, the chamber orange
+ float lit=jet*(.35+.65*pw)*flick;
+ float along=smoothstep(-1.6,1.8,X)*exp(-Xp*.045);
+ col+=(vec3(.018,.125,.098)*exp(-pow(ay/1.35,1.5))+vec3(.010,.050,.042)*exp(-pow(ay/3.1,1.6)))*along*lit*(1.-cover*.85);
+ float cd=length(vec2(p.x-clamp(p.x,-3.75,-3.05),p.y));
+ float sp=smoothstep(.1,.9,heat)*flick*(1.-cover)*smoothstep(-4.5,-3.4,p.x);
+ col+=(vec3(1.0,.30,.045)*exp(-pow(max(cd-.38,0.)/.20,1.15))*.60+vec3(.13,.036,.010)*exp(-cd*cd*.34))*sp;
 
  col=1.-exp(-col*1.35);
  col+=(h1(gl_FragCoord.xy+fract(uT))-.5)/255.*2.5;
@@ -154,9 +169,11 @@ void main(){
     if (c.width !== W || c.height !== H) { c.width = W; c.height = H; gl.viewport(0, 0, W, H); }
     const narrow = w < 768, ign = seg(p, .03, .82);
     gl.uniform2f(U.uR, W, H); gl.uniform1f(U.uT, time); gl.uniform1f(U.uI, ign);
-    gl.uniform2f(U.uP, narrow ? .57 : .32, narrow ? .72 : .65); // exit centre, share of the card
-    gl.uniform1f(U.uS, narrow ? Math.min(.105, .195 * w / h) : Math.min(.165, .105 * w / h));
-    gl.uniform1f(U.uYaw, .56 - .22 * seg(p, 0, 1)); // the engine turns side-on while it fires
+    // full thrust shakes the stand a little
+    const sh = still ? 0 : .0011 * seg(ign, .12, .5), sx = Math.sin(time * 71) + Math.sin(time * 113 + 1), sy = Math.sin(time * 83 + 2) + Math.sin(time * 127);
+    gl.uniform2f(U.uP, (narrow ? .55 : .40) + sh * sx * h / w, (narrow ? .72 : .65) + sh * sy); // exit centre, share of the card
+    gl.uniform1f(U.uS, narrow ? Math.min(.105, .17 * w / h) : Math.min(.155, .0945 * w / h));
+    gl.uniform1f(U.uYaw, .34 - .24 * seg(p, 0, .5)); // the engine turns side-on while it fires
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
   const paint = p => {
