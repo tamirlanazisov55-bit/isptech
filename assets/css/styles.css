@@ -190,14 +190,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .kpi{position:relative;flex:1 0 0;display:flex;flex-direction:column;justify-content:space-between;gap:var(--s56);padding:var(--s32)}
 .kpi+.kpi{border-left:var(--hairline) solid var(--white-32)}
 .kpi__val{display:flex;flex-direction:column;gap:var(--s12)}
-.compare{position:relative;display:grid;grid-template-columns:1fr 8px 1fr 1fr;grid-template-rows:repeat(6,auto);border:0;border-radius:0;overflow:visible}
-.compare::before,.compare::after{content:"";position:absolute;inset:0;z-index:2;grid-row:1/-1;border:var(--hairline) solid var(--white-32);border-radius:var(--r-button);pointer-events:none}
+.compare{position:relative;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(6,auto);border:0;border-radius:0;overflow:visible}
+.compare::before{content:"";position:absolute;inset:0;z-index:2;border:var(--hairline) solid var(--white-32);border-radius:var(--r-button);pointer-events:none}
 .compare{background:none}
-.compare::before{grid-column:1/2}.compare::after{grid-column:3/5}
-.compare>div:nth-child(3n+2){grid-column:1}.compare>div:nth-child(3n+3){grid-column:3}.compare>div:nth-child(3n+4){grid-column:4}
-.compare__hl{position:absolute;inset:0;grid-column:3/4;grid-row:1/-1;overflow:hidden;pointer-events:none;background:#060a09;border-radius:var(--r-button) 0 0 var(--r-button)}
+.compare>div:nth-child(3n+2){grid-column:1}.compare>div:nth-child(3n+3){grid-column:2}.compare>div:nth-child(3n+4){grid-column:3}
+.compare__hl{position:absolute;inset:0;grid-column:2/3;grid-row:1/-1;overflow:hidden;pointer-events:none;background:#060a09}
 .compare>div:not(.compare__hl){position:relative;z-index:1;padding:var(--s16) var(--s32)}
-.compare>div:nth-child(3n+4){border-left:var(--hairline) solid var(--white-32)}
+.compare>div:nth-child(3n+3),.compare>div:nth-child(3n+4){border-left:var(--hairline) solid var(--white-32)}
 .compare>div:nth-child(n+5){border-top:var(--hairline) solid var(--white-32)}
 .compare .th{font-weight:500;font-size:20px;line-height:1.4}
 .compare .rh{font-weight:500}
@@ -842,10 +841,3 @@ html.is-scrolled body::before{opacity:1}
   .hotfire__count{position:static}
 }
 
-/* comparison table: ISPTech and Electric are separate columns */
-.compare{grid-template-columns:1fr 8px 1fr 8px 1fr}
-.compare::after{grid-column:3/4}
-.compare>div:nth-child(3n+4){grid-column:5;border-left:0}
-.compare__hl{border-radius:var(--r-button)}
-.compare>div.compare__el{position:absolute;inset:0;z-index:2;padding:0;grid-column:5/6;grid-row:1/-1;border:var(--hairline) solid var(--white-32);border-radius:var(--r-button);pointer-events:none}
-@media (max-width:767px){.compare{grid-template-columns:1fr 4px 1fr 4px 1fr}}
