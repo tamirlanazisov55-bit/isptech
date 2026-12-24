@@ -41,3 +41,29 @@
   addEventListener('scroll', show, { passive: true });
   addEventListener('resize', show);
 })();
+
+// Animation loops play only while they are on screen; with reduced motion the poster stays.
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => {
+    if (isIntersecting) v.play().catch(() => {}); else v.pause();
+  }), { threshold: .2 });
+  document.querySelectorAll('video[data-inview]').forEach(v => io.observe(v));
+})();
+
+// "Hold to fire": the hot fire footage runs while the button is held (pointer, Space or Enter).
+document.querySelectorAll('.fire__btn').forEach(btn => {
+  const box = btn.parentElement, video = box.querySelector('.fire');
+  const set = on => {
+    if (on === box.classList.contains('is-firing')) return;
+    box.classList.toggle('is-firing', on);
+    btn.setAttribute('aria-pressed', on);
+    if (on) { video.currentTime = 0; video.play().catch(() => {}); } else video.pause();
+  };
+  const key = e => e.key === ' ' || e.key === 'Enter';
+  btn.addEventListener('pointerdown', e => { btn.setPointerCapture(e.pointerId); set(true); });
+  ['pointerup', 'pointercancel', 'lostpointercapture', 'blur'].forEach(t => btn.addEventListener(t, () => set(false)));
+  btn.addEventListener('keydown', e => { if (key(e)) { e.preventDefault(); set(true); } });
+  btn.addEventListener('keyup', e => { if (key(e)) set(false); });
+  btn.addEventListener('contextmenu', e => e.preventDefault());
+});
