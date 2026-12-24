@@ -128,6 +128,9 @@ html:not(.js) .island{display:none}
 .component__visual .fire__btn{position:absolute;left:var(--s16);bottom:var(--s16);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .credit{display:flex;flex-direction:column;gap:var(--s12);margin:0}
 .credit figcaption{color:var(--white-50)}
+.partnered{position:relative}
+.partnered .split__img{display:block}
+.partnered__logos{position:absolute;left:var(--s16);bottom:var(--s16);display:flex;align-items:center;gap:var(--s24)}
 .component__text{display:flex;flex-direction:column;justify-content:space-between;gap:var(--s24);padding:var(--s24)}
 .component__title{display:flex;flex-direction:column;gap:var(--s8)}
 .component .btn{font-size:14px;padding:14px}
@@ -178,6 +181,7 @@ html:not(.js) .island{display:none}
   .island .tabs{width:100%}
   .island .tab{flex:1 1 auto;padding:14px 8px;white-space:nowrap}
   .overview{grid-template-columns:1fr}
+  .partnered__logos{position:static;margin-top:var(--s16)}
   .points.benefits__grid{margin-bottom:-24px}
   .points.benefits__grid .benefit{margin-bottom:24px}
   .overview>:nth-last-child(2){border-bottom:0}
