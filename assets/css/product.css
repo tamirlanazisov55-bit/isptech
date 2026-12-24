@@ -38,17 +38,18 @@
 .prose :is(.h2,.h3){color:var(--white)}
 .prose p{text-wrap:pretty}
 
-/* Overview: list and orbit animation side by side, facts in one band below */
-.overview,.intro{align-items:stretch}
-.overview__list,.intro__text{display:flex;flex-direction:column;justify-content:space-between;gap:var(--s56)}
-.overview .rows{font-size:18px}
-.overview__video{width:100%;height:100%;min-height:0;aspect-ratio:1;object-fit:cover}
+/* Overview: applications and facts share the same three columns */
+.overview{display:grid;grid-template-columns:repeat(3,1fr);column-gap:var(--s24);font-size:18px}
+.overview>:nth-last-child(-n+3){border-bottom:var(--hairline) solid var(--white-32)}
+.intro{align-items:stretch}
+.intro__text{display:flex;flex-direction:column;justify-content:space-between;gap:var(--s56)}
 .intro .split__img{aspect-ratio:16/11}
 
 /* Benefits: one per row, title under the heading, text under the picture */
-.points>div{display:grid;grid-template-columns:1fr 1fr;gap:var(--s56);padding:var(--s32) 0;border-top:var(--hairline) solid var(--white-32)}
+.points>div{display:grid;grid-template-columns:1fr 1fr;gap:var(--s56);padding:var(--s24) 0;border-top:var(--hairline) solid var(--white-32)}
 .points>div:last-child{border-bottom:var(--hairline) solid var(--white-32)}
-.points .lead{max-width:560px;text-wrap:pretty}
+.points h4{font-size:18px;font-weight:500;line-height:1.4}
+.points p{max-width:520px;font-size:16px;line-height:1.4;color:var(--white-80);text-wrap:pretty}
 
 /* Specifications as a drawing sheet: values around the views, leaders run to the module */
 .sheet__head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s24)}
@@ -83,6 +84,8 @@
 .pick .mission__text .h3{margin:0}
 .pick__title{display:flex;flex-direction:column;gap:var(--s8)}
 .pick__title .text{color:var(--white-50)}
+.pick .tags{gap:var(--s4);margin-top:var(--s8)}
+.pick .tag{padding:var(--s8);text-transform:none;letter-spacing:0}
 .pick .btn{margin-top:auto;align-self:flex-start}
 
 /* Forks: with JS only the chosen one is in the page */
@@ -151,9 +154,11 @@ html:not(.js) .island{display:none}
   .component__visual{min-height:0;aspect-ratio:16/9}
 }
 @media (max-width:991px){
+  .overview{grid-template-columns:1fr 1fr}
+  .overview>:nth-last-child(3){border-bottom:0}
   .picks{grid-template-columns:1fr}
   .split,.split--even{grid-template-columns:1fr}
-  .split__img,.split--even .split__img,.overview__video{aspect-ratio:4/3}
+  .split__img,.split--even .split__img{aspect-ratio:4/3}
 }
 @media (max-width:767px){
   .launches{flex-wrap:wrap;gap:4px var(--s16);padding:0}
@@ -165,7 +170,9 @@ html:not(.js) .island{display:none}
   .island{width:calc(100% - 16px);bottom:var(--s8)}
   .island .tabs{width:100%}
   .island .tab{flex:1 1 auto;padding:14px 8px;white-space:nowrap}
-  .points>div{grid-template-columns:1fr;gap:var(--s12);padding:var(--s24) 0}
+  .overview{grid-template-columns:1fr}
+  .overview>:nth-last-child(2){border-bottom:0}
+  .points>div{grid-template-columns:1fr;gap:var(--s8);padding:var(--s24) 0}
   .sheet__head{flex-direction:column;align-items:flex-start}
   .sheet__row{gap:var(--s24) var(--s12);padding:var(--s16) var(--s16) 0}
   .sheet__row--bottom{padding:0 var(--s16) var(--s24)}
