@@ -339,7 +339,7 @@
     <div class="components" data-tabpanels>
       <div class="tabs components__tabs" role="tablist" aria-label="Thrusters" data-tabs>
         <button class="tab" role="tab" id="cubesat-4u-t0" aria-controls="cubesat-4u-p0" aria-selected="true"><span>HyNOx-1</span><small>0.5–2 N</small><small>Available now</small></button>
-        <button class="tab" role="tab" id="cubesat-4u-t1" aria-controls="cubesat-4u-p1" aria-selected="false"><span>Cold Gas Thruster</span><small>from datasheet</small><small>from datasheet</small></button>
+        <button class="tab" role="tab" id="cubesat-4u-t1" aria-controls="cubesat-4u-p1" aria-selected="false"><span>Cold Gas Thruster</span><small>1–13 mN</small><small>from datasheet</small></button>
       </div>
       <article class="component" role="tabpanel" id="cubesat-4u-p0" aria-labelledby="cubesat-4u-t0">
         <div class="component__visual"><img class="is-cut" src="assets/img/hynox/thruster-hynox-1.webp" alt="HyNOx-1" loading="lazy"><video class="fire" src="assets/video/hynox/fire-hynox-1.mp4" aria-hidden="true" muted loop playsinline preload="none"></video><button class="btn btn--glass glass-btn fire__btn" type="button" aria-pressed="false">Hold to fire</button></div>
@@ -362,10 +362,10 @@
       <article class="component" role="tabpanel" id="cubesat-4u-p1" aria-labelledby="cubesat-4u-t1" hidden>
         <div class="component__visual"><img class="is-cut" src="assets/img/hynox/thruster-cold-gas-cut.webp" alt="Cold Gas Thruster" loading="lazy"></div>
         <div class="component__text">
-          <div class="component__title"><h4 class="h3">Cold Gas Thruster</h4><p class="text">Thrust from datasheet</p></div>
+          <div class="component__title"><h4 class="h3">Cold Gas Thruster</h4><p class="text">1–13 mN thrust</p></div>
           <dl class="rows rows--sm">
-        <div><dt>Specific impulse</dt><dd><span class="muted">from datasheet</span></dd></div>
-        <div><dt>Continuous firing</dt><dd><span class="muted">from datasheet</span></dd></div>
+        <div><dt>Specific impulse</dt><dd>up to 47 s</dd></div>
+        <div><dt>Continuous firing</dt><dd>indefinite</dd></div>
         <div><dt>Throughput (one thruster)</dt><dd><span class="muted">from datasheet</span></dd></div>
         <div><dt>Mass</dt><dd><span class="muted">from datasheet</span></dd></div>
         <div><dt>Ignitions</dt><dd><span class="muted">from datasheet</span></dd></div>
@@ -420,7 +420,7 @@
         <p class="lead">Designed specifically for CubeSats, the system provides propulsion without complex pressurization systems, high spacecraft power demand or lengthy activation procedures.</p>
         <div class="tags tags--sm" role="group" aria-label="Key descriptors"><span class="tag">Not a pressure vessel</span><span class="tag">Low power consumption</span><span class="tag">Long-lifetime design</span></div>
       </div>
-      <img class="split__img split__img--render" src="assets/img/hynox/render-1u.webp" alt="1U Cold Gas module" loading="lazy">
+      <img class="split__img split__img--render" src="assets/img/hynox/module-1u.webp" alt="1U Cold Gas module" loading="lazy">
     </div>
     <div class="benefits__grid points">
       <article class="benefit"><img src="assets/icons/point-plug.svg" width="24" height="24" alt=""><h4>Integrate easily</h4><p>A self-contained module requiring only electrical actuation input, with configurations for 2U to 27U CubeSats, perfect for EOL disposal and extended payload lifetime.</p></article>
@@ -441,17 +441,17 @@
     </div>
     <div class="sheet">
       <dl class="sheet__row">
-        <div><dt>Total impulse</dt><dd>Configurations from 4000 onwards</dd></div>
-        <div><dt>Thrust range</dt><dd>0.5–400 N</dd></div>
-        <div><dt>Propellants</dt><dd>Nitrous oxide (N₂O) &amp; Ethane (C₂H₆)</dd></div>
-        <div><dt>Power, firing</dt><dd>Configurable</dd></div>
+        <div><dt>Total impulse</dt><dd>420 Ns <small>for standard x, y, z-length</small></dd></div>
+        <div><dt>Thrust range</dt><dd>0.1–13.6 mN <small>clustering &amp; 6DOF optional</small></dd></div>
+        <div><dt>Propellants</dt><dd>Refrigerant</dd></div>
+        <div><dt>Power, firing</dt><dd>10–33 VDC, &lt;1.6&nbsp;W cont. firing <small>customizable</small></dd></div>
       </dl>
       <div class="sheet__view"><img src="assets/img/hynox/render-1u.webp" alt="1U Cold Gas module" loading="lazy"></div>
       <dl class="sheet__row sheet__row--bottom">
-        <div><dt>Mass</dt><dd>Configurable</dd></div>
-        <div><dt>Envelope</dt><dd>Configurable</dd></div>
-        <div><dt>Environment</dt><dd>−34 °C to +71 °C</dd></div>
-        <div><dt>Lead time</dt><dd>&lt; 6 months <small>for recurring systems</small></dd></div>
+        <div><dt>Mass</dt><dd>Up to 1.95 kg wet <small>configurable</small></dd></div>
+        <div><dt>Envelope</dt><dd>100 × 100 × 110 mm <small>x, y and z-length customizable &amp; additional tuna-can volume</small></dd></div>
+        <div><dt>Environment</dt><dd>−34 °C to +71 °C <small>operating</small></dd></div>
+        <div><dt>Lead time</dt><dd>&lt; 6 months <small>for standard configurations</small></dd></div>
       </dl>
       <div class="sheet__stamp text"><p>1U Cold Gas CubeSat propulsion module</p><p>03 / 03</p></div>
     </div>
@@ -466,10 +466,10 @@
       <article class="component">
         <div class="component__visual"><img class="is-cut" src="assets/img/hynox/thruster-cold-gas-cut.webp" alt="Cold Gas Thruster" loading="lazy"></div>
         <div class="component__text">
-          <div class="component__title"><h4 class="h3">Cold Gas Thruster</h4><p class="text">Thrust from datasheet</p></div>
+          <div class="component__title"><h4 class="h3">Cold Gas Thruster</h4><p class="text">1–13 mN thrust</p></div>
           <dl class="rows rows--sm">
-        <div><dt>Specific impulse</dt><dd><span class="muted">from datasheet</span></dd></div>
-        <div><dt>Continuous firing</dt><dd><span class="muted">from datasheet</span></dd></div>
+        <div><dt>Specific impulse</dt><dd>up to 47 s</dd></div>
+        <div><dt>Continuous firing</dt><dd>indefinite</dd></div>
         <div><dt>Throughput (one thruster)</dt><dd><span class="muted">from datasheet</span></dd></div>
         <div><dt>Mass</dt><dd><span class="muted">from datasheet</span></dd></div>
         <div><dt>Ignitions</dt><dd><span class="muted">from datasheet</span></dd></div>
