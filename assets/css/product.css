@@ -50,7 +50,8 @@
 .credit .split__img{border-radius:0}
 
 /* Benefits: the home page grid with icons; seven items go 4 + 3 */
-.points.benefits__grid .benefit{row-gap:var(--s12)}
+.points.benefits__grid{row-gap:var(--s12);margin-bottom:-44px}
+.points.benefits__grid .benefit{row-gap:var(--s12);margin-bottom:44px}
 .points .benefit img{margin-bottom:var(--s12)}
 @media (min-width:1200px){.points--4{grid-template-columns:repeat(4,1fr)}}
 .points h4{font-size:18px;font-weight:500;line-height:1.3;text-wrap:balance}
@@ -177,6 +178,8 @@ html:not(.js) .island{display:none}
   .island .tabs{width:100%}
   .island .tab{flex:1 1 auto;padding:14px 8px;white-space:nowrap}
   .overview{grid-template-columns:1fr}
+  .points.benefits__grid{margin-bottom:-24px}
+  .points.benefits__grid .benefit{margin-bottom:24px}
   .overview>:nth-last-child(2){border-bottom:0}
   .sheet__head{flex-direction:column;align-items:flex-start}
   .sheet__row{gap:var(--s24) var(--s12);padding:var(--s16) var(--s16) 0}
