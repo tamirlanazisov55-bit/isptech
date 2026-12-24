@@ -534,7 +534,7 @@ html.has-sat-cursor,html.has-sat-cursor *{cursor:none!important}
 .sat-cursor.is-link svg{transform:translate(-15.75px,-2.6px) rotate(-80deg) scale(1.45)}
 .sat-cursor.is-down svg{transform:translate(-15.75px,-2.6px) rotate(-80deg) scale(.85)}
 @media (max-width:767px){
-  .hero__logo{width:72px;height:52px}
+  .hero__logo{width:92px;height:66px}
   .nav .btn{font-size:12px;padding:10px 12px;min-height:0}
   .display{font-size:52px}
 }
@@ -619,7 +619,7 @@ html.has-sat-cursor,html.has-sat-cursor *{cursor:none!important}
 .nav{transition:transform .7s cubic-bezier(.65,0,.35,1)}
 html.is-scrolled .hero__logo{transform:translateY(-15px) scale(.553)}
 html.is-scrolled .nav{transform:translateY(-10px)}
-@media (max-width:767px){html.is-scrolled .hero__logo{transform:translateY(-4px) scale(.64)}html.is-scrolled .nav{transform:translateY(-4px)}}
+@media (max-width:767px){html.is-scrolled .hero__logo{transform:translateY(-11px) scale(.7)}html.is-scrolled .nav{transform:translateY(-4px)}}
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:60px;z-index:49;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.75),rgba(0,0,0,0));opacity:0;transition:opacity .5s ease}
 html.is-scrolled body::before{opacity:1}
 .is-in .icon-btn.rv:disabled,.is-in .icon-btn.rv-c:disabled{opacity:.35}
