@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <title>ISPTech — Preview</title>
 <link rel="stylesheet" href="assets/css/styles.css?v=20261224b">
-<script>if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0);addEventListener('pageshow',function(){scrollTo(0,0)});(function(){var r=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('intro');function z(){var w=r.clientWidth||innerWidth,k=w>=1200?(w>1440?Math.min(1.25,1+(w-1440)/4480):w/1440):1;r.style.setProperty('--z',k);var hx=w>=1200?Math.round(w/k*120/1440):120;r.style.setProperty('--hx',hx+'px');r.style.setProperty('--px',(w>=1200?Math.max(hx,Math.round((w/k-1200)/2)):120)+'px');r.style.setProperty('--hh',Math.max(560,innerHeight/k-(w<768?16:20))+'px')}z();addEventListener('resize',z)})()</script>
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';var go=(performance.getEntriesByType('navigation')[0]||{}).type==='navigate'&&location.hash;if(location.hash)history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0);addEventListener('pageshow',function(){var t=go&&document.getElementById(go.slice(1));t?t.scrollIntoView({behavior:'instant'}):scrollTo(0,0)});(function(){var r=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('intro');function z(){var w=r.clientWidth||innerWidth,k=w>=1200?(w>1440?Math.min(1.25,1+(w-1440)/4480):w/1440):1;r.style.setProperty('--z',k);var hx=w>=1200?Math.round(w/k*120/1440):120;r.style.setProperty('--hx',hx+'px');r.style.setProperty('--px',(w>=1200?Math.max(hx,Math.round((w/k-1200)/2)):120)+'px');r.style.setProperty('--hh',Math.max(560,innerHeight/k-(w<768?16:20))+'px')}z();addEventListener('resize',z)})()</script>
 </head>
 <body>
 <main class="page">
@@ -96,7 +96,7 @@
           <div class="fleet__text">
             <p class="fleet__name">HyNOx</p>
             <ul class="fleet__list s16"><li>Affordable, quickly available, high-thrust manoeuvres</li><li>Cost-driven and responsive CubeSats and SmallSats</li><li>High agility with robust, simple and affordable solutions</li></ul>
-            <a class="btn btn--glass glass-btn" href="#contact">Explore HyNOx <img src="assets/icons/arrow-right-dots.svg?v=2" alt=""></a>
+            <a class="btn btn--glass glass-btn" href="hynox.html">Explore HyNOx <img src="assets/icons/arrow-right-dots.svg?v=2" alt=""></a>
           </div>
         </article>
       </div>
@@ -180,7 +180,7 @@
 </section>
 
 <!-- 06 Missions — grid (Figma 2386:1244; client variant, replaces the globe) -->
-<section class="section stack-56 missions">
+<section class="section stack-56 missions" id="missions">
   <div class="head">
     <h2 class="h2">Missions we power</h2>
     <p class="lead">All spacecraft currently contracted with ISPTech propulsion.</p>
@@ -368,7 +368,7 @@
 <footer class="footer">
   <div class="footer__top">
     <div class="footer__brand"><a href="./" aria-label="ISPTech"><img src="assets/icons/logo-footer.svg" alt="ISP Tech"></a><p>Delivering the agility<br>for the new-space age</p></div>
-    <div class="footer__col"><p class="label">Products</p><a href="#products">HyNOx</a><a href="#products">HIP</a><a href="#products">Multi-Mode</a><a href="#products">Cold Gas</a><a href="#products">HIP_11</a></div>
+    <div class="footer__col"><p class="label">Products</p><a href="hynox.html">HyNOx</a><a href="#products">HIP</a><a href="#products">Multi-Mode</a><a href="#products">Cold Gas</a><a href="#products">HIP_11</a></div>
     <div class="footer__col"><p class="label">Company</p><a href="#products">Technology</a><a href="#products">Products</a><a href="#news">News</a><a href="#team">Team</a><a href="#team">Career</a></div>
     <div class="footer__col"><p class="label">Contact</p><a href="mailto:contact@isptech.space">contact@isptech.space</a><a href="tel:+491624986866">+49 162 4986866</a></div>
     <div class="footer__col"><p class="label">Address</p><p>InSpacePropulsion Technologies GmbH<br>Schlieffenstraße 45<br>71636 Ludwigsburg, Germany</p></div>
