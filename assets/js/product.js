@@ -30,7 +30,15 @@
 
   const fromHash = () => { const id = location.hash.slice(1); if (has(id)) open(id, 'instant'); };
   addEventListener('hashchange', fromHash);
-  addEventListener('load', fromHash);
+  // a reload starts from the first screen; a link with a hash still opens its system
+  if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+    history.scrollRestoration = 'manual';
+    history.replaceState(null, '', location.pathname + location.search);
+    const top = () => scrollTo({ top: 0, behavior: 'instant' });
+    top();
+    addEventListener('load', top);
+  } else addEventListener('load', fromHash);
+  addEventListener('pagehide', () => { history.scrollRestoration = 'auto'; });
 
   // the island is up while the chosen system takes most of the screen
   const island = systems.querySelector('.island');
