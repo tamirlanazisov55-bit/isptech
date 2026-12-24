@@ -97,7 +97,7 @@
         <dl class="rows rows--stack">
           <div><dt>For</dt><dd>ESPA-class satellites and beyond</dd></div>
           <div><dt>Approach</dt><dd>Qualified components, configured around your mission</dd></div>
-          <div><dt>Thrust</dt><dd>0.5–400 N</dd></div>
+          <div><dt>Thrust</dt><dd>0.5–1,600 N</dd></div>
           <div><dt>Key descriptors</dt><dd class="tags tags--sm"><span class="tag">High thrust</span><span class="tag">Steady-state</span><span class="tag">Configurable</span></dd></div>
         </dl>
         <span class="btn btn--glass glass-btn">Show SmallSat system <img src="assets/icons/arrow-right-dots.svg?v=2" alt=""></span>
@@ -175,7 +175,7 @@
     <div class="sheet">
       <dl class="sheet__row">
         <div><dt>Total impulse</dt><dd>Configurations from 4000 onwards</dd></div>
-        <div><dt>Thrust range</dt><dd>0.5–400 N</dd></div>
+        <div><dt>Thrust range</dt><dd>0.5–1,600 N <small>additional thrust configurable</small></dd></div>
         <div><dt>Propellants</dt><dd>Nitrous oxide (N₂O) &amp; Ethane (C₂H₆)</dd></div>
         <div><dt>Power, firing</dt><dd>Configurable</dd></div>
       </dl>
@@ -209,7 +209,7 @@
         <div><dt>Specific impulse</dt><dd>up to 270 s</dd></div>
         <div><dt>Continuous firing</dt><dd>&gt; 16 min</dd></div>
         <div><dt>Throughput (one thruster)</dt><dd>3.5 kg</dd></div>
-        <div><dt>Mass</dt><dd>&lt; 60 g</dd></div>
+        <div><dt>Minimum impulse bit</dt><dd>10 mNs</dd></div>
         <div><dt>Ignitions</dt><dd>&gt; 13,000</dd></div>
         <div><dt>Interface</dt><dd>Plate, cut-out or in-line mounting</dd></div>
       </dl>
@@ -227,7 +227,7 @@
         <div><dt>Specific impulse</dt><dd><span class="muted">from datasheet</span></dd></div>
         <div><dt>Continuous firing</dt><dd><span class="muted">from datasheet</span></dd></div>
         <div><dt>Throughput (one thruster)</dt><dd><span class="muted">from datasheet</span></dd></div>
-        <div><dt>Mass</dt><dd><span class="muted">from datasheet</span></dd></div>
+        <div><dt>Minimum impulse bit</dt><dd><span class="muted">from datasheet</span></dd></div>
         <div><dt>Ignitions</dt><dd><span class="muted">from datasheet</span></dd></div>
         <div><dt>Interface</dt><dd><span class="muted">from datasheet</span></dd></div>
       </dl>
@@ -245,7 +245,7 @@
         <div><dt>Specific impulse</dt><dd><span class="muted">from datasheet</span></dd></div>
         <div><dt>Continuous firing</dt><dd><span class="muted">from datasheet</span></dd></div>
         <div><dt>Throughput (one thruster)</dt><dd><span class="muted">from datasheet</span></dd></div>
-        <div><dt>Mass</dt><dd><span class="muted">from datasheet</span></dd></div>
+        <div><dt>Minimum impulse bit</dt><dd><span class="muted">from datasheet</span></dd></div>
         <div><dt>Ignitions</dt><dd><span class="muted">from datasheet</span></dd></div>
         <div><dt>Interface</dt><dd><span class="muted">from datasheet</span></dd></div>
       </dl>
@@ -263,7 +263,7 @@
         <div><dt>Specific impulse</dt><dd><span class="muted">from datasheet</span></dd></div>
         <div><dt>Continuous firing</dt><dd><span class="muted">from datasheet</span></dd></div>
         <div><dt>Throughput (one thruster)</dt><dd><span class="muted">from datasheet</span></dd></div>
-        <div><dt>Mass</dt><dd><span class="muted">from datasheet</span></dd></div>
+        <div><dt>Minimum impulse bit</dt><dd><span class="muted">from datasheet</span></dd></div>
         <div><dt>Ignitions</dt><dd><span class="muted">from datasheet</span></dd></div>
         <div><dt>Interface</dt><dd><span class="muted">from datasheet</span></dd></div>
       </dl>
@@ -316,15 +316,15 @@
     </div>
     <div class="sheet">
       <dl class="sheet__row">
-        <div><dt>Total impulse</dt><dd>Configurations from 4000 onwards</dd></div>
-        <div><dt>Thrust range</dt><dd>0.5–2 N main + 4 attitude-control thrusters</dd></div>
+        <div><dt>Total impulse</dt><dd>Configurations from 4,000&nbsp;Ns onwards <small>for standard z-length</small></dd></div>
+        <div><dt>Thrust range</dt><dd>0.5–2 N main + 4× 40–140 mN ACS</dd></div>
         <div><dt>Propellants</dt><dd>Nitrous oxide (N₂O) &amp; Ethane (C₂H₆)</dd></div>
-        <div><dt>Power, firing</dt><dd>Configurable</dd></div>
+        <div><dt>Power, firing</dt><dd>20–33 VDC, &lt;10&nbsp;W cont. firing</dd></div>
       </dl>
       <div class="sheet__view"><img src="assets/img/hynox/sheet-4u-side.webp" alt="4U module, side view" loading="lazy"><img src="assets/img/hynox/sheet-4u-front.webp" alt="4U module, nozzle side" loading="lazy"><img src="assets/img/hynox/sheet-4u-heater.webp" alt="4U module, opposite side" loading="lazy"></div>
       <dl class="sheet__row sheet__row--bottom">
-        <div><dt>Mass</dt><dd>Configurable</dd></div>
-        <div><dt>Envelope</dt><dd>Configurable</dd></div>
+        <div><dt>Mass</dt><dd>4.4 kg dry, up to 6.2 kg wet <small>propellant mass configurable</small></dd></div>
+        <div><dt>Envelope</dt><dd>209.3 × 209.3 × 110 mm <small>z-length customizable</small></dd></div>
         <div><dt>Environment</dt><dd>−34 °C to +71 °C</dd></div>
         <div><dt>Lead time</dt><dd>&lt; 9 months <small>for recurring systems</small></dd></div>
       </dl>
@@ -349,9 +349,9 @@
         <div><dt>Specific impulse</dt><dd>up to 270 s</dd></div>
         <div><dt>Continuous firing</dt><dd>&gt; 16 min</dd></div>
         <div><dt>Throughput (one thruster)</dt><dd>3.5 kg</dd></div>
-        <div><dt>Mass</dt><dd>&lt; 60 g</dd></div>
+        <div><dt>Minimum impulse bit</dt><dd>10 mNs</dd></div>
         <div><dt>Ignitions</dt><dd>&gt; 13,000</dd></div>
-        <div><dt>Interface</dt><dd>Plate, cut-out or in-line mounting</dd></div>
+        <div><dt>Interface</dt><dd>Integrated</dd></div>
       </dl>
           <div class="actions">
           <a class="btn btn--light" href="mailto:contact@isptech.space?subject=HyNOx-1%20request">Request HyNOx-1</a>
@@ -500,10 +500,20 @@
     <h2 class="h2">Built and tested in-house</h2>
     <p class="lead">In-house assembly and testing enables shorter lead time and high quality test results in our super-vacuum, ensuring products and services are delivered on time and in-spec.</p>
   </div>
-  <div class="photos">
+  <div class="photos" data-system="smallsat">
     <figure><img src="assets/img/hynox/smallsat-bay.webp" alt="Propulsion system during integration" loading="lazy"><figcaption class="text">System integration</figcaption></figure>
     <figure><img src="assets/img/hw-vacuum.webp" alt="Vacuum test chamber" loading="lazy"><figcaption class="text">Vacuum test chamber</figcaption></figure>
     <figure><img src="assets/img/hw-test.webp" alt="Test control room with monitoring screens" loading="lazy"><figcaption class="text">Test control room</figcaption></figure>
+  </div>
+  <div class="photos" data-system="cubesat-4u">
+    <figure><img src="assets/img/hynox/smallsat-bay.webp" alt="Propulsion system during integration" loading="lazy"><figcaption class="text">System integration</figcaption></figure>
+    <figure><img src="assets/img/hw-vacuum.webp" alt="Vacuum test chamber" loading="lazy"><figcaption class="text">Vacuum test chamber</figcaption></figure>
+    <figure><img src="assets/img/hw-test.webp" alt="Test control room with monitoring screens" loading="lazy"><figcaption class="text">Test control room</figcaption></figure>
+  </div>
+  <div class="photos" data-system="cubesat-1u">
+    <figure><img src="assets/img/hynox/1u-tank.webp" alt="1U propellant tank from above" loading="lazy"><figcaption class="text">1U propellant tank</figcaption></figure>
+    <figure><img src="assets/img/hynox/1u-design.webp" alt="Engineer looking at a tank model on the screen" loading="lazy"><figcaption class="text">Tank design</figcaption></figure>
+    <figure><img src="assets/img/hynox/1u-electronics.webp" alt="Circuit board connected to test equipment" loading="lazy"><figcaption class="text">Electronics testing</figcaption></figure>
   </div>
 </section>
 
