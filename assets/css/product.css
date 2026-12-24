@@ -1,0 +1,140 @@
+/* Product page (hynox.html). Builds on styles.css: tokens, type, buttons, tabs, cards; only layout lives here */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.product strong{font-weight:500;color:var(--white)}
+.product :is(a,button):focus-visible{outline:2px solid var(--white);outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s8)}
+
+/* Hero: photo instead of video, launches line on the right */
+.launches{display:flex;gap:var(--s24);padding:var(--s16) 0;white-space:nowrap}
+.launches a{color:var(--white);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--white-50);transition:text-decoration-color .3s}
+.launches a:hover{text-decoration-color:var(--white)}
+
+/* Hairline rows: lists, benefits, specifications */
+.rows{list-style:none;font-size:16px;line-height:1.4}
+.rows>*{padding:var(--s16) 0;border-top:var(--hairline) solid var(--white-32)}
+.rows>*:last-child{border-bottom:var(--hairline) solid var(--white-32)}
+.rows>div{display:flex;justify-content:space-between;gap:var(--s24)}
+.rows dt{color:var(--white-80);flex:none}
+.rows dd{font-weight:500;text-align:right}
+.rows small{display:block;font-size:14px;font-weight:400;color:var(--white-80)}
+.rows .muted{font-weight:400;color:var(--white-50);white-space:nowrap}
+.nowrap{white-space:nowrap}
+.rows--sm{font-size:14px}
+.rows--sm>*{padding:var(--s12) 0}
+.rows--text>div{display:block;padding:var(--s24) 0}
+.rows--text h4{font-size:16px;font-weight:500;margin-bottom:var(--s8)}
+.rows--text p{color:var(--white-80);max-width:600px;text-wrap:pretty}
+.rows--stack{font-size:14px}
+.rows--stack>div{display:block;padding:var(--s12) 0}
+.rows--stack dt{color:var(--white-50);margin-bottom:4px}
+.rows--stack dd{text-align:left;font-weight:400}
+.rows--stack>div:last-child{border-bottom:0}
+
+/* Text + picture */
+.split{display:grid;grid-template-columns:7fr 5fr;gap:var(--s56);align-items:start}
+.split--even{grid-template-columns:1fr 1fr}
+.split[hidden]{display:none}
+.split__text{display:flex;flex-direction:column;gap:var(--s56)}
+.split__img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-card);position:sticky;top:112px}
+.split--even .split__img{aspect-ratio:5/4;position:static}
+.split__img--render{object-fit:contain;padding:var(--s32);background:rgba(255,255,255,.03);border:var(--hairline) solid var(--white-10)}
+.prose{display:flex;flex-direction:column;gap:var(--s24);max-width:600px;color:var(--white-80)}
+.prose :is(.h2,.h3){color:var(--white)}
+.prose p{text-wrap:pretty}
+
+.logos--static .logos__group{justify-content:space-between;gap:var(--s32);padding:var(--s32) 0}
+.logos--static .logos__group img{transform:none;zoom:.72}
+
+/* Find your system: mission cards as links */
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s8)}
+.picks__scale{grid-column:1/-1;display:flex;justify-content:space-between;gap:var(--s24);margin-bottom:var(--s8)}
+.pick{transition:background-color .4s,border-color .4s}
+.pick:hover{background:rgba(255,255,255,.06)}
+.pick.is-active{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.32)}
+.pick .mission__text{gap:var(--s24)}
+.pick .mission__text .h3{margin:0}
+.pick .btn{margin-top:auto;align-self:flex-start}
+.pick__top{display:flex;justify-content:space-between;align-items:center}
+
+/* Forks: with JS only the chosen one is in the page */
+.js .systems:not(.is-open),.js .systems [data-system]:not(.is-active){display:none}
+.subnav{position:sticky;top:0;z-index:48;display:flex;align-items:center;justify-content:space-between;gap:var(--s24);padding:var(--s8) var(--px,120px);background:rgba(0,0,0,.8);-webkit-backdrop-filter:blur(15.5px);backdrop-filter:blur(15.5px)}
+.subnav .tabs{width:auto;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.subnav .tab{flex:none}
+.subnav__short{display:none}
+/* while the fork menu is on top, it replaces the main menu */
+.nav{transition:transform .7s cubic-bezier(.65,0,.35,1),opacity .3s ease,visibility 0s}
+html.is-subnav .nav{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+html.is-subnav body::before{opacity:0}
+@media (min-width:768px){html.is-scrolled.is-subnav .hero__logo{transform:translateY(-28px) scale(.42)}}
+
+.banner{height:560px;background:var(--black)}
+.banner__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.banner--render .banner__img{left:auto;right:calc(var(--px,120px) - 10px);top:32px;width:560px;height:calc(100% - 64px);object-fit:contain}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0) 20%,rgba(0,0,0,.8)),linear-gradient(to right,rgba(0,0,0,.6),rgba(0,0,0,0) 65%)}
+.banner--render::after{display:none}
+.banner__text{position:absolute;z-index:1;left:calc(var(--px,120px) - 10px);right:calc(var(--px,120px) - 10px);bottom:var(--s56);display:flex;flex-direction:column;gap:var(--s16)}
+.banner__text .display{max-width:760px}
+.banner__text .lead{max-width:600px}
+.banner--render .display{max-width:600px}
+
+.components{display:flex;flex-direction:column;gap:var(--s8)}
+.components__tabs .tab{display:flex;flex-direction:column;gap:var(--s8);text-align:left}
+.components__tabs small{font-size:14px;font-weight:400}
+.component{display:grid;grid-template-columns:7fr 5fr;gap:4px;padding:4px;border-radius:var(--r-card);background:rgba(255,255,255,.03);border:var(--hairline) solid var(--white-10)}
+.component[hidden]{display:none}
+.component__visual{position:relative;min-height:480px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-container);overflow:hidden;background:var(--surface)}
+.component__visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.component__text{display:flex;flex-direction:column;justify-content:space-between;gap:var(--s24);padding:var(--s24)}
+.component__title{display:flex;flex-direction:column;gap:var(--s8)}
+.component .btn{font-size:14px;padding:14px}
+.features-tabs{width:max-content;max-width:100%;margin-bottom:var(--s56);background:rgba(255,255,255,.06)}
+.components__tabs{background:rgba(255,255,255,.06)}
+
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s8)}
+.photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-card)}
+.photos__notes{display:flex;flex-direction:column;gap:var(--s8);margin-top:var(--s24)}
+
+.more{padding-top:0}
+.more__grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s8)}
+.more .mission{flex-direction:row;align-items:center;transition:background-color .4s}
+.more .mission:hover{background:rgba(255,255,255,.06)}
+.more .mission__visual{width:220px;height:160px;flex:none}
+
+@media (max-width:1199px){
+  .split{gap:var(--s32)}
+  .split__img{top:96px}
+  .logos--static .logos__group{flex-wrap:wrap;justify-content:flex-start;gap:var(--s24) var(--s32)}
+  .subnav{padding:var(--s8) 40px}
+  .subnav__full{display:none}.subnav__short{display:inline}
+  .banner__text{left:30px;right:30px;bottom:30px}
+  .banner--render .banner__img{right:30px;width:45%}
+  .banner--render .display{max-width:50%}
+  .component{grid-template-columns:1fr}
+  .component__visual{min-height:0;aspect-ratio:16/9}
+}
+@media (max-width:991px){
+  .picks{grid-template-columns:1fr}
+  .split,.split--even{grid-template-columns:1fr}
+  .split__img,.split--even .split__img{position:static;aspect-ratio:4/3}
+}
+@media (min-width:768px) and (max-width:1199px){.subnav{padding-left:140px}}
+@media (max-width:767px){
+  .launches{flex-wrap:wrap;gap:4px var(--s16);padding:0}
+  .banner{height:480px}
+  .banner__text{left:16px;right:16px;bottom:24px}
+  .banner__text .display{font-size:36px;line-height:1.05}
+  .banner--render .display{max-width:none}
+  .banner--render .banner__img{left:16px;right:16px;top:16px;width:auto;height:250px}
+  .subnav{padding:4px 8px}
+  .subnav .tabs{width:100%;flex-wrap:nowrap}
+  .subnav .tab{flex:1 1 auto;padding:14px 8px;white-space:nowrap}
+  .subnav .btn{display:none}
+  html.is-subnav .hero__logo{opacity:0}
+  .features-tabs{width:100%;margin-bottom:var(--s32)}
+  .photos,.more__grid{grid-template-columns:1fr}
+  .more .mission__visual{width:120px;height:120px;padding:8px}
+  .more .mission__text{padding:16px}
+  .component__text{padding:var(--s16)}
+}
+@media (prefers-reduced-motion:reduce){.pick,.more .mission,.nav{transition:none}}
