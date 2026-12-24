@@ -1,7 +1,7 @@
 // Product page: "Find your system" opens one of three forks, the rest stays out of the page.
 // The choice is kept in the hash, so hynox.html#cubesat-4u opens that system right away.
 (() => {
-  const root = document.documentElement, systems = document.getElementById('systems');
+  const systems = document.getElementById('systems');
   if (!systems) return;
   const parts = [...systems.querySelectorAll('[data-system]')];
   const picks = [...document.querySelectorAll('[data-pick]')];
@@ -32,11 +32,12 @@
   addEventListener('hashchange', fromHash);
   addEventListener('load', fromHash);
 
-  const bar = systems.querySelector('.subnav');
-  const stick = () => {
+  // the island is up while the chosen system takes most of the screen
+  const island = systems.querySelector('.island');
+  const show = () => {
     const r = systems.getBoundingClientRect();
-    root.classList.toggle('is-subnav', r.height > 0 && r.top <= 1 && r.bottom > bar.offsetHeight);
+    island.classList.toggle('is-on', r.height > 0 && r.top < innerHeight * .5 && r.bottom > innerHeight * .9);
   };
-  addEventListener('scroll', stick, { passive: true });
-  addEventListener('resize', stick);
+  addEventListener('scroll', show, { passive: true });
+  addEventListener('resize', show);
 })();

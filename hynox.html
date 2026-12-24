@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <title>HyNOx — ISPTech</title>
 <link rel="stylesheet" href="assets/css/styles.css?v=20261224b">
-<link rel="stylesheet" href="assets/css/product.css?v=20261224a">
+<link rel="stylesheet" href="assets/css/product.css?v=20261224b">
 <script>document.documentElement.classList.add('js');(function(){var r=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('intro');function z(){var w=r.clientWidth||innerWidth,k=w>=1200?(w>1440?Math.min(1.25,1+(w-1440)/4480):w/1440):1;r.style.setProperty('--z',k);var hx=w>=1200?Math.round(w/k*120/1440):120;r.style.setProperty('--hx',hx+'px');r.style.setProperty('--px',(w>=1200?Math.max(hx,Math.round((w/k-1200)/2)):120)+'px');r.style.setProperty('--hh',Math.max(560,innerHeight/k-(w<768?16:20))+'px')}z();addEventListener('resize',z)})()</script>
 </head>
 <body>
@@ -47,25 +47,27 @@
 </section>
 
 <!-- Overview -->
-<section class="section stack-56">
-  <div class="split split--even">
-    <h2 class="h2">Dive into customizable propulsion system</h2>
-    <ul class="rows">
-      <li>Rapid orbit raising and phasing</li>
-      <li>Collision avoidance</li>
-      <li>Responsive repositioning</li>
-      <li>Controlled or efficient deorbiting</li>
-      <li>Attitude and orbit control</li>
-      <li>Re-entry preparation</li>
-    </ul>
-  </div>
-  <div class="frame stats__grid">
-    <div class="stat"><img src="assets/icons/benefit-3.svg" width="24" height="24" alt=""><p class="lead">Self-pressurizing architecture</p></div>
-    <div class="stat"><img src="assets/icons/benefit-6.svg" width="24" height="24" alt=""><p class="lead">Reduced system complexity</p></div>
-    <div class="stat"><img src="assets/icons/benefit-1.svg" width="24" height="24" alt=""><p class="lead">Cost-effective and constellation-ready</p></div>
-    <div class="stat"><img src="assets/icons/benefit-2.svg" width="24" height="24" alt=""><p class="lead">Low power requirements</p></div>
-    <div class="stat"><img src="assets/icons/benefit-4.svg" width="24" height="24" alt=""><p class="lead">Pulsed and steady-state capability</p></div>
-    <div class="stat"><img src="assets/icons/benefit-5.svg" width="24" height="24" alt=""><p class="lead">Launch site compatible</p></div>
+<section class="section">
+  <div class="split split--even overview">
+    <div class="overview__list">
+      <h2 class="h2">Dive into customizable propulsion system</h2>
+      <ul class="rows">
+        <li>Rapid orbit raising and phasing</li>
+        <li>Collision avoidance</li>
+        <li>Responsive repositioning</li>
+        <li>Controlled or efficient deorbiting</li>
+        <li>Attitude and orbit control</li>
+        <li>Re-entry preparation</li>
+      </ul>
+    </div>
+    <div class="frame stats__grid">
+      <div class="stat"><img src="assets/icons/benefit-3.svg" width="24" height="24" alt=""><p class="lead">Self-pressurizing architecture</p></div>
+      <div class="stat"><img src="assets/icons/benefit-6.svg" width="24" height="24" alt=""><p class="lead">Reduced system complexity</p></div>
+      <div class="stat"><img src="assets/icons/benefit-1.svg" width="24" height="24" alt=""><p class="lead">Cost-effective and constellation-ready</p></div>
+      <div class="stat"><img src="assets/icons/benefit-2.svg" width="24" height="24" alt=""><p class="lead">Low power requirements</p></div>
+      <div class="stat"><img src="assets/icons/benefit-4.svg" width="24" height="24" alt=""><p class="lead">Pulsed and steady-state capability</p></div>
+      <div class="stat"><img src="assets/icons/benefit-5.svg" width="24" height="24" alt=""><p class="lead">Launch site compatible</p></div>
+    </div>
   </div>
 </section>
 
@@ -95,42 +97,39 @@
     <a class="mission pick" href="#smallsat" data-pick="smallsat">
       <div class="mission__visual"><img src="assets/img/sol-cubesat-a.webp" alt="Small satellite" loading="lazy"></div>
       <div class="mission__text">
-        <div class="pick__top"><span class="text">01</span><span class="tag">Modular system</span></div>
-        <h3 class="h3">HyNOx SmallSat module</h3>
-        <dl class="rows rows--stack">
+        <div class="pick__title"><p class="text">Modular system</p><h3 class="h3">HyNOx SmallSat module</h3></div>
+        <p class="text">Qualified components, configured around your mission</p>
+        <dl class="pick__facts text">
           <div><dt>For</dt><dd>ESPA-class satellites and beyond</dd></div>
-          <div><dt>Approach</dt><dd>Qualified components, configured around your mission</dd></div>
           <div><dt>Thrust</dt><dd>0.5–400 N</dd></div>
-          <div><dt>Key descriptors</dt><dd>High thrust<br>Steady-state<br>Configurable</dd></div>
         </dl>
+        <p class="text pick__keys">High thrust · Steady-state · Configurable</p>
         <span class="btn btn--glass glass-btn">Show SmallSat system <img src="assets/icons/arrow-right-dots.svg?v=2" alt=""></span>
       </div>
     </a>
     <a class="mission pick" href="#cubesat-4u" data-pick="cubesat-4u">
       <div class="mission__visual"><img src="assets/img/hynox/render-4u-sat.webp" alt="16U satellite with the 4U module" loading="lazy"></div>
       <div class="mission__text">
-        <div class="pick__top"><span class="text">02</span><span class="tag">Standard module</span></div>
-        <h3 class="h3">4U HyNOx CubeSat module</h3>
-        <dl class="rows rows--stack">
+        <div class="pick__title"><p class="text">Standard module</p><h3 class="h3">4U HyNOx CubeSat module</h3></div>
+        <p class="text">Plug-and-Play module with high thrust and attitude control thrusters</p>
+        <dl class="pick__facts text">
           <div><dt>For</dt><dd>12U–27U CubeSats</dd></div>
-          <div><dt>Approach</dt><dd>Plug-and-Play module with high thrust and attitude control thrusters</dd></div>
           <div><dt>Thrust</dt><dd>0.5–2 N + 4 attitude-control thrusters</dd></div>
-          <div><dt>Key descriptors</dt><dd>Steady state<br>Compact<br>Active control ACDS</dd></div>
         </dl>
+        <p class="text pick__keys">Steady state · Compact · Active control ACDS</p>
         <span class="btn btn--glass glass-btn">Show 4U HyNOx CubeSat module <img src="assets/icons/arrow-right-dots.svg?v=2" alt=""></span>
       </div>
     </a>
     <a class="mission pick" href="#cubesat-1u" data-pick="cubesat-1u">
       <div class="mission__visual"><img src="assets/img/hynox/render-1u-sat.webp" alt="CubeSat with the 1U module" loading="lazy"></div>
       <div class="mission__text">
-        <div class="pick__top"><span class="text">03</span><span class="tag">Standard module</span></div>
-        <h3 class="h3">1U Cold Gas CubeSat module</h3>
-        <dl class="rows rows--stack">
+        <div class="pick__title"><p class="text">Standard module</p><h3 class="h3">1U Cold Gas CubeSat module</h3></div>
+        <p class="text">Plug-and-Play self-contained propulsion, not subject to pressure vessel regulations</p>
+        <dl class="pick__facts text">
           <div><dt>For</dt><dd>2U–27U CubeSats</dd></div>
-          <div><dt>Approach</dt><dd>Plug-and-Play self-contained propulsion, not subject to pressure vessel regulations</dd></div>
           <div><dt>Thrust</dt><dd>Up to 13 mN</dd></div>
-          <div><dt>Key descriptors</dt><dd>Not a pressure vessel<br>Low power consumption<br>Long-lifetime design</dd></div>
         </dl>
+        <p class="text pick__keys">Not a pressure vessel · Low power consumption · Long-lifetime design</p>
         <span class="btn btn--glass glass-btn">Show 1U Cold Gas CubeSat module <img src="assets/icons/arrow-right-dots.svg?v=2" alt=""></span>
       </div>
     </a>
@@ -138,14 +137,6 @@
 </section>
 
 <div class="systems" id="systems">
-<div class="subnav">
-  <div class="tabs" role="tablist" aria-label="HyNOx systems">
-    <button class="tab" role="tab" data-pick="smallsat" aria-controls="smallsat" aria-selected="true"><span class="subnav__full">HyNOx SmallSat propulsion module</span><span class="subnav__short">SmallSat</span></button>
-    <button class="tab" role="tab" data-pick="cubesat-4u" aria-controls="cubesat-4u" aria-selected="false"><span class="subnav__full">4U HyNOx CubeSat module</span><span class="subnav__short">4U HyNOx</span></button>
-    <button class="tab" role="tab" data-pick="cubesat-1u" aria-controls="cubesat-1u" aria-selected="false"><span class="subnav__full">1U Cold Gas CubeSat module</span><span class="subnav__short">1U Cold Gas</span></button>
-  </div>
-  <a class="btn btn--light" href="mailto:contact@isptech.space?subject=HyNOx%20quote">Request a quote</a>
-</div>
 
 <!-- Fork 01: HyNOx SmallSat propulsion module -->
 <div class="system" id="smallsat" data-system="smallsat">
@@ -159,45 +150,49 @@
       </div>
     </div>
   </section>
-  <section class="section">
-    <div class="split">
-      <div class="split__text">
+  <section class="section stack-56">
+    <div class="split split--even intro">
+      <div class="intro__text">
         <div class="head">
           <h3 class="h2">Built for agile spacecraft</h3>
-          <div class="tags"><span class="tag">High thrust</span><span class="tag">Steady-state burns</span><span class="tag">Configurable</span></div>
         </div>
-        <div class="rows rows--text">
-          <div><h4>Move faster</h4><p>High thrust from 0.5 to 400 N enables rapid orbit changes and time-critical manoeuvres.</p></div>
-          <div><h4>Do more in a single manoeuvre</h4><p>Steady-state operation enables long burns and significant delta-v without duty cycle requirements or maximum impulse constraints.</p></div>
-          <div><h4>Simplify the spacecraft</h4><p>Self-pressurizing propellants reduce propulsion-system complexity, while cold-start capability lowers power and thermal requirements.</p></div>
-          <div><h4>Configure it around your mission</h4><p>Different thruster classes, liquid or gaseous feeding, accurate pulse mode and flexible thermal configurations allow HyNOx to scale across spacecraft and mission requirements.</p></div>
-          <div><h4>Lower power consumption</h4><p>Efficient propulsion architecture reduces power demand, leaving more energy available for the payload.</p></div>
-          <div><h4>Simplify ground operations</h4><p>Flight proven and C₂H₆ are non-toxic, readily available propellants, reducing the complexity of handling, transport and fuelling compared with conventional toxic propulsion.</p></div>
-          <div><h4>Scalable</h4><p>Scale production and deployment faster without ITAR-related barriers or REACH compliance hurdles.</p></div>
-        </div>
+        <ul class="rows" aria-label="Key descriptors"><li>High thrust</li><li>Steady-state burns</li><li>Configurable</li></ul>
       </div>
       <img class="split__img" src="assets/img/hynox/smallsat-system.webp" alt="Thrusters and tanks of a HyNOx propulsion system" loading="lazy">
     </div>
+    <div class="points points--7">
+      <div><h4>Move faster</h4><p class="text">High thrust from 0.5 to 400 N enables rapid orbit changes and time-critical manoeuvres.</p></div>
+      <div><h4>Do more in a single manoeuvre</h4><p class="text">Steady-state operation enables long burns and significant delta-v without duty cycle requirements or maximum impulse constraints.</p></div>
+      <div><h4>Simplify the spacecraft</h4><p class="text">Self-pressurizing propellants reduce propulsion-system complexity, while cold-start capability lowers power and thermal requirements.</p></div>
+      <div><h4>Configure it around your mission</h4><p class="text">Different thruster classes, liquid or gaseous feeding, accurate pulse mode and flexible thermal configurations allow HyNOx to scale across spacecraft and mission requirements.</p></div>
+      <div><h4>Lower power consumption</h4><p class="text">Efficient propulsion architecture reduces power demand, leaving more energy available for the payload.</p></div>
+      <div><h4>Simplify ground operations</h4><p class="text">Flight proven and C₂H₆ are non-toxic, readily available propellants, reducing the complexity of handling, transport and fuelling compared with conventional toxic propulsion.</p></div>
+      <div><h4>Scalable</h4><p class="text">Scale production and deployment faster without ITAR-related barriers or REACH compliance hurdles.</p></div>
+    </div>
   </section>
-  <section class="section">
-    <div class="split split--even">
-      <div class="head">
-        <h3 class="h2">Technical specifications</h3>
-        <div class="actions">
+  <section class="section stack-56">
+    <div class="sheet__head">
+      <h3 class="h2">Technical specifications</h3>
+      <div class="actions">
           <a class="btn btn--light" href="mailto:contact@isptech.space?subject=HyNOx%20SmallSat%20propulsion%20module%20quote">Request a quote</a>
           <a class="btn btn--glass glass-btn" href="mailto:contact@isptech.space?subject=HyNOx%20SmallSat%20propulsion%20module%20datasheet">Datasheet</a>
         </div>
-      </div>
-      <dl class="rows">
+    </div>
+    <div class="sheet">
+      <dl class="sheet__row">
         <div><dt>Total impulse</dt><dd>Configurations from 4000 onwards</dd></div>
         <div><dt>Thrust range</dt><dd>0.5–400 N</dd></div>
         <div><dt>Propellants</dt><dd>Nitrous oxide (N₂O) &amp; Ethane (C₂H₆)</dd></div>
         <div><dt>Power, firing</dt><dd>Configurable</dd></div>
+      </dl>
+      <div class="sheet__view"><img src="assets/img/hynox/sheet-smallsat.webp" alt="Exploded view of a spacecraft with the HyNOx propulsion system" loading="lazy"></div>
+      <dl class="sheet__row sheet__row--bottom">
         <div><dt>Mass</dt><dd>Configurable</dd></div>
         <div><dt>Envelope</dt><dd>Configurable</dd></div>
         <div><dt>Environment</dt><dd>−34 °C to +71 °C</dd></div>
         <div><dt>Lead time</dt><dd>&lt; 12 months <small>for recurring systems</small></dd></div>
       </dl>
+      <div class="sheet__stamp text"><p>HyNOx SmallSat propulsion module</p><p>01 / 03</p></div>
     </div>
   </section>
   <section class="section stack-56">
@@ -213,7 +208,7 @@
         <button class="tab" role="tab" id="smallsat-t3" aria-controls="smallsat-p3" aria-selected="false"><span>HyNOx-200</span><small>100–400 N</small><small>From Q2 2027</small></button>
       </div>
       <article class="component" role="tabpanel" id="smallsat-p0" aria-labelledby="smallsat-t0">
-        <div class="component__visual"><img src="assets/img/hynox/thruster-hynox-1.webp" alt="HyNOx-1" loading="lazy"></div>
+        <div class="component__visual"><img class="is-cut" src="assets/img/hynox/thruster-hynox-1.webp" alt="HyNOx-1" loading="lazy"></div>
         <div class="component__text">
           <div class="component__title"><h4 class="h3">HyNOx-1</h4><p class="text">0.5–2 N thrust · Available now</p></div>
           <dl class="rows rows--sm">
@@ -249,7 +244,7 @@
         </div>
       </article>
       <article class="component" role="tabpanel" id="smallsat-p2" aria-labelledby="smallsat-t2" hidden>
-        <div class="component__visual"><img src="assets/img/hynox/thruster-hynox-22.webp" alt="HyNOx-22" loading="lazy"></div>
+        <div class="component__visual"><img class="is-cut is-right" src="assets/img/hynox/thruster-hynox-22.webp" alt="HyNOx-22" loading="lazy"></div>
         <div class="component__text">
           <div class="component__title"><h4 class="h3">HyNOx-22</h4><p class="text">11–44 N thrust · Available now</p></div>
           <dl class="rows rows--sm">
@@ -286,13 +281,6 @@
       </article>
     </div>
   </section>
-  <section class="section">
-    <div class="photos">
-      <img src="assets/img/inhouse-1.webp" alt="Engineers integrating a propulsion system in the clean room" loading="lazy">
-      <img src="assets/img/hw-vacuum.webp" alt="Vacuum test chamber" loading="lazy">
-      <img src="assets/img/hynox/smallsat-top.webp" alt="Propulsion system hardware from above" loading="lazy">
-    </div>
-  </section>
 </div>
 
 <!-- Fork 02: 4U HyNOx CubeSat module -->
@@ -306,45 +294,49 @@
       </div>
     </div>
   </section>
-  <section class="section">
-    <div class="split">
-      <div class="split__text">
+  <section class="section stack-56">
+    <div class="split split--even intro">
+      <div class="intro__text">
         <div class="head">
           <h3 class="h2">One system. Full spacecraft control.</h3>
           <p class="lead">HyNOx combines main propulsion and attitude control in a compact 4U system, giving small spacecraft the ability to change their orbit, control their orientation and execute precise manoeuvres with one propulsion architecture.</p>
-          <div class="tags"><span class="tag">Steady state</span><span class="tag">Compact</span><span class="tag">Active control ACDS</span></div>
         </div>
-        <div class="rows rows--text">
-          <div><h4>Move faster</h4><p>0.5–2 N main propulsion enables orbit changes, phasing and deorbiting. Active control loop with ACDS combats reaction wheel saturation. Four double-canted thrusters provide precise roll, pitch and yaw control.</p></div>
-          <div><h4>Do more in a single manoeuvre</h4><p>Steady-state operation enables long burns and significant delta-v without duty cycle requirements or maximum impulse constraints.</p></div>
-          <div><h4>Simplify the spacecraft</h4><p>Self-pressurizing, readily available propellants reduce system complexity, while cold-start capability limits the need for preheating.</p></div>
-          <div><h4>Lower power consumption</h4><p>Efficient propulsion architecture reduces power demand, leaving more energy available for the payload.</p></div>
-          <div><h4>Simplify ground operations</h4><p>Flight proven and C₂H₆ are non-toxic, readily available propellants, reducing the complexity of handling, transport and fuelling compared with conventional toxic propulsion.</p></div>
-          <div><h4>Scalable</h4><p>Scale production and deployment faster without ITAR-related barriers or REACH compliance hurdles.</p></div>
-        </div>
+        <ul class="rows" aria-label="Key descriptors"><li>Steady state</li><li>Compact</li><li>Active control ACDS</li></ul>
       </div>
       <img class="split__img split__img--render" src="assets/img/hynox/render-4u-sat.webp" alt="16U satellite with the 4U module" loading="lazy">
     </div>
+    <div class="points">
+      <div><h4>Move faster</h4><p class="text">0.5–2 N main propulsion enables orbit changes, phasing and deorbiting. Active control loop with ACDS combats reaction wheel saturation. Four double-canted thrusters provide precise roll, pitch and yaw control.</p></div>
+      <div><h4>Do more in a single manoeuvre</h4><p class="text">Steady-state operation enables long burns and significant delta-v without duty cycle requirements or maximum impulse constraints.</p></div>
+      <div><h4>Simplify the spacecraft</h4><p class="text">Self-pressurizing, readily available propellants reduce system complexity, while cold-start capability limits the need for preheating.</p></div>
+      <div><h4>Lower power consumption</h4><p class="text">Efficient propulsion architecture reduces power demand, leaving more energy available for the payload.</p></div>
+      <div><h4>Simplify ground operations</h4><p class="text">Flight proven and C₂H₆ are non-toxic, readily available propellants, reducing the complexity of handling, transport and fuelling compared with conventional toxic propulsion.</p></div>
+      <div><h4>Scalable</h4><p class="text">Scale production and deployment faster without ITAR-related barriers or REACH compliance hurdles.</p></div>
+    </div>
   </section>
-  <section class="section">
-    <div class="split split--even">
-      <div class="head">
-        <h3 class="h2">Technical specifications</h3>
-        <div class="actions">
+  <section class="section stack-56">
+    <div class="sheet__head">
+      <h3 class="h2">Technical specifications</h3>
+      <div class="actions">
           <a class="btn btn--light" href="mailto:contact@isptech.space?subject=4U%20HyNOx%20CubeSat%20module%20quote">Request a quote</a>
           <a class="btn btn--glass glass-btn" href="mailto:contact@isptech.space?subject=4U%20HyNOx%20CubeSat%20module%20datasheet">Datasheet</a>
         </div>
-      </div>
-      <dl class="rows">
+    </div>
+    <div class="sheet">
+      <dl class="sheet__row">
         <div><dt>Total impulse</dt><dd>Configurations from 4000 onwards</dd></div>
         <div><dt>Thrust range</dt><dd>0.5–2 N main + 4 attitude-control thrusters</dd></div>
         <div><dt>Propellants</dt><dd>Nitrous oxide (N₂O) &amp; Ethane (C₂H₆)</dd></div>
         <div><dt>Power, firing</dt><dd>Configurable</dd></div>
+      </dl>
+      <div class="sheet__view"><img src="assets/img/hynox/sheet-4u-side.webp" alt="4U module, side view" loading="lazy"><img src="assets/img/hynox/sheet-4u-front.webp" alt="4U module, nozzle side" loading="lazy"><img src="assets/img/hynox/sheet-4u-heater.webp" alt="4U module, opposite side" loading="lazy"></div>
+      <dl class="sheet__row sheet__row--bottom">
         <div><dt>Mass</dt><dd>Configurable</dd></div>
         <div><dt>Envelope</dt><dd>Configurable</dd></div>
         <div><dt>Environment</dt><dd>−34 °C to +71 °C</dd></div>
         <div><dt>Lead time</dt><dd>&lt; 9 months <small>for recurring systems</small></dd></div>
       </dl>
+      <div class="sheet__stamp text"><p>4U HyNOx CubeSat module</p><p>02 / 03</p></div>
     </div>
   </section>
   <section class="section stack-56">
@@ -358,7 +350,7 @@
         <button class="tab" role="tab" id="cubesat-4u-t1" aria-controls="cubesat-4u-p1" aria-selected="false"><span>Cold Gas Thruster</span><small>from datasheet</small><small>from datasheet</small></button>
       </div>
       <article class="component" role="tabpanel" id="cubesat-4u-p0" aria-labelledby="cubesat-4u-t0">
-        <div class="component__visual"><img src="assets/img/hynox/thruster-hynox-1.webp" alt="HyNOx-1" loading="lazy"></div>
+        <div class="component__visual"><img class="is-cut" src="assets/img/hynox/thruster-hynox-1.webp" alt="HyNOx-1" loading="lazy"></div>
         <div class="component__text">
           <div class="component__title"><h4 class="h3">HyNOx-1</h4><p class="text">0.5–2 N thrust · Available now</p></div>
           <dl class="rows rows--sm">
@@ -416,13 +408,6 @@
         <img class="split__img" src="assets/img/hynox/4u-tanks.webp" alt="Propellant tanks inside the propulsion module" loading="lazy">
       </div>
   </section>
-  <section class="section">
-    <div class="photos">
-      <img src="assets/img/hynox/4u-front.webp" alt="4U module, nozzle side" loading="lazy">
-      <img src="assets/img/hynox/4u-angle.webp" alt="4U module at an angle" loading="lazy">
-      <img src="assets/img/hynox/4u-heater.webp" alt="4U module, side view with tank heater" loading="lazy">
-    </div>
-  </section>
 </div>
 
 <!-- Fork 03: 1U Cold Gas CubeSat propulsion module -->
@@ -436,46 +421,51 @@
       </div>
     </div>
   </section>
-  <section class="section">
-    <div class="split">
-      <div class="split__text">
+  <section class="section stack-56">
+    <div class="split split--even intro">
+      <div class="intro__text">
         <div class="head">
           <h3 class="h2">Propulsion without the complexity</h3>
           <p class="lead">Designed specifically for CubeSats, the system provides propulsion without complex pressurization systems, high spacecraft power demand or lengthy activation procedures.</p>
-          <div class="tags"><span class="tag">Not a pressure vessel</span><span class="tag">Low power consumption</span><span class="tag">Long-lifetime design</span></div>
         </div>
-        <div class="rows rows--text">
-          <div><h4>Integrate easily</h4><p>A self-contained module requiring only electrical actuation input, with configurations for 2U to 27U CubeSats, perfect for EOL disposal and extended payload lifetime.</p></div>
-          <div><h4>Lower power consumption</h4><p>The propulsion system requires insignificant operational power compared with electric propulsion and does not need preheating before use.</p></div>
-          <div><h4>Simplify the spacecraft</h4><p>A self-pressurizing propellant that is non-flammable, non-toxic, high-density and chemically stable, with a low freezing point, eliminates the need for a conventional active pressurization system, reducing the number of components and potential failure points.</p></div>
-          <div><h4>Control precisely</h4><p>Pulsed operation provides accurate actuation, with up to 13 mN thrust depending on operating conditions.</p></div>
-          <div><h4>Configure it around your mission</h4><p>Module dimensions, tank size and propellant loading can be configured around the available spacecraft volume, including optional tuna-can volume.</p></div>
-          <div><h4>Scalable</h4><p>Scale production and deployment faster without ITAR-related barriers or REACH compliance hurdles.</p></div>
-        </div>
+        <ul class="rows" aria-label="Key descriptors"><li>Not a pressure vessel</li><li>Low power consumption</li><li>Long-lifetime design</li></ul>
       </div>
       <img class="split__img split__img--render" src="assets/img/hynox/render-1u.webp" alt="1U Cold Gas module" loading="lazy">
     </div>
+    <div class="points">
+      <div><h4>Integrate easily</h4><p class="text">A self-contained module requiring only electrical actuation input, with configurations for 2U to 27U CubeSats, perfect for EOL disposal and extended payload lifetime.</p></div>
+      <div><h4>Lower power consumption</h4><p class="text">The propulsion system requires insignificant operational power compared with electric propulsion and does not need preheating before use.</p></div>
+      <div><h4>Simplify the spacecraft</h4><p class="text">A self-pressurizing propellant that is non-flammable, non-toxic, high-density and chemically stable, with a low freezing point, eliminates the need for a conventional active pressurization system, reducing the number of components and potential failure points.</p></div>
+      <div><h4>Control precisely</h4><p class="text">Pulsed operation provides accurate actuation, with up to 13 mN thrust depending on operating conditions.</p></div>
+      <div><h4>Configure it around your mission</h4><p class="text">Module dimensions, tank size and propellant loading can be configured around the available spacecraft volume, including optional tuna-can volume.</p></div>
+      <div><h4>Scalable</h4><p class="text">Scale production and deployment faster without ITAR-related barriers or REACH compliance hurdles.</p></div>
+    </div>
   </section>
-  <section class="section">
-    <div class="split split--even">
-      <div class="head">
-        <h3 class="h2">Technical specifications</h3>
-        <div class="actions">
+  <section class="section stack-56">
+    <div class="sheet__head">
+      <h3 class="h2">Technical specifications</h3>
+      <div class="actions">
           <a class="btn btn--light" href="mailto:contact@isptech.space?subject=1U%20Cold%20Gas%20CubeSat%20propulsion%20module%20quote">Request a quote</a>
           <a class="btn btn--glass glass-btn" href="mailto:contact@isptech.space?subject=1U%20Cold%20Gas%20CubeSat%20propulsion%20module%20datasheet">Datasheet</a>
         </div>
-      </div>
-      <dl class="rows">
+    </div>
+    <div class="sheet">
+      <dl class="sheet__row">
         <div><dt>Total impulse</dt><dd>Configurations from 4000 onwards</dd></div>
         <div><dt>Thrust range</dt><dd>0.5–400 N</dd></div>
         <div><dt>Propellants</dt><dd>Nitrous oxide (N₂O) &amp; Ethane (C₂H₆)</dd></div>
         <div><dt>Power, firing</dt><dd>Configurable</dd></div>
+      </dl>
+      <div class="sheet__view"><img src="assets/img/hynox/render-1u.webp" alt="1U Cold Gas module" loading="lazy"></div>
+      <dl class="sheet__row sheet__row--bottom">
         <div><dt>Mass</dt><dd>Configurable</dd></div>
         <div><dt>Envelope</dt><dd>Configurable</dd></div>
         <div><dt>Environment</dt><dd>−34 °C to +71 °C</dd></div>
         <div><dt>Lead time</dt><dd>&lt; 6 months <small>for recurring systems</small></dd></div>
       </dl>
+      <div class="sheet__stamp text"><p>1U Cold Gas CubeSat propulsion module</p><p>03 / 03</p></div>
     </div>
+    <div class="sheet__notes"><p class="text">X, Y and Z length customizable, with optional additional tuna-can volume.</p><p class="text">Operating temperatures and thrust can be increased with optional heaters.</p></div>
   </section>
   <section class="section stack-56">
     <div class="head">
@@ -512,15 +502,20 @@
         <img class="split__img" src="assets/img/hynox/4u-tanks.webp" alt="Propellant tanks inside the propulsion module" loading="lazy">
       </div>
   </section>
-  <section class="section">
-    <div class="photos">
-      <img src="assets/img/hynox/cad.webp" alt="Engineer reviewing a propellant tank model" loading="lazy">
-      <img src="assets/img/inhouse-2.webp" alt="View into the vacuum test chamber" loading="lazy">
-      <img src="assets/img/hynox/chamber.webp" alt="Vacuum chamber piping" loading="lazy">
-    </div>
-    <div class="photos__notes"><p class="text">X, Y and Z length customizable, with optional additional tuna-can volume.</p><p class="text">Operating temperatures and thrust can be increased with optional heaters.</p></div>
-  </section>
 </div>
+
+<!-- In-house: heading and text from the home page -->
+<section class="section stack-56">
+  <div class="head">
+    <h2 class="h2">Built and tested in-house</h2>
+    <p class="lead">In-house assembly and testing enables shorter lead time and high quality test results in our super-vacuum, ensuring products and services are delivered on time and in-spec.</p>
+  </div>
+  <div class="photos">
+    <figure><img src="assets/img/hynox/smallsat-bay.webp" alt="Propulsion system during integration" loading="lazy"><figcaption class="text">System integration</figcaption></figure>
+    <figure><img src="assets/img/hw-vacuum.webp" alt="Vacuum test chamber" loading="lazy"><figcaption class="text">Vacuum test chamber</figcaption></figure>
+    <figure><img src="assets/img/hw-test.webp" alt="Test control room with monitoring screens" loading="lazy"><figcaption class="text">Test control room</figcaption></figure>
+  </div>
+</section>
 
 <!-- CTA of the chosen system -->
 <section class="cta">
@@ -538,6 +533,15 @@
     </div>
   </div>
 </section>
+
+<!-- Island: switches the system, slides in from the bottom while a fork is on screen -->
+<div class="island glass-btn">
+  <div class="tabs" role="tablist" aria-label="HyNOx systems">
+    <button class="tab" role="tab" data-pick="smallsat" aria-label="HyNOx SmallSat propulsion module" aria-controls="smallsat" aria-selected="true"><span>SmallSat</span></button>
+    <button class="tab" role="tab" data-pick="cubesat-4u" aria-label="4U HyNOx CubeSat module" aria-controls="cubesat-4u" aria-selected="false"><span>4U HyNOx</span></button>
+    <button class="tab" role="tab" data-pick="cubesat-1u" aria-label="1U Cold Gas CubeSat module" aria-controls="cubesat-1u" aria-selected="false"><span>1U Cold Gas</span></button>
+  </div>
+</div>
 </div>
 
 <!-- P3ST -->
@@ -590,7 +594,7 @@
 </footer>
 
 </main>
-<script src="assets/js/product.js?v=20261224a" defer></script>
+<script src="assets/js/product.js?v=20261224b" defer></script>
 <script src="assets/js/main.js?v=20261223c" defer></script>
 <script src="assets/js/plume.js?v=20261223a" defer></script>
 <script src="assets/js/glow.js?v=20261215t" defer></script>
