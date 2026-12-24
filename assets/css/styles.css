@@ -814,12 +814,13 @@ html.is-scrolled body::before{opacity:1}
 }
 @media (prefers-reduced-motion:reduce){.fleet__item--feat:hover .fleet__visual :is(.fleet__capsule,.fleet__cube){transform:none}}
 
-/* 07 hotfire on scroll: 3D nozzle + plume (hotfire.js). --fill drives the scale; without JS the final state shows */
+/* 07 hotfire on scroll: footage as a frame sequence (hotfire.js). --fill drives the scale; without JS the final state shows */
 .hotfire{--fill:1}
 .hotfire.is-live{height:calc(260vh / var(--z,1))}
 .hotfire__pin{padding:var(--s10)}
 .hotfire.is-live .hotfire__pin{position:sticky;top:0}
 .hotfire__card{height:calc(100vh / var(--z,1) - 2 * var(--s10));min-height:600px;background:#000}
+.hotfire:not(.is-live) .hotfire__card{background:#000 url(../img/hotfire/l/59.webp) right 20%/auto 90% no-repeat}
 .hotfire__gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hotfire__card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(to bottom,rgba(0,0,0,0),#000 80%);pointer-events:none}
 .hotfire__bar{position:absolute;z-index:1;left:calc(var(--px,120px) - 10px);right:calc(var(--px,120px) - 10px);bottom:48px;display:flex;flex-direction:column;gap:var(--s56)}
