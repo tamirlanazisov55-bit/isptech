@@ -161,6 +161,7 @@ html:not(.js) .island{display:none}
 .banner--plume::after{background:linear-gradient(to right,rgba(0,0,0,.45),rgba(0,0,0,0) 65%)}
 .more--end{padding-top:var(--s120)}
 .component .rows dt{flex:none}
+.component .rows small{text-wrap:balance}
 .intro .h2{text-wrap:balance}
 .hero--render .hero__video{left:auto;right:calc(var(--hx,120px) - 10px);top:12%;width:52%;height:70%;object-fit:contain}
 .stats__grid--5{grid-template-columns:repeat(6,1fr)}
@@ -205,6 +206,7 @@ html:not(.js) .island{display:none}
   .reasons{grid-template-columns:1fr}
   .reasons .stat:nth-child(n){grid-column:auto;border-left:0!important}
   .reasons .stat:nth-child(n+2){border-top:var(--hairline) solid var(--white-32)!important}
+  .component .rows dt{flex:0 0 44%}
   .launches{flex-wrap:wrap;gap:4px var(--s16);padding:0}
   .banner{height:480px}
   .banner__text{left:16px;right:16px;bottom:24px}
