@@ -7,7 +7,7 @@
   --s4:4px;--s8:8px;--s10:10px;--s12:12px;--s16:16px;--s24:24px;--s32:32px;--s56:56px;--s120:120px;
   --r-button:6px;--r-container:10px;--r-card:12px;
   --hairline:.5px;
-  /* Suisse Intl is used when installed locally; licence not bundled */
+  /* Suisse Intl is loaded by fonts.css */
   --sans:"Suisse Intl","SuisseIntl","Helvetica Neue",Helvetica,Arial,sans-serif;
   /* one Swiss grotesque everywhere, incl. buttons and numbers (client, 15.12) */
   --mono:var(--sans);

@@ -1,0 +1,4 @@
+/* Suisse Intl from isptech.space (Webflow custom font). The files are not in this public repo: the licence is paid.
+   When the site moves, host them next to the site under the client's own licence. */
+@font-face{font-family:"Suisse Intl";font-weight:400;font-style:normal;font-display:swap;src:url("https://cdn.prod.website-files.com/67b3c21ef199a003d2922594/67b3c7996628451a286d5aeb_SuisseIntl-Regular.woff2") format("woff2"),local("Suisse Intl"),local("SuisseIntl-Regular")}
+@font-face{font-family:"Suisse Intl";font-weight:500;font-style:normal;font-display:swap;src:url("https://cdn.prod.website-files.com/67b3c21ef199a003d2922594/67b3c7994f54fe7316de8e4a_SuisseIntl-Medium.woff2") format("woff2"),local("Suisse Intl Medium"),local("SuisseIntl-Medium")}

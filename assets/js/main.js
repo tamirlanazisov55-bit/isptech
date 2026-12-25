@@ -204,6 +204,7 @@ document.querySelectorAll('.tabs[role=tablist]').forEach(list => {
   list.addEventListener('scroll', place);
   addEventListener('resize', place);
   addEventListener('load', place);
+  document.fonts?.ready.then(place);
   place();
 });
 // Hero bottom-right text starts at the left edge of the nav frame
